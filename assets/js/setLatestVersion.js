@@ -1,4 +1,4 @@
-var versionNoteLatestVersion = "19.5.0"
+var versionNoteLatestVersion = "19.5.1"
 
 $(function() {
   $("#versionNoteLatestVersion").text(" (" + versionNoteLatestVersion + ")")
