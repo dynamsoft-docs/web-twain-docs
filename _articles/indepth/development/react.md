@@ -40,7 +40,7 @@ npm install
 ```
 
 ``` cmd
-npm install dwt@19.5.0 ncp
+npm install dwt@19.5.1 ncp
 ```
 
 > `ncp` is used to copy static resources files.
