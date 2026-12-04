@@ -33,7 +33,7 @@ vue create dwt-vue
 ### Navigate to the root directory of the application and install the `dwt` and `ncp` package
 
 ``` cmd
-yarn add dwt@19.5.0
+yarn add dwt@19.5.1
 ```
 
 ``` cmd
@@ -232,7 +232,7 @@ npm install
 ```
 
 ``` cmd
-npm install dwt@19.5.0
+npm install dwt@19.5.1
 ```
 
 ``` cmd
