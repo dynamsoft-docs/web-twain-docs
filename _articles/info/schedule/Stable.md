@@ -12,7 +12,7 @@ description: Dynamic Web TWAIN SDK Documentation Schedule Stable Release Page
 
 ## 19.5.1 (12/04/2026) 
 
-Updated third-party libraries and service installers to enhance security.
+Updated third-party libraries and included security enhancements.
 
 ## 19.5 (10/27/2026)
 
