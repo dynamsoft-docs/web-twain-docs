@@ -11,9 +11,7 @@ description: "How to set up an access token to control the use of Dynamic Web TW
 
 You can enable access token to avoid the APIs of Dynamic Web TWAIN Service being called by unknown applications for better security.
 
-It can control the access via the JavaScript library and the REST APIs. Currently, only Windows is supported.
-
-
+It can control the access via the JavaScript library and the REST APIs.
 
 **Availability**
 
