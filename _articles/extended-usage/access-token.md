@@ -11,7 +11,29 @@ description: "How to set up an access token to control the use of Dynamic Web TW
 
 You can enable access token to avoid the APIs of Dynamic Web TWAIN Service being called by unknown applications for better security.
 
-It can control the access via the JavaScript library and the REST APIs. Currently, only Windows is supported.
+It can control the access via the JavaScript library and the REST APIs.
+
+**Availability**
+
+<div class="availability">
+<table>
+
+<tr>
+<td align="center">Windows</td>
+<td align="center">macOS</td>
+<td align="center">Linux</td>
+</tr>
+
+<tr>
+<td align="center">v19.5+ </td>
+<td align="center">not supported</td>
+<td align="center">not supported</td>
+</tr>
+
+</table>
+</div>
+
+
 
 ## How to Use Token Validation
 
@@ -69,7 +91,6 @@ Run the following to change the password.
 ## Access to the Configuration Page
 
 When the password is enabled, you need to enter the password to access <http://127.0.0.1:18625/>. Check the steps above to learn how to enable and disable the password.
-
 
 
 
