@@ -1034,6 +1034,8 @@ interface EditorSettings {
 }
 ```
 
+If `element` is not set, `createImageEditor()` shows the image editor over the whole page, on top of the viewer and its thumbnails. For an example, see [How can I show the default image editor tool?](/_articles/faq/show-default-image-editor.md).
+
 - [EnumDWT_WorkMode](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_workmode).
 
 
