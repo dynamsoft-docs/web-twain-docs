@@ -113,6 +113,8 @@ AcquireImage(
 - `errorCode`: The error code.
 - `errorString`: The error string.
 
+If you pass `deviceConfiguration` with the callbacks, `failureCallback` receives `deviceConfiguration` as its first argument.
+
 **Availability**
 
 <div class="availability">
@@ -196,13 +198,18 @@ function AcquireImage3() {
   }, failureCallback);
 }
 
+function failureCallbackWithConfiguration(configuration, errorCode, errorString) {
+  DWTObject.CloseSource();
+  alert(errorString);
+}
+
 function AcquireImage4() {
   DWTObject.SelectSource(function () {
     DWTObject.OpenSource();
     DWTObject.AcquireImage(
       deviceConfiguration,
       successCallback,
-      failureCallback
+      failureCallbackWithConfiguration
     );
   }, failureCallback);
 }
