@@ -30,7 +30,7 @@ There are 3 ways to verify whether your scanner is ICA compliant.
 
 - [Recommended & Easiest] Take advantage of our official demo page
 
-  - Open the [demo page](https://demo.dynamsoft.com/dwt/online_demo_scan.aspx) on [macOS]({{site.getstarted}}platform.html#browsers-on-macos)
+  - Open the [demo page](https://demo.dynamsoft.com/dwt/online_demo_scan.aspx) on [macOS]({{site.getstarted}}platform.html#supported-systems-and-browsers)
 
   > If you haven't installed Dynamic Web TWAIN, a dialog will show up for you to download and install it.
 

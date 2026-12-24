@@ -14,4 +14,4 @@ last_modified: 2022-06-10 04:40:03 +0000
 
 ## What types of webcams does the Webcam Capture addon support?
 
-The webcams supported are DirectShow Cameras which are either built into desktops/laptops or connected via USB. Please check <a href="{{site.getstarted}}hardware.html#directshow-cameras" target="_blank">here</a> for more information about these cameras and to check if your camera is DirectShow compliant.
+The webcams supported are DirectShow Cameras which are either built into desktops/laptops or connected via USB. Please check <a href="{{site.getstarted}}hardware.html#directshow" target="_blank">here</a> for more information about these cameras and to check if your camera is DirectShow compliant.

@@ -16,7 +16,7 @@ last_modified: 2026-01-21 16:11:13 -08:00
 
 - [Recommended] Take advantage of our official demo page
 
-  - Open the <a href="https://demo.dynamsoft.com/DWT/Webcam/online_demo_scan_Webcam.aspx" target="_blank">demo page</a> on <a href="{{site.getstarted}}platform.html#browsers-on-windows" target="_blank">Windows</a> 
+  - Open the <a href="https://demo.dynamsoft.com/DWT/Webcam/online_demo_scan_Webcam.aspx" target="_blank">demo page</a> on <a href="{{site.getstarted}}platform.html#supported-systems-and-browsers" target="_blank">Windows</a> 
 
   > If you haven't installed the Dynamic Web TWAIN Service, a dialog will show up for you to download and install it.
 

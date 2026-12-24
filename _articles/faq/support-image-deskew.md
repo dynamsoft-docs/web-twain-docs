@@ -18,7 +18,7 @@ Generally, there are two ways to automatically deskew an image.
 
 ### Enable the capability of a scanner
 
-> Applicable only to compatible <a href="{{site.getstarted}}hardware.html#twain-scanners" target="_blank">TWAIN scanners</a>
+> Applicable only to compatible <a href="{{site.getstarted}}hardware.html#twain" target="_blank">TWAIN scanners</a>
 
 There is a standard TWAIN capability called `ICAP_AUTOMATICDESKEW` which, when enabled, does the deskewing of all scanned images automatically. If your scanner supports this capability, you can enable the functionality through `Dynamic Web TWAIN` using the API [IfAutomaticDeskew](/_articles/info/api/WebTwain_Acquire.md#ifautomaticdeskew){:target="_blank"}
 

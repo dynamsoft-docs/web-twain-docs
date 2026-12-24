@@ -18,7 +18,7 @@ There are 3 ways to verify whether your scanner is SANE compliant.
 
 * [Recommended & Easiest] Take advantage of our official demo page
 
-  - Open the [demo page](https://demo.dynamsoft.com/dwt/online_demo_scan.aspx) on [Linux]({{site.getstarted}}platform.html#browsers-on-linux)
+  - Open the [demo page](https://demo.dynamsoft.com/dwt/online_demo_scan.aspx) on [Linux]({{site.getstarted}}platform.html#supported-systems-and-browsers)
 
   > If you haven't installed the Dynamic Web TWAIN Service, a dialog will show up for you to download and install it.
 
