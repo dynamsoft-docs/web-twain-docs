@@ -226,6 +226,7 @@ description: Dynamic Web TWAIN SDK Documentation API Reference Enumerations Page
 | TWFF_EXIF      | 9     | File format for use with digital cameras                                                  |
 | TWFF_PDF       | 10    | A file format from Adobe (TWAIN Spec 1.91)                                                |
 | TWFF_JP2       | 11    | A file format from the Joint Photographic Experts Group ISO/IEC 15444-1 (TWAIN Spec 1.91) |
+| TWFF_JPN       | 12    | TWAIN Spec 1.91                                                                           |
 | TWFF_JPX       | 13    | A file format from the Joint Photographic Experts Group ISO/IEC 15444-2 (TWAIN Spec 1.91) |
 | TWFF_DEJAVU    | 14    | A file format from LizardTech (TWAIN Spec 1.91)                                           |
 | TWFF_PDFA      | 15    | A file format from Adobe PDF/A, Version 1 (TWAIN Spec 2.0)                                |
@@ -301,8 +302,10 @@ Note:
 | Label      | Value |
 | :--------- | :---- |
 | PDF_AUTO   | 0     |
+| PDF_FAX3   | 1     |
 | PDF_FAX4   | 2     |
 | PDF_LZW    | 3     |
+| PDF_RLE    | 4     |
 | PDF_JPEG   | 5     |
 | PDF_JP2000 | 6     |
 | PDF_JBIG2  | 7     |
