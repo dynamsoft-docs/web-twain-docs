@@ -16,6 +16,11 @@ last_modified: 2024-09-19 08:47:35 +0000
 
 Dynamic Web TWAIN is a client-side JavaScript SDK. However, it does need to interact with the server when performing operations like uploading and downloading. This article introduces how to deploy an upload server using backend ASP.NET code.<br>
 
+> [!WARNING]
+> The server code in the download is a demo for a test machine. Do not put it on a server that others can reach. It accepts every file type, trusts the file name that the client sends, and saves the file in a folder below the server script. Its download and delete code does not check the `ImageName` parameter.
+>
+> Before production, accept only the file extensions that you need, make each file name on the server, store the files outside the web root, and escape the values that you return. Your application must authenticate each caller and check what the caller may do. [Server-side Scripting](/_articles/general-usage/server-side-scripting.md#how-to-process-uploaded-files) shows upload code that follows these rules.
+
 Please select your frontend language:
 
 <div class="multi-panel-switching-prefix"></div>
