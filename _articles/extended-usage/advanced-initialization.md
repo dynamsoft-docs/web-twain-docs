@@ -71,7 +71,7 @@ The resource files loaded from CDNs and package managers slightly differ from th
 <html>
     <head>
         <!-- Load resources from UNPKG CDN -->
-        <script src="https://unpkg.com/dwt@19.5.1/dist/dynamsoft.webtwain.min.js"></script>
+        <script src="https://unpkg.com/dwt@19.5.2/dist/dynamsoft.webtwain.min.js"></script>
     </head>
 
     <body>

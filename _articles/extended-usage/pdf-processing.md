@@ -85,7 +85,7 @@ DWTObject.Addon.PDF.Write.Setup({
     producer: "Dynamsoft Corporation",
     subject: "Demoing File",
     title: "Sample PDF Made by DWT",
-    version: 1.5,
+    version: "1.5",
     quality: 80
 });
 DWTObject.IfShowFileDialog = true;
@@ -106,7 +106,7 @@ DWTObject.Addon.PDF.Write.Setup({
     producer: "Dynamsoft Corporation",
     subject: "Demoing File",
     title: "Sample PDF Made by DWT",
-    version: 1.5,
+    version: "1.5",
     quality: 80,
     password: "dwtpassword"
 });
