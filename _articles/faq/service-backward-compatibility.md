@@ -71,7 +71,7 @@ On macOS and Linux, copying the resources of an older service into a newer servi
 <div class="multi-panel-start"></div>
 
 **Version 18.x**
-```javascript
+```text
 dwt_18.5.1.0828.dll
 DynamicImagex64.dll
 DynamicPdfCorex64_11.5.3.0828.dll
@@ -83,7 +83,7 @@ dbrx64_9.6.1.0312.dll
 ```
 
 **Version 17.x**
-```javascript
+```text
 dwt_17.3.5.1212.dll
 DynamicImagex64.dll
 DynamicPdfCorex64_11.4.0.0531.dll
@@ -98,7 +98,7 @@ x64
 ```
 
 **Version 16.x**
-```javascript
+```text
 dwt_16.2.6.1212.dll
 DynamicImagex64.dll
 DynamicPdfCorex64_11.1.0.0112.dll
@@ -113,7 +113,7 @@ x64
 ```
 
 **Version 15.x**
-```javascript
+```text
 dwt_15.3.4.1212.dll
 DynamicImagex64.dll
 DynamicPdfCorex64_10.3.3.0924.dll
@@ -132,7 +132,7 @@ x64
 <div class="multi-panel-start"></div>
 
 **Version 17.x**
-```javascript
+```text
 dwt_17.3.0.0531.dll
 DynamicPdfCorex64_11.4.0.0531.dll
 DynamicPdfRx64_11.4.0.0531.dll
@@ -140,42 +140,42 @@ libcrypto-1_1-x64.dll
 ```
 
 **Version 16.x**
-```javascript
+```text
 dwt_16.2.0.0112.dll
 DynamicPdfCorex64_11.1.0.0112.dll
 DynamicPdfRx64_11.1.0.0112.dll
 ```
 
 **Version 15.3.1**
-```javascript
+```text
 dwt_15.3.0.0116.dll
 DynamicPdfCorex64_10.3.3.0924.dll
 DynamicPdfRx64_10.3.3.0924.dll
 ```
 
 **Version 15.3**
-```javascript
+```text
 dwt_15.3.0.0107.dll
 DynamicPdfCorex64_10.3.3.0924.dll
 DynamicPdfRx64_10.3.3.0924.dll
 ```
 
 **Version 15.2**
-```javascript
+```text
 dwt_15.2.0.0924.dll
 DynamicPdfCorex64_10.3.3.0924.dll
 DynamicPdfRx64_10.3.3.0924.dll
 ```
 
 **Version 15.1**
-```javascript
+```text
 dwt_15.1.0.0806.dll
 DynamicPdfCorex64_10.3.2.0806.dll
 DynamicPdfRx64_10.3.2.0806.dll
 ```
 
 **Version 15.0**
-```javascript
+```text
 dwt_15.0.0.0625.dll
 DynamicPdfCorex64_10.3.1.0124.dll
 DynamicPdfRx64_10.3.1.0124.dll

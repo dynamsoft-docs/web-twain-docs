@@ -42,14 +42,14 @@ When you upload images from Dynamic Web TWAIN's buffer, you may receive the foll
 
     - If you are using ASP.NET, you can change the value at the following line in the Web.Config file.
 
-    ```javascript
-    <httpRuntime maxRequestLength="1000000" /> //You can change the value by yourself.
+    ```xml
+    <httpRuntime maxRequestLength="1000000" /> <!-- You can change the value by yourself. -->
     ```
 
     - If you are using PHP, you can change the value at the following line in the php.ini file
 
-    ```javascript
-    upload_max_filesize = 2M //You can change the value by yourself.
+    ```ini
+    upload_max_filesize = 2M ; You can change the value by yourself.
     ```
 
     - If you are using ASP
@@ -58,7 +58,7 @@ When you upload images from Dynamic Web TWAIN's buffer, you may receive the foll
 
             1. Start -> Run, type cmd.
             2. Go to C:\Inetpub\AdminScripts by typing: cd C:\Inetpub\AdminScripts
-            3. To view max request entity allowed: cscript adsutil.vbs set w3svc/AspMaxRequestEntityAllowed
+            3. To view max request entity allowed: cscript adsutil.vbs get w3svc/AspMaxRequestEntityAllowed
 
         Scenario #2: using ASP on IIS 7:
 

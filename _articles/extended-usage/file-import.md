@@ -201,7 +201,7 @@ The [`LoadImageFromBinary()`](/_articles/info/api/WebTwain_IO.md#loadimagefrombi
 
             function LoadFile() {
                 if (DWTObject) {
-                    DWTObject.IfShowFileDialog = true; // Disable file selection dialog
+                    DWTObject.IfShowFileDialog = true; // Enable file selection dialog
 
                     DWTObject.LoadImageEx(
                         "", // File path can be empty when file selection dialog is enabled
@@ -295,7 +295,7 @@ Base64 strings handle similarly to Blobs, but with [`LoadImageFromBase64Binary()
 
             function LoadFile() {
                 if (DWTObject) {
-                    DWTObject.IfShowFileDialog = true; // Disable file selection dialog
+                    DWTObject.IfShowFileDialog = true; // Enable file selection dialog
 
                     DWTObject.LoadImage(
                         "", // File path can be empty when file selection dialog is enabled

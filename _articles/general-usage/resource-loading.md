@@ -128,7 +128,7 @@ yarn add dwt
 
 The package managers provide dynamsoft.webtwain.min.mjs, which is an ECMAScript module containing core DWT resources, including add-on functionality. The files provided are the same regardless of the package manager used. The licensing restrictions for using add-on functionality are the same as those for files loaded from the CDN. This file is loaded as an ECMAScript module:
 
-```html
+```javascript
 import Dynamsoft from 'dwt';
 Dynamsoft.DWT.ResourcesPath = "your-resources-path"; // Load supporting resources from here
 Dynamsoft.DWT.ProductKey = "your-product-key";

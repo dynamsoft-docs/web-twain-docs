@@ -99,11 +99,11 @@ Many DWT editing APIs can use different built-in image interpolation methods to 
         <input type="number" id="degrees" name="degrees" value="0"><br>
 
         <label for="interpolation">Choose an interpolation method:</label>
-        <select id="interpolation" onchange="rotateImageExtended(event)">
-            <option value="Dynamsoft.DWT.EnumDWT_InterpolationMethod.IM_NEARESTNEIGHBOUR">Nearest neighbor</option>
-            <option value="Dynamsoft.DWT.EnumDWT_InterpolationMethod.IM_BILINEAR">Bilinear</option>
-            <option value="Dynamsoft.DWT.EnumDWT_InterpolationMethod.IM_BICUBIC">Bicubic</option>
-            <option value="Dynamsoft.DWT.EnumDWT_InterpolationMethod.IM_BESTQUALITY" selected>Best quality</option>
+        <select id="interpolation">
+            <option value="1">Nearest neighbor</option>
+            <option value="2">Bilinear</option>
+            <option value="3">Bicubic</option>
+            <option value="5" selected>Best quality</option>
         </select>
         <button type="button" onclick="rotateImageExtended(document.getElementById('degrees').value, document.getElementById('interpolation').value)">Rotate image</button>
 
@@ -135,7 +135,7 @@ Many DWT editing APIs can use different built-in image interpolation methods to 
                     DWTObject.CurrentImageIndexInBuffer,
                     rotationDegrees,
                     true,
-                    interpolationMethod,
+                    Number(interpolationMethod),
                     function () { console.log('Successfully rotated an image');},
                     function (errorCode, errorString) { console.log(errorString) }
                 )
@@ -164,11 +164,11 @@ These four groups of commonly used editing features may be called in a similar f
 
 ### Rotating Images
 
-- `DWTObject.Rotate(imageIndex, degrees)`
+- `DWTObject.Rotate(imageIndex, degrees, keepSize)`
 
 Rotate an image at the specified image index in the image buffer using an interpolation method specified by `Dynamsoft.DWT.EnumDWT_InterpolationMethod`:
 
-- `DWTObject.RotateEx(imageIndex, degrees, interpolationMethod)`
+- `DWTObject.RotateEx(imageIndex, degrees, keepSize, interpolationMethod)`
 
 Rotate the specified image 90 degrees counterclockwise:
 

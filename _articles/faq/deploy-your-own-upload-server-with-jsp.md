@@ -139,7 +139,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
          message: &quot;There is no image in buffer.&quot;
       });
     }
-  }
+  });
 }
 </code></pre>
 <ol start="3">
@@ -219,7 +219,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
         message: &quot;There is no image in buffer.&quot;
       });
     }
-  }
+  });
 }
 </code></pre>
 <ol start="3">
@@ -299,7 +299,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
          message: &quot;There is no image in buffer.&quot;
       });
     }
-  }
+  });
 }
 </code></pre>
 <ol start="3">
@@ -379,7 +379,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
         message: &quot;There is no image in buffer.&quot;
       });
     }
-  }
+  });
 }
 </code></pre>
 <ol start="3">
@@ -459,7 +459,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
         message: &quot;There is no image in buffer.&quot;
       });
     }
-  }
+  });
 }
 </code></pre>
 <ol start="3">

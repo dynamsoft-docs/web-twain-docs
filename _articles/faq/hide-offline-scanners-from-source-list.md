@@ -20,7 +20,7 @@ If your requirement is to hide some specific devices (e.g. hide all Epson scanne
 
 ```javascript
 var sources = DWTObject.GetSourceNames();
-for (var i = 0; i < sources.length; i++) {
+for (var i = sources.length - 1; i >= 0; i--) {
   if (sources[i].toLowerCase().indexOf("epson") != -1) {
     sources.splice(i, 1);
   }

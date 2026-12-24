@@ -30,29 +30,29 @@ You can install Dynamic Web TWAIN Service silently using the following commands:
 
 - Windows
 
-```javascript
+```cmd
 msiexec /i "/path/to/DynamicWebTWAINServiceSetup.msi" /qn
 
 ```
 
 - macOS
 
-```javascript
-// Install
+```shell
+# Install
 sudo installer -pkg /path/to/DynamicWebTWAINServiceSetup.pkg -target /Applications
-// Stop service
+# Stop service
 sudo launchctl unload /Library/LaunchAgents/com.dynamsoft.dynamicwebtwainservicex64.plist
-// Start service
+# Start service
 launchctl load /Library/LaunchAgents/com.dynamsoft.dynamicwebtwainservicex64.plist
 
 ```
 
-• Linux
+- Linux
 
-```javascript
+```shell
 sudo dpkg -i /path/to/DynamicWebTWAINServiceSetup.deb
 
-// or
+# or
 
 sudo rpm -i path/to/DynamicWebTWAINServiceSetup.rpm
 ```
@@ -63,29 +63,29 @@ sudo rpm -i path/to/DynamicWebTWAINServiceSetup.rpm
 
 - Windows
 
-```javascript
+```cmd
 msiexec /i "/path/to/DynamsoftServiceSetup.msi" /qn
 
 ```
 
 - macOS
 
-```javascript
-// Install
+```shell
+# Install
 sudo installer -pkg /path/to/DynamsoftServiceSetup.pkg -target /Applications
-// Stop service
+# Stop service
 sudo launchctl unload /Library/LaunchAgents/com.dynamsoft.dynamsoftservicex64.plist
-// Start service
+# Start service
 launchctl load /Library/LaunchAgents/com.dynamsoft.dynamsoftservicex64.plist
 
 ```
 
-• Linux
+- Linux
 
-```javascript
+```shell
 sudo dpkg -i /path/to/DynamsoftServiceSetup.deb
 
-// or
+# or
 
 sudo rpm -i path/to/DynamsoftServiceSetup.rpm
 ```

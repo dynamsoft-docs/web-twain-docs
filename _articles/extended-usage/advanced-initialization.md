@@ -32,7 +32,7 @@ The resource files loaded from CDNs and package managers slightly differ from th
         <script>
             var DWTObject; // Use this to store the WebTwain object after retrieval
 
-            Dynamsoft.DWT.ResourcesPath = "https://cdn.jsdelivr.net/dwt@latest/dist"; // Load supporting resources from here
+            Dynamsoft.DWT.ResourcesPath = "https://cdn.jsdelivr.net/npm/dwt@latest/dist"; // Load supporting resources from here
             Dynamsoft.DWT.ProductKey = ""; // Add product key here
             //You need to set the service installer location here since the installer's size exceeds jsdelivr's limit. 
             //You'd better host the installers in your own environment.
@@ -263,14 +263,14 @@ This method creates a `WebTwain` instance, and makes it available through the su
 
 `Dynamsoft.DWT.CreateDWTObject()` can also set network configurations with an overloaded method like so:
 
-```javascript
+```typescript
 CreateDWTObject(
     ContainerId: string, 
     host: string, 
     port: string | number, 
     portSSL: string | number, 
     successCallBack: (DWTObject: WebTwain) => void,
-    failureCallBack: ({code: number, message: string}) => void
+    failureCallBack: (error: {code: number, message: string}) => void
 ): void;
 ```
 

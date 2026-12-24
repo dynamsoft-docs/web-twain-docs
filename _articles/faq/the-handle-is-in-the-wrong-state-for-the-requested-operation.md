@@ -47,14 +47,14 @@ When you upload images in Dynamic Web TWAIN's buffer, you may receive the follow
 
     If you are using ASP.NET, you can change the value at the following line in the "Web.Config" file.
 
-    ```javascript
+    ```xml
     <httpRuntime maxRequestLength="1000000" />
-    //You can change the value by yourself.
+    <!-- You can change the value by yourself. -->
     ```
 
     If you are using PHP, you can change the value at the following line in the php.ini file.
-    ```javascript
-    upload_max_filesize = 2M (You can change the value by yourself.)
+    ```ini
+    upload_max_filesize = 2M ; You can change the value by yourself.
     ```
     
 2. Please set the port number of the HTTP server in your code. You can use the [HTTPPort](/_articles/info/api/WebTwain_IO.md#httpport) property to set the port number.

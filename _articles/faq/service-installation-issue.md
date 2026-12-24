@@ -40,7 +40,7 @@ Run 'Command Prompt' as administrator, go to C:\WINDOWS\system32, then execute t
 ``` shell
 wmic product where name="Dynamsoft Service" call uninstall /nointeractive
 
-//from v19.0+
+REM from v19.0+
 wmic product where name="Dynamic Web TWAIN Service" call uninstall /nointeractive
 ```
 
@@ -51,6 +51,6 @@ and then run the following command to install Dynamic Web TWAIN Service.
 ``` shell
 msiexec  /i  "/path/to/DynamsoftServiceSetup.msi"   /qn
 
-//from v19.0+
+REM from v19.0+
 msiexec  /i  "/path/to/DynamicWebTWAINServiceSetup.msi"   /qn
 ```

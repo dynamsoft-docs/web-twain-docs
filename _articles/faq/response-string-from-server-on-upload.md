@@ -14,8 +14,8 @@ last_modified: 2022-10-21 14:05:54 +0000
 
 ## How can I get a response string from my HTTP Server if the upload succeeds or fails?
 
-```javascript
-Every HTTP upload method has two callbacks with signatures like this
+```typescript
+// Every HTTP upload method has two callbacks with signatures like this
 onEmptyResponse: () => void,
 onServerReturnedSomething: (
 errorCode: number,

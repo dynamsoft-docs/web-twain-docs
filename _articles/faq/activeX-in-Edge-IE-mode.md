@@ -33,7 +33,7 @@ Microsoft is <a href="https://www.microsoft.com/en-us/edge/business/ie-mode" tar
 
 4. Run the following command to force the update of the group policy
 ``` shell
-`gpupdate /force`
+gpupdate /force
 ```
 
 5. Go to edge://compat/iediagnostic to open the Microsoft Edge Compatibility tab. Check under the Group policy settings to make sure the policy is applied.

@@ -86,7 +86,7 @@ DWTObject.Addon.BarcodeReader.decode(imageIndex)
         // Remove the indicator
         Dynamsoft.DWT.OnWebTwainPostExecute();
         for (var i = 0; i < textResults.length; i++) {
-            console.log(textResults[i].BarcodeText);
+            console.log(textResults[i].barcodeText);
         }
     }, function(error) {
         // Remove the indicator
@@ -105,7 +105,7 @@ The runtime settings of the add-on give you access to a wide array of customizab
 
 By default, the add-on will read all the supported barcode types from the image. (See the `Supported Symbologies` [here](https://www.dynamsoft.com/Products/Barcode-Types.aspx))
 
-If your license only covers a subset of the full list or you want to read specific barcode types, you can use `barcodeFormatIds` and `barcodeFormatIds2` to specify the barcode format(s). For example, to enable only 1D barcode reading, you can use the following code snippet:
+If your license only covers a subset of the full list or you want to read specific barcode types, you can use `barcodeFormatIds` and `barcodeFormatIds_2` to specify the barcode format(s). For example, to enable only 1D barcode reading, you can use the following code snippet:
 
 ``` javascript
 DWTObject.Addon.BarcodeReader.getRuntimeSettings()
@@ -126,7 +126,7 @@ DWTObject.Addon.BarcodeReader.getRuntimeSettings()
         // Remove the indicator
         Dynamsoft.DWT.OnWebTwainPostExecute();
         for (var i = 0; i < textResults.length; i++) {
-            console.log(textResults[i].BarcodeText);
+            console.log(textResults[i].barcodeText);
         }
     }, function(error) {
         // Remove the indicator
@@ -245,7 +245,7 @@ DWTObject.Addon.BarcodeReader.initRuntimeSettingsWithString(JSONString)
         console.log("No barcode found");
     } else {
         for (var i = 0; i < textResults.length; i++) {
-            console.log(textResults[i].BarcodeText);
+            console.log(textResults[i].barcodeText);
         }
     }
 }, function(error) {
@@ -299,8 +299,6 @@ The following code reads all images and uses those with barcodes to separate ima
 var aryIndices = [],
     bBarcodeFound = false,
     ProcssedImagesCount = 0;
-j;
-
 function ReadBarcode(index) {
     DWTObject.Addon.BarcodeReader.decode(index)
         .then(function(results) {

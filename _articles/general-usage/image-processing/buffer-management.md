@@ -157,7 +157,7 @@ DWTObject.TagImages([0, 1], "title");
 This applies the tag to the first and second images in the buffer (zero-indexed). If image indices are not known ahead of time, it's also useful to apply the tag to the currently displayed image in the viewer, via the [`CurrentImageIndexInBuffer`](/_articles/info/api/WebTwain_Buffer.md#currentimageindexinbuffer) property. This allows the user to tag the image upon inspection.
 
 ```javascript
-DWTObject.TagImages([DWTObject.CurrentImageInBuffer], "title");
+DWTObject.TagImages([DWTObject.CurrentImageIndexInBuffer], "title");
 ```
 
 Rather than applying tags to existing images, it is possible to tag images as they enter the buffer via [SetDefaultTag()](/_articles/info/api/WebTwain_Buffer.md#setdefaulttag). By changing the default tag in reaction to application state, the web application can create rich image tagging logic:
@@ -310,9 +310,9 @@ The image buffer provides event callbacks which can be used to customize buffer 
 
 ```javascript
 DWTObject.RegisterEvent('OnBufferChanged',
-    function (bufferChangeInfo: BufferChangeInfo) {
+    function (bufferChangeInfo) {
     }
-): boolean;
+);
 ```
 
 - [`OnBitmapChanged`](/_articles/info/api/WebTwain_Buffer.md#onbitmapchanged) triggers whenever image data changes. Specifically, when:

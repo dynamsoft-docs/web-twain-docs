@@ -50,13 +50,13 @@ When attempting to upload images using any of the HTTPUpload\*\*\* methods the u
     - Please reset the maximum transferable data size. If you are using `ASP.NET` , you can change the value in the following line in the `Web.Config` file.
 
     ```xml
-    <httpRuntime maxRequestLength="1000000"/> // In kilobytes
+    <httpRuntime maxRequestLength="1000000"/> <!-- In kilobytes -->
     ```
 
     This line may also be required
 
     ```xml
-    <requestLimits maxAllowedContentLength="300000000" /> // In bytes
+    <requestLimits maxAllowedContentLength="300000000" /> <!-- In bytes -->
     ```
 
     The following is an example config file

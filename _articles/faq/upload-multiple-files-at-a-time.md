@@ -41,7 +41,7 @@ function UploadAsJPG() {
     };
 
     var onServerReturnedSomething = function (ecode,estring,resp) {
-        console(resp);
+        console.log(resp);
     }
 
     var convertImage = function (_index) {

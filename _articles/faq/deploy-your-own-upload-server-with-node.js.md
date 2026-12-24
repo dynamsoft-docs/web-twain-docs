@@ -155,7 +155,7 @@ Please ensure that Node.js is installed. The recommended version is v20.13.1.
         message: &quot;There is no image in buffer.&quot;
       });
     }
-  }
+  });
 }
 </code></pre>
 <ol start="4">
@@ -237,7 +237,7 @@ Please ensure that Node.js is installed. The recommended version is v20.13.1.
         message: &quot;There is no image in buffer.&quot;
       });
     }
-  }
+  });
 }
 </code></pre>
 <ol start="4">
@@ -319,7 +319,7 @@ Please ensure that Node.js is installed. The recommended version is v20.13.1.
         message: &quot;There is no image in buffer.&quot;
       });
     }
-  }
+  });
 }
 </code></pre>
 <ol start="4">
@@ -401,7 +401,7 @@ Please ensure that Node.js is installed. The recommended version is v20.13.1.
         message: &quot;There is no image in buffer.&quot;
       });
     }
-  }
+  });
 }
 </code></pre>
 <ol start="4">
@@ -483,7 +483,7 @@ Please ensure that Node.js is installed. The recommended version is v20.13.1.
         message: &quot;There is no image in buffer.&quot;
       });
     }
-  }
+  });
 }
 </code></pre>
 <ol start="4">

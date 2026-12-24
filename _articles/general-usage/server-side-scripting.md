@@ -606,13 +606,13 @@ The following code uses ASP.NET (CSharp)
 * Configure the server (Gmail as an example)
 
 ``` xml
-‹system.net›
-‹mailSettings›
-    ‹smtp from="***@gmail.com"›
-        ‹network host="smtp.gmail.com" port="25" userName="***@gmail.com" password="***" enableSsl="true"/›
-    ‹/smtp›
-‹/mailSettings›
-‹/system.net›
+<system.net>
+<mailSettings>
+    <smtp from="***@gmail.com">
+        <network host="smtp.gmail.com" port="25" userName="***@gmail.com" password="***" enableSsl="true"/>
+    </smtp>
+</mailSettings>
+</system.net>
 ```
 
 * Make use of the `System.Net.Mail` namespace 
@@ -678,7 +678,7 @@ using (System.Data.SqlClient.SqlCommand sqlcmd_getData = new System.Data.SqlClie
     System.Data.SqlClient.SqlDataReader sdrRecordset = sqlcmd_getData.ExecuteReader();
     sdrRecordset.Read();
     String imgName = sdrRecordset["document_name"].ToString();
-    String imgNameExtension = imgName.Substring(imgName.LastIndexOf("."));
+    String imgNameExtension = imgName.Substring(imgName.LastIndexOf(".") + 1);
     // Reads the file data as byte array
     byte[] byFileData = (byte[])sdrRecordset["document_data"];
     sdrRecordset.Close();

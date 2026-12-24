@@ -61,7 +61,7 @@ DWT provides a variety of built-in `HTTP ` upload APIs. Here, we demonstrate usi
             function upload() {
                 // Create path to server-side script
                 var url = "https://demo.dynamsoft.com/sample-uploads/"; // Path to demo script which has SSL certificate
-                DWTObject.HTTPPort = 433; // Using default HTTPS port, can be modified as needed
+                DWTObject.HTTPPort = 443; // Using default HTTPS port, can be modified as needed
                 DWTObject.IfSSL = true; // Enable HTTPS
                 
                 var fileName = "SampleFile.pdf";
@@ -136,7 +136,7 @@ function uploadThroughAJAX(imageBufferIndices, fileFormat) {
     DWTObject.ConvertToBlob(
         imageBufferIndices,
         fileFormat,
-        function(result, _indices, fileFormat) {
+        async function(result, _indices, fileFormat) {
             var url = "https://YOUR-SITE:PORT/PATH/TO/SCRIPT.aspx";
             var fileName = "SampleFile" + getExtension(fileFormat);
             var formData = new FormData();
@@ -230,6 +230,7 @@ Check out how to use the Uploader in the following code snippets
     <body>
         <div id="processbar" style="width:0%;height: 10px;background-color: blue;"></div>
         <button onclick="useUploader(DWTObject.SelectedImagesIndices, Dynamsoft.DWT.EnumDWT_ImageType.IT_PDF);">UseUploader</button>
+        <div id="dwtcontrolContainer"></div>
         <script type="text/javascript">
             var dsUploadManager;
 
@@ -251,7 +252,7 @@ Check out how to use the Uploader in the following code snippets
                         var job = dsUploadManager.CreateJob();
                         // Configure the Job
                         job.ServerUrl = "....";
-                        var fileName = "SampleFile" + getExtension(type);
+                        var fileName = "SampleFile.pdf";
                         job.SourceValue.Add(url, fileName);
                         job.OnUploadTransferPercentage = function (obj, percentage) {
                             console.log(percentage)

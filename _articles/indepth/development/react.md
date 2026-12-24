@@ -20,7 +20,7 @@ Make sure you have [node](https://nodejs.org/) installed. `node 20.18.2` is used
 ### Create a React project using Vite:
 
 ``` cmd
-npm create vite@latest dwt-react --template react
+npm create vite@latest dwt-react
 ```
 
 After running this, you will need to select the following options:

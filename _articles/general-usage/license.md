@@ -107,7 +107,7 @@ To use a full license key, set the value of [`Dynamsoft.DWT.ProductKey`](/_artic
 2. Assign the license key string to [`Dynamsoft.DWT.ProductKey`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#productkey):
 
    ```javascript
-   Dynamsoft.DWT.ProductKey = 'f********;'; // Use an offline key
+   Dynamsoft.DWT.ProductKey = 'f********'; // Use an offline key
    ```
 
 3. Load (or reload, if replacing an existing key) the web application and see that it starts scanning.

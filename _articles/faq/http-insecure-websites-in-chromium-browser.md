@@ -21,7 +21,7 @@ When users access a public HTTP website that uses the Dynamic Web TWAIN SDK in C
 
 In the browser console, you may see the following **error message**
 
-```javascript
+```text
 Access to XMLHttpRequest at 'http://127.0.0.1:****' from origin 'http://yourwebsiteURL' has been blocked by CORS policy:
 The request client is not a secure context and the resource is in more-private address space `local`.
 ```
