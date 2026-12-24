@@ -219,7 +219,7 @@ DWTObject.LoadImageEx(
 
 **Remark**
 
-[Load Guide](/_articles/general-usage/scanner-image-acquisition.md#load-files)
+[Load Guide](/_articles/extended-usage/file-import.md#loading-files-with-file-paths)
 
 ---
 
@@ -309,7 +309,7 @@ DWTObject.ConvertToBase64(
 
 **Remark**
 
-[Load Guide](/_articles/general-usage/scanner-image-acquisition.md#load-files-in-binary-or-base64-string-format)
+[Load Guide](/_articles/extended-usage/file-import.md#loading-files-from-base64-strings)
 
 ---
 
@@ -389,7 +389,7 @@ DWTObject.ConvertToBlob(
 
 **Remark**
 
-[Load Guide](/_articles/general-usage/scanner-image-acquisition.md#load-files-in-binary-or-base64-string-format)
+[Load Guide](/_articles/extended-usage/file-import.md#loading-files-from-binary-blobs)
 
 ---
 
@@ -442,7 +442,7 @@ LoadDibFromClipboard(
 
 **Usage Notes**
 
-If called without any callback functions, these methods (except for [`LoadImageFromBinary()`](/_articles/info/api/WebTwain_IO.md#loadimagefrombinary) ) become synchronously and return a boolean value to indicate whether it succeeded.
+If called without any callback functions, these methods (except for [`LoadImageFromBinary()`](/_articles/info/api/WebTwain_IO.md#loadimagefrombinary)) become synchronous and return a boolean value to indicate whether it succeeded.
 
 However, calling them asynchronously is recommended.
 
@@ -1062,7 +1062,7 @@ FTPUploadAsMultiPageTIFF(
 
 ## FTPUserName
 
-The user name to connect to the FTP.
+The user name to connect to the FTP server.
 
 **Syntax**
 
@@ -1096,7 +1096,7 @@ FTPUserName: string;
 
 ## FTPPassword
 
-The password to connect to the FTP.
+The password to connect to the FTP server.
 
 **Syntax**
 
@@ -1130,7 +1130,7 @@ FTPPassword: string;
 
 ## FTPPort
 
-The port to connect to the FTP.
+The port to connect to the FTP server.
 
 **Syntax**
 
@@ -1164,7 +1164,7 @@ FTPPort: number;
 
 ## IfPASVMode
 
-Return or set whether to use passive mode when connect to the FTP.
+Return or set whether to use passive mode when connecting to the FTP server.
 
 **Syntax**
 
@@ -1222,7 +1222,7 @@ HTTPUserName: string;
 
 ## HTTPDownload()
 
-Download the specified file via a HTTP Get request.
+Download the specified file via an HTTP Get request.
 
 **Syntax**
 
@@ -1292,13 +1292,13 @@ DWTObject.HTTPDownload("localhost", "/files/sample.tif", onSuccess, onFailure);
 
 **Remark**
 
-[Download Guide](/_articles/general-usage/scanner-image-acquisition.md#download)
+[Download Guide](/_articles/extended-usage/file-import.md#downloading-files-over-https)
 
 ---
 
 ## HTTPDownloadEx()
 
-Download the specified file via a HTTP Get request.
+Download the specified file via an HTTP Get request.
 
 **Syntax**
 
@@ -1383,13 +1383,13 @@ DWTObject.HTTPDownloadEx(
 
 **Remark**
 
-[Download Guide](/_articles/general-usage/scanner-image-acquisition.md#download)
+[Download Guide](/_articles/extended-usage/file-import.md#downloading-files-over-https)
 
 ---
 
 ## HTTPDownloadThroughPost()
 
-Download the specified file via a HTTP Post request.
+Download the specified file via an HTTP Post request.
 
 **Syntax**
 
@@ -1445,7 +1445,7 @@ HTTPDownloadThroughPost(
 
 ## HTTPUpload()
 
-Upload the specified image(s) via a HTTP Post.
+Upload the specified image(s) via an HTTP Post request.
 
 **Syntax**
 
@@ -1493,9 +1493,9 @@ HTTPUpload(
 
 `onServerReturnedSomething`: A callback function that is executed if the response is not empty. The accepted response type is `string`.
 
-- `errorCode` The error code.
-- `errorString` The error string.
-- `response` The response string.
+- `errorCode`: The error code.
+- `errorString`: The error string.
+- `response`: The response string.
 
 **Availability**
 
@@ -1547,13 +1547,13 @@ function OnServerReturnedSomething(errCode, errString, responseStr) {
 
 **Remark**
 
-[Upload Guide](/_articles/general-usage/image-export/index.md#upload)
+[Upload Guide](/_articles/general-usage/image-export/server-upload.md#uploading-over-http)
 
 ---
 
 ## HTTPUploadThroughPutEx()
 
-Upload the specified image via a HTTP Put request.
+Upload the specified image via an HTTP Put request.
 
 **Syntax**
 
@@ -1611,7 +1611,7 @@ HTTPUploadThroughPutEx(
 
 ## HTTPUploadThroughPost()
 
-Upload the specified image via a HTTP Post request.
+Upload the specified image via an HTTP Post request.
 
 **Syntax**
 
@@ -1702,7 +1702,7 @@ DWTObject.HTTPUploadThroughPost(
 
 ## HTTPUploadThroughPostEx()
 
-Upload the specified image in a specific image format via a HTTP Post request.
+Upload the specified image in a specific image format via an HTTP Post request.
 
 **Syntax**
 
@@ -1771,7 +1771,7 @@ If you want to use this method to upload / download files through HTTPS, please 
 
 ## HTTPUploadAllThroughPostAsMultiPageTIFF()
 
-Upload all images in the buffer as a TIFF file via a HTTP Post request.
+Upload all images in the buffer as a TIFF file via an HTTP Post request.
 
 **Syntax**
 
@@ -1834,7 +1834,7 @@ If you want to use this method to upload / download files through HTTPS, please 
 
 ## HTTPUploadAllThroughPostAsPDF()
 
-Upload all images in the buffer as a PDF file via a HTTP Post request.
+Upload all images in the buffer as a PDF file via an HTTP Post request.
 
 **Syntax**
 
@@ -1897,7 +1897,7 @@ If you want to use this method to upload / download files through HTTPS, please 
 
 ## HTTPUploadThroughPostAsMultiPagePDF()
 
-Upload all selected images in the buffer as a PDF file via a HTTP Post request.
+Upload all selected images in the buffer as a PDF file via an HTTP Post request.
 
 **Syntax**
 
@@ -1960,7 +1960,7 @@ If you want to use this method to upload / download files through HTTPS, please 
 
 ## HTTPUploadThroughPostAsMultiPageTIFF()
 
-Upload all selected images in the buffer as a TIFF file via a HTTP Post request.
+Upload all selected images in the buffer as a TIFF file via an HTTP Post request.
 
 **Syntax**
 
@@ -2099,7 +2099,7 @@ A Promise object of the response that is resolved based on the `responseType` pa
 
 **Usage notes**
 
-Supported blob type: `image/jpeg`, `image/png`, `image/bmp`, `image/tiff`, `application/pdf`, `image/jpg`, `image/tif`.
+Supported blob types: `image/jpeg`, `image/png`, `image/bmp`, `image/tiff`, `application/pdf`, `image/jpg`, `image/tif`.
 
 ---
 
@@ -2241,7 +2241,7 @@ readonly HTTPPostResponseString: string;
 
 ## MaxUploadImageSize
 
-Return or set the maximum allowed size of a file to upload (in bytes). The default value is `-1` which indicates there is no limit over the upload size. The value should be equal or smaller than `2147483647` which essentially means `2 GB`.
+Return or set the maximum allowed size of a file to upload (in bytes). The default value is `-1` which indicates there is no limit over the upload size. The value should be equal to or smaller than `2147483647` which essentially means `2 GB`.
 
 **Syntax**
 
@@ -2275,7 +2275,7 @@ MaxUploadImageSize: number;
 
 ## OnInternetTransferPercentage
 
-This event is triggered multiple times during a HTTP upload or download request.
+This event is triggered multiple times during an HTTP upload or download request.
 
 **Syntax**
 
@@ -2367,7 +2367,7 @@ ConvertToBase64(
 
 **Usage Notes**
 
-`getData()` returns the pure base64 string without the data URI scheme. For example, "/9j/4AAQSkZJRgABA...". If you want to use the string, you probably need to add the scheme. For example, "data:image/png; base64, /9j/4AAQSkZJRgABA...".
+`getData()` returns the pure base64 string without the data URI scheme. For example, "/9j/4AAQSkZJRgABA...". If you want to use the string, you probably need to add the scheme. For example, "data:image/jpeg;base64,/9j/4AAQSkZJRgABA...".
 
 **Example**
 
@@ -2397,7 +2397,7 @@ DWTObject.ConvertToBase64(
     bufferIndices,
     Dynamsoft.DWT.EnumDWT_ImageType.IT_PDF, // Encode image as PDF
     (base64Result, indices) => {
-        console.log(base64Result.getData(0, base64Result.getLength())));
+        console.log(base64Result.getData(0, base64Result.getLength()));
     },
     (errorCode, errorString) => {
         console.log(errorString);
@@ -2501,11 +2501,11 @@ OutputSelectedAreaAsync(
 
 `index`: Image to be copied from.
 
-`area`: Area of image to be copied. X,Y is top left corner origin, width and height is size of area to be copied
+`area`: Area of image to be copied. `x` and `y` are the coordinates of the top-left corner. `width` and `height` are the size of the area to be copied.
 
 `type`: The target image type of the blob/base64 (See [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype) for allowable types).
 
-`imageFormatType`: Specify if the return should be Blob or base64 string ([`Dynamsoft.DWT.EnumDWT_ImageFormatType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imageformattype) for values)
+`imageFormatType`: Specify if the return should be Blob or base64 string ([`Dynamsoft.DWT.EnumDWT_ImageFormatType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imageformattype) for values).
 
 **Availability**
 
@@ -2729,7 +2729,7 @@ SaveAsPDF(
 
 **Usage notes**
 
-Learn about [how to config PDF save settings](/_articles/info/api/Addon_PDF.md#writesetup).
+Learn about [how to configure PDF save settings](/_articles/info/api/Addon_PDF.md#writesetup).
 
 If you would like to save images by showing the 'Save File' dialog box, you can set [`IfShowFileDialog`](/_articles/info/api/WebTwain_IO.md#ifshowfiledialog) to `true`.
 
@@ -2886,8 +2886,8 @@ SaveAllAsMultiPageTIFF(
 
 `failureCallback`: A callback function that is executed if the request fails.
 
-- `errorCode` The error code.
-- `errorString` The error string.
+- `errorCode`: The error code.
+- `errorString`: The error string.
 
 **Availability**
 
@@ -2973,7 +2973,7 @@ SaveAllAsPDF(
 
 **Usage notes**
 
-Learn about [how to config PDF save settings](/_articles/info/api/Addon_PDF.md#writesetup).
+Learn about [how to configure PDF save settings](/_articles/info/api/Addon_PDF.md#writesetup).
 
 If you would like to save images by showing the 'Save File' dialog box, you can set [`IfShowFileDialog`](/_articles/info/api/WebTwain_IO.md#ifshowfiledialog) to true.
 
@@ -3033,7 +3033,7 @@ SaveSelectedImagesAsMultiPagePDF(
 
 **Usage notes**
 
-Learn about [how to config PDF save settings](/_articles/info/api/Addon_PDF.md#write-setup).
+Learn about [how to configure PDF save settings](/_articles/info/api/Addon_PDF.md#writesetup).
 
 If you would like to save images by showing the 'Save File' dialog box, you can set [`IfShowFileDialog`](/_articles/info/api/WebTwain_IO.md#ifshowfiledialog) to `true`.
 
@@ -3093,7 +3093,7 @@ SaveSelectedImagesAsMultiPageTIFF(
 
 **Usage notes**
 
-If called without any callback functions, these methods become synchronously and return a boolean value to indicate whether it succeeded. However, calling them asynchronously is recommended.
+If called without any callback functions, these methods become synchronous and return a boolean value to indicate whether it succeeded. However, calling them asynchronously is recommended.
 
 If you would like to save images by showing the 'Save File' dialog box, you can set [`IfShowFileDialog`](/_articles/info/api/WebTwain_IO.md#ifshowfiledialog) to `true`.
 
@@ -3101,7 +3101,7 @@ If you would like to save images by showing the 'Save File' dialog box, you can 
 
 ## saveBlob()
 
-Save image which are in blob format.
+Save images which are in blob format.
 
 **Syntax**
 
@@ -3147,7 +3147,7 @@ saveBlob(
 
 **Usage notes**
 
-Supported blob type: `image/jpeg`, `image/png`, `image/bmp`, `image/tiff`, `application/pdf`, `image/jpg`, `image/tif`.
+Supported blob types: `image/jpeg`, `image/png`, `image/bmp`, `image/tiff`, `application/pdf`, `image/jpg`, `image/tif`.
 
 ---
 
@@ -3233,7 +3233,7 @@ SetTiffCustomTag(
 
 The method `SetTiffCustomTag()` sets one or up to 32 tags to be added to a TIFF file when generating it. The content of the tags can be plain text or a base64-encoded string. If it's encoded, it'll be decoded when generating the TIFF file.
 
-To make sure you don't included unwanted tags, call [`ClearTiffCustomTag()`](/_articles/info/api/WebTwain_IO.md#cleartiffcustomtag) to clear old tags before setting up new ones.
+To make sure you don't include unwanted tags, call [`ClearTiffCustomTag()`](/_articles/info/api/WebTwain_IO.md#cleartiffcustomtag) to clear old tags before setting up new ones.
 
 **Example**
 
@@ -3589,9 +3589,9 @@ ShowFileDialog(
 
 The `filter` is a concatenation of **pattern strings** of valid file extensions. Each pattern string has a **text label**. The text label precedes the pattern string and is separated by a pipe `|`. The pattern string is a combination of semicolon-separated valid file extensions with asterisks.
 
-For example, the following is a single entry that allows JPG, PNG, and TIF: `JPG, PNG and TIF|*.jpg;*png;*.tif`. You can concatenate multiple combinations separated by pipes `|`, e.g. `BMP|*.bmp|TIF|*.tif|JPG|*.jpg|PNG|*.png|PDF|*.pdf` creates one entry for each of the five file types instead of combining multiple file types into one entry.
+For example, the following is a single entry that allows JPG, PNG, and TIF: `JPG, PNG and TIF|*.jpg;*.png;*.tif`. You can concatenate multiple combinations separated by pipes `|`, e.g. `BMP|*.bmp|TIF|*.tif|JPG|*.jpg|PNG|*.png|PDF|*.pdf` creates one entry for each of the five file types instead of combining multiple file types into one entry.
 
-The open-file dialog display the combinations in order in the file type drop-down. You can use the `filterIndex` argument to set the default combination to use (1-indexed). On macOS, the string is different, e.g. `JPG, PNG , TIF`. To show all files, use `All Files | *.*`. Do not include spaces in the pattern string.
+The open-file dialog displays the combinations in order in the file type drop-down. You can use the `filterIndex` argument to set the default combination to use (1-indexed). On macOS, the string is different, e.g. `JPG,PNG,TIF`. To show all files, use `All Files|*.*`. Do not include spaces in the pattern string.
 
 This method triggers the [`OnGetFilePath`](/_articles/info/api/WebTwain_IO.md#ongetfilepath) event even when it fails. If multiple files are selected, the event triggers multiple times.
 
@@ -3632,7 +3632,7 @@ DWTObject.ShowFileDialog(
 ## Print()
 
 > [!NOTE]
-> This API has been deprecated as of release 19.3. Please use the [`PrintEX()`](#printex) function.
+> This API has been deprecated as of release 19.3. Please use the [`PrintEx()`](#printex) function.
 
 Export all image data in the buffer to a new browser window and use the browser's built-in print feature to print the image(s).
 
@@ -3835,8 +3835,8 @@ saveToLocalStorage(
 - `password`: The password of the specified storage folder.
 - `maxThreads`: The maximum number of threads used for saving. You can set this to improve the speed. The default value is 1. Available for v19.4+. Windows only.
 - `indices`: Specify the indices to save.
-    - If not set, means all images in buffer.
-    - If set to `[]`, all cache in the specified storage folder will be clear.
+    - If not set, all images in the buffer are saved.
+    - If set to `[]`, all cache in the specified storage folder will be cleared.
 
 **Return value**
 
@@ -3867,7 +3867,7 @@ A Promise object which will be resolved with the array of image ids which are sa
 **Usage notes**
 
 - Each time this method is called successfully, the original cache in the specified folder will be overwritten by the new cache.
-- The remaining disk space is calculated before saving each encrypted image caches. Subsequent saves will not be successful, if the remaining disk space is less than
+- The remaining disk space is calculated before saving each encrypted image cache. Subsequent saves will not be successful, if the remaining disk space is less than
 
     | System      | Remaining Disk Space |
     | ----------- | -------------------- |
@@ -3881,7 +3881,7 @@ A Promise object which will be resolved with the array of image ids which are sa
 
 ## loadFromLocalStorage()
 
-Load image from the specified storage folder.
+Load images from the specified storage folder.
 
 **Syntax**
 
@@ -3905,7 +3905,7 @@ loadFromLocalStorage (
 
 **Return value**
 
-A Promise object which will be resolved with the array of object which contains the original image id (in storage folder) and the new image id (in Web TWAIN buffer) of the loaded image.
+A Promise object which will be resolved with an array of objects which contain the original image id (in storage folder) and the new image id (in Web TWAIN buffer) of the loaded image.
 
 **Availability**
 
@@ -4051,7 +4051,7 @@ IfTiffMultiPage: boolean;
 
 **Usage notes**
 
-When you save a new image in the same name of an existing TIFF file:
+When you save a new image with the same name as an existing TIFF file:
 
 1. If this property is true, the new image will be added to the existing file.
 
@@ -4099,13 +4099,13 @@ When set to `TIFF_JPEG` (7), 1-bit images will be compressed in `TIFF_T6` (4), c
 
 `TIFF_T4` (3) and `TIFF_FAX3` (3) are two names for the same compression type. So are `TIFF_T6` (4) and `TIFF_FAX4` (4).
 
-`TIFF_RLE` (2), `TIFF_T4` (3), `TIFF_FAX3` (3) and `TIFF_PACKBITS` (32773) only support compression of 1-bit images. `TIFF_JPEG` (7) supports compression of 8-bit above color images and 8-bit grey images.
+`TIFF_RLE` (2), `TIFF_T4` (3), `TIFF_FAX3` (3) and `TIFF_PACKBITS` (32773) only support compression of 1-bit images. `TIFF_JPEG` (7) supports compression of color images of 8 bits and above, and of 8-bit grey images.
 
 When `TIFF_JPEG` (7) is used, you can use [`JPEGQuality`](/_articles/info/api/WebTwain_IO.md#jpegquality) to further reduce the size of the TIFF file.
 
 ## IfSortBySelectionOrder
 
-Whether to load the files by the selection order when load files by open file dialog.
+Whether to load the files in the selection order when files are loaded through the open-file dialog.
 
 **Syntax**
 

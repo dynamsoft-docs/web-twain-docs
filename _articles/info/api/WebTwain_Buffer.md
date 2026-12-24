@@ -7,7 +7,7 @@ breadcrumbText: Buffer
 description: Dynamic Web TWAIN SDK Documentation API Reference Buffer APIs Page
 ---
 
-# {WebTwainObject} Buffer Manage
+# {WebTwainObject} Buffer Management
 
 The properties and methods on this page live in the namespace {WebTwainObject}. {WebTwainObject} denotes the `WebTwain` instance. Learn about [how to create a web twain object](/_articles/extended-usage/advanced-initialization.md#instantiating-webtwain-without-onwebtwainready).
 
@@ -166,7 +166,7 @@ RenameTag(oldTag:string, newTag:string): boolean;
 
 ## RemoveTag()
 
-Remove the specified tag from one or more images(if not specified, remove from all).
+Remove the specified tag from one or more images (if not specified, remove from all).
 
 **Syntax**
 
@@ -651,7 +651,7 @@ GetSkewAngle(
     index: number
 ): number;
 
-// Call this API asynchronously to avoid blocking the browser's main thread`
+// Call this API asynchronously to avoid blocking the browser's main thread
 GetSkewAngle(
     index: number,
     successCallback: (angle: number) => void,
@@ -1056,7 +1056,7 @@ SelectImages(indices: number[]): boolean;
 
 **Parameters**
 
-`indices`: Specify one or multiple images
+`indices`: Specify one or multiple images.
 
 **Availability**
 
@@ -1189,12 +1189,10 @@ RemoveImage(index: number): boolean;
 </tr>
 
 <tr>
-<tr>
 <td align="center">v10.0+</td>
 <td align="center">v11.0+</td>
 <td align="center">v11.0+</td>
 <td align="center">v12.1+</td>
-</tr>
 </tr>
 
 </table>
@@ -1336,7 +1334,7 @@ CurrentImageIndexInBuffer: number;
 
 ## HowManyImagesInBuffer
 
-Return how many images are held in the buffer
+Return how many images are held in the buffer.
 
 **Syntax**
 
@@ -1442,7 +1440,7 @@ readonly SelectedImagesIndices: number[];
 
 ## SelectionRectAspectRatio
 
-Specify a aspect ratio to be used when selecting a rectangle on an image.
+Specify an aspect ratio to be used when selecting a rectangle on an image.
 
 **Syntax**
 
@@ -1476,7 +1474,7 @@ SelectionRectAspectRatio: number;
 
 ## BlankImageCurrentStdDev
 
-Return the deviation of the pixels of the image on which black image detection was last called. This property is only valid after calling [`IsBlankImageExpress()`](/_articles/info/api/WebTwain_Buffer.md#isblankimageexpress) or [`IsBlankImage()`](/_articles/info/api/WebTwain_Buffer.md#isblankimage). `BlankImageCurrentStdDev` **does not apply to [`IsBlankImageAsync()`](/_articles/info/api/WebTwain_Buffer.md#isblankimageasync)** - it uses its own detection parameters.
+Return the deviation of the pixels of the image on which blank image detection was last called. This property is only valid after calling [`IsBlankImageExpress()`](/_articles/info/api/WebTwain_Buffer.md#isblankimageexpress) or [`IsBlankImage()`](/_articles/info/api/WebTwain_Buffer.md#isblankimage). `BlankImageCurrentStdDev` **does not apply to [`IsBlankImageAsync()`](/_articles/info/api/WebTwain_Buffer.md#isblankimageasync)** - it uses its own detection parameters.
 
 **Syntax**
 
@@ -1510,7 +1508,7 @@ readonly BlankImageCurrentStdDev: number;
 
 ## BlankImageMaxStdDev
 
-Return or set the maximum deviation of the pixels in an image which is used to determine whether the image is blank. The value of this property applies on subsequent calls of [`IsBlankImageExpress()`](/_articles/info/api/WebTwain_Buffer.md#isblankimageexpress) or [`IsBlankImage()`](/_articles/info/api/WebTwain_Buffer.md#isblankimage). `BlankImageCurrentStdDev` **does not apply to [`IsBlankImageAsync()`](/_articles/info/api/WebTwain_Buffer.md#isblankimageasync)** - it uses its own detection parameters.
+Return or set the maximum deviation of the pixels in an image which is used to determine whether the image is blank. The value of this property applies on subsequent calls of [`IsBlankImageExpress()`](/_articles/info/api/WebTwain_Buffer.md#isblankimageexpress) or [`IsBlankImage()`](/_articles/info/api/WebTwain_Buffer.md#isblankimage). `BlankImageMaxStdDev` **does not apply to [`IsBlankImageAsync()`](/_articles/info/api/WebTwain_Buffer.md#isblankimageasync)** - it uses its own detection parameters.
 
 **Syntax**
 
@@ -1548,7 +1546,7 @@ BlankImageMaxStdDev: number;
 
 ## BlankImageThreshold
 
-Return or set the dividing line between black and white for subsequent calls to [`IsBlankImageExpress()`](/_articles/info/api/WebTwain_Buffer.md#isblankimageexpress) or [`IsBlankImage()`](/_articles/info/api/WebTwain_Buffer.md#isblankimage). `BlankImageCurrentStdDev` **does not apply to [`IsBlankImageAsync()`](/_articles/info/api/WebTwain_Buffer.md#isblankimageasync)** - it uses its own detection parameters.
+Return or set the dividing line between black and white for subsequent calls to [`IsBlankImageExpress()`](/_articles/info/api/WebTwain_Buffer.md#isblankimageexpress) or [`IsBlankImage()`](/_articles/info/api/WebTwain_Buffer.md#isblankimage). `BlankImageThreshold` **does not apply to [`IsBlankImageAsync()`](/_articles/info/api/WebTwain_Buffer.md#isblankimageasync)** - it uses its own detection parameters.
 
 **Syntax**
 
@@ -1619,7 +1617,7 @@ BufferMemoryLimit: number;
 **Usage notes**
 
 Set this property only when you have a very small physical memory (< 2GB) or a very big one (>4GB). The more memory is allowed, the better the performance will be.
-The default value is set to 800 (MB), anything beyond 800MB gets compressed, encrypted and cached on the local disk.
+The default value is set to 800 (MB). Anything beyond 800MB gets compressed, encrypted and cached on the local disk.
 
 All cached data is encrypted and can only be read by Dynamic Web TWAIN and it will be destroyed when it is no longer used.
 
@@ -1667,9 +1665,9 @@ IsBlankImage(index: number): boolean;
 
 See also:
 
-- [`BlankImageCurrentStdDev()`](/_articles/info/api/WebTwain_Buffer.md#blankimagecurrentstddev)
-- [`BlankImageMaxStdDev()`](/_articles/info/api/WebTwain_Buffer.md#blankimagemaxstddev)
-- [`BlankImageThreshold()`](/_articles/info/api/WebTwain_Buffer.md#blankimagethreshold)
+- [`BlankImageCurrentStdDev`](/_articles/info/api/WebTwain_Buffer.md#blankimagecurrentstddev)
+- [`BlankImageMaxStdDev`](/_articles/info/api/WebTwain_Buffer.md#blankimagemaxstddev)
+- [`BlankImageThreshold`](/_articles/info/api/WebTwain_Buffer.md#blankimagethreshold)
 
 ## IsBlankImageAsync()
 
@@ -1678,7 +1676,7 @@ Check whether the specified image is blank. This API employs a different algorit
 You can set `minBlockHeight` and `maxBlockHeight` to the expected text pixel height. In most cases, these values do not require adjustment.
 
 > [!NOTE]
-> `IsBlankImageAsync()` **is not** related to [`BlankImageCurrentStdDev()`](/_articles/info/api/WebTwain_Buffer.md#blankimagecurrentstddev), [`BlankImageMaxStdDev()`](/_articles/info/api/WebTwain_Buffer.md#blankimagemaxstddev), or [`BlankImageThreshold()`](/_articles/info/api/WebTwain_Buffer.md#blankimagethreshold).
+> `IsBlankImageAsync()` **is not** related to [`BlankImageCurrentStdDev`](/_articles/info/api/WebTwain_Buffer.md#blankimagecurrentstddev), [`BlankImageMaxStdDev`](/_articles/info/api/WebTwain_Buffer.md#blankimagemaxstddev), or [`BlankImageThreshold`](/_articles/info/api/WebTwain_Buffer.md#blankimagethreshold).
 
 **Syntax**
 
@@ -1808,7 +1806,7 @@ IfAllowLocalCache: boolean;
 **Usage notes**
 
 The default value of `IfAllowLocalCache` is true. When the property is true, you can scan as many images as you want as long as you have a big enough disk.  
-The default threshold is set to 800 (MB), anything beyond 800MB gets compressed, encrypted and cached on the local disk.  
+The default threshold is set to 800 (MB). Anything beyond 800MB gets compressed, encrypted and cached on the local disk.  
 If necessary, you can set the threshold using [`BufferMemoryLimit`](/_articles/info/api/WebTwain_Buffer.md#buffermemorylimit) for better performance.  
 All cached data is encrypted and can only be read by Dynamic Web TWAIN and it will be destroyed when it is no longer used.
 
@@ -1979,7 +1977,7 @@ RegisterEvent('OnIndexChangeDragDropDone',
     function (indexPairs: Pair[]) {}
 ): boolean;
 
-Pair: [from: number, to: number];
+type Pair = [from: number, to: number];
 ```
 
 **Parameters**
@@ -2239,7 +2237,7 @@ DWTObject.OpenDocument("Document2");
 
 ## OpenDocument()
 
-Use the specified document for the scanned image(s)
+Use the specified document for the scanned image(s).
 
 **Syntax**
 
@@ -2456,7 +2454,7 @@ updateImage(imageId: string, blob: Blob): Promise <void>;
 
 `imageId`: Specify the image to be updated by its image id.
 
-`blob`: The blob of the new image. Only support the blob which contains single image page. Multi-pages Tiff and PDF are not supported.
+`blob`: The blob of the new image. Only a blob which contains a single image page is supported. Multi-page TIFF and PDF are not supported.
 
 <!-- `metaData`: The additional data for the new image. Only available for RGBA image. Please refer to [`MetaData`](/_articles/info/api/interfaces.md#metadata). -->
 
@@ -2484,7 +2482,7 @@ updateImage(imageId: string, blob: Blob): Promise <void>;
 
 **Usage notes**
 
-Supported blob type: `image/jpeg`, `image/png`, `image/bmp`, `image/tiff`, `application/pdf`, `image/jpg`, `image/tif`.
+Supported blob types: `image/jpeg`, `image/png`, `image/bmp`, `image/tiff`, `application/pdf`, `image/jpg`, `image/tif`.
 
 ---
 

@@ -510,7 +510,7 @@ The method [`unbind()`](/_articles/info/api/WebTwain_Viewer.md#unbind) will disp
 
 ## createThumbnailViewer()
 
-Generate a independent `ThumbnailViewer` object. This `ThumbnailViewer` behaves in the same way as the default `{WebTwainObject}.Viewer`, and uses the same APIs.
+Generate an independent `ThumbnailViewer` object. This `ThumbnailViewer` behaves in the same way as the default `{WebTwainObject}.Viewer`, and uses the same APIs.
 
 If a `ThumbnailViewer` object already exists, this API gives the error 'A ThumbnailViewer already exists.' and returns the existing `ThumbnailViewer` object.
 
@@ -691,7 +691,7 @@ Set how the page is fit in the viewer.
 ```typescript
 fitWindow(
     type?: string
-): void
+): boolean;
 ```
 
 **Parameters**
@@ -1160,9 +1160,9 @@ setViewMode(
 
 **Parameters**
 
-`columns`: Specify the number of images per column.
+`columns`: Specify the number of columns.
 
-`rows`: Specify the number of images per row.
+`rows`: Specify the number of rows.
 
 **Availability**
 
@@ -1533,7 +1533,7 @@ The allowed values are:
 | `default`   | The shape is ![default](/assets/imgs/default.gif).                                                                                                   |
 | `crosshair` | The shape is ![crosshair](/assets/imgs/crosshair.gif)(default setting), you can select one or multiple area(s) on the page.                          |
 | `pointer`   | The shape is ![pointer](/assets/imgs/pointer.gif). If the displayed page is bigger than the viewer, the page can be moved.                           |
-| `zoom-in`   | The shape is ![zoom-in](/assets/imgs/zoom-in.gif), supports click the page to zoom in. Only works if the view mode of the viewer is set to -1 by -1. |
+| `zoom-in`   | The shape is ![zoom-in](/assets/imgs/zoom-in.gif), supports clicking the page to zoom in. Only works if the view mode of the viewer is set to -1 by -1. |
 
 If there are selected areas on the page, changing the `cursor` property will clear them.
 
@@ -1669,12 +1669,12 @@ var myViewerIdPostfix = DWTObject.Viewer.idPostfix;
 
 ## ifAutoScroll
 
-Return or set whether to scroll the viewer automatically when new pages are imported. Default: true;
+Return or set whether to scroll the viewer automatically when new pages are imported. Default: true.
 
 **Syntax**
 
 ```typescript
-ifAutoScroll: string;
+ifAutoScroll: boolean;
 ```
 
 **Availability**
@@ -1936,7 +1936,7 @@ DWTObject.Viewer.selectedPageBorder = "3px solid rgb(125,162,206)";
 
 ## selectionRectAspectRatio
 
-Specify an aspect ratio to be used when selecting an rectangular area on a page.
+Specify an aspect ratio to be used when selecting a rectangular area on a page.
 
 **Syntax**
 
@@ -2167,7 +2167,7 @@ zoom: number;
 
 **Usage Notes**
 
-The zoom factor is only effective when the view mode is -1 \* -1. Allowed values is from 0.02 to 65.
+The zoom factor is only effective when the view mode is -1 \* -1. Allowed values are from 0.02 to 65.
 
 **Example**
 
@@ -2391,7 +2391,7 @@ zoomOrigin: {
 
 **Usage notes**
 
-The default value is `{x:"center", y:"center"}`, which means the zoom origin is center point of the image.
+The default value is `{x:"center", y:"center"}`, which means the zoom origin is the center point of the image.
 
 **Example**
 
@@ -2551,7 +2551,7 @@ If no listener is specified, all listeners will be removed.
 
 ### pageAreaSelected
 
-This event is triggered when user selects an area (draws a rectangle) or move a selected area on the current page.
+This event is triggered when the user selects an area (draws a rectangle) or moves a selected area on the current page.
 
 **Syntax**
 
@@ -2702,7 +2702,7 @@ DWTObject.Viewer.render(); //It will trigger the pageRendered event
 
 ### resize
 
-This event is triggered when width & height of the viewer has been changed.
+This event is triggered when width & height of the viewer have been changed.
 
 **Syntax**
 

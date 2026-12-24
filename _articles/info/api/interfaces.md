@@ -3,7 +3,7 @@ layout: default-layout
 needAutoGenerateSidebar: true
 title: Dynamic Web TWAIN API Reference - Interfaces
 keywords: Dynamic Web TWAIN, Documentation, API Reference, Interfaces
-breadcrumbText: Utility
+breadcrumbText: Interfaces
 description: Dynamic Web TWAIN SDK Documentation API Reference Interfaces Page
 needGenerateH3Content: true
 ---
@@ -42,7 +42,7 @@ interface Container {
 ```
 
 - `WebTwainId` and `ContainerId` are both optional but one must exist as the identifier for that `WebTwain` instance. If you don't need to use the viewer (headless), you can leave `ContainerId` empty.
-- `Width` and `Height` determine the initial size of `Viewer` object.
+- `Width` and `Height` determine the initial size of the `Viewer` object.
 
 ### DisplayInfo
 
@@ -100,7 +100,7 @@ interface ServiceInfo {
 interface DeviceConfiguration {
     IfShowUI?: boolean; //Whether to show the built-in User Interface from the device vendor
     PixelType?: Dynamsoft.DWT.EnumDWT_PixelType | number | string; //Whether to scan in color, grey or black & white
-    Resolution?: number; //Measured by dots per pixel (DPI)
+    Resolution?: number; //Measured by dots per inch (DPI)
     IfFeederEnabled?: boolean; //Whether to use the document feeder or the flatbed of the device
     IfDuplexEnabled?: boolean; //Whether to scan one side or both sides
     IfDisableSourceAfterAcquire?: boolean; //Whether to close the built-in User Interface after acquisition. Only valid when {IfShowUI} is true.
@@ -218,7 +218,7 @@ interface SourceDetails {
      */
     DriverType?: string;
     /**
-     * Information about the driver if it's DriverType is "ICA"
+     * Information about the driver if its DriverType is "ICA"
      */
     DeviceInfo?: any;
     /**
@@ -336,7 +336,7 @@ interface ScanSetup {
    */
   insertingIndex?: number;
   /**
-   * The profile is a base64 string, if present, it overrides settings and more settings.
+   * The profile is a base64 string. If present, it overrides settings and more settings.
    */
   profile?: string;
   /**
@@ -382,7 +382,7 @@ interface ScanSetup {
      */
     unit?: Dynamsoft.DWT.EnumDWT_UnitType | number;
     /**
-     * Specify a layout to scan, if present, it'll override pageSize.
+     * Specify a layout to scan. If present, it'll override pageSize.
      */
     layout?: {
       left?: number;
@@ -661,7 +661,7 @@ interface CapabilityDetails {
      */
     defIndex?: number;
     /**
-     * The operation types that are supported by the Capability. Types include {"get", "set", "reset" "getdefault", "getcurrent"}
+     * The operation types that are supported by the Capability. Types include {"get", "set", "reset", "getdefault", "getcurrent"}
      */
     query?: string[];
     /**
@@ -1028,7 +1028,7 @@ interface EditorSettings {
      */
     dialogText?: any;
     /**
-     * Default is normal, value: normal=0, balance=1.
+     * Default is normal, values: normal=0, balance=1.
      */
     workMode?: number | Dynamsoft.DWT.EnumDWT_WorkMode;
 }
@@ -1107,8 +1107,8 @@ interface ThumbnailViewer {
      */
     scrollDirection: string;
     /**
-     * Set the margin between images & the margin between image and the viewer border). The default value is 10.
-     * Invalid property value' will be reported when the specified value type is wrong or the parameter name is spelled incorrectly.
+     * Set the margin between images & the margin between image and the viewer border. The default value is 10.
+     * 'Invalid property value' will be reported when the specified value type is wrong or the parameter name is spelled incorrectly.
      * number in pixels, string in percentage
      */
     pageMargin: number | string;
@@ -1295,7 +1295,7 @@ interface ThumbnailViewerSettings {
      */
     autoChangeIndex?: boolean;
     checkbox?: {
-      visibility?: string; //"visible":hidden", default: "hidden"
+      visibility?: string; //"visible" or "hidden", default: "hidden"
       width?: number | string; //default: "24px",number unit: px, string value: "24px"/"10%", relative to parent container
       height?: number | string; //default: "24px",number unit: px, string value: "24px"/"10%", relative to parent container
       background?: string; //default: "#ffffff"
@@ -1304,7 +1304,7 @@ interface ThumbnailViewerSettings {
       checkMarkColor?: string; //default: "#000000"
       checkMarkLineWidth?: number | string; //default: "2px", unit: px, percentage value not supported
       borderRadius?: number | string;  //default: 0, number unit: px, string value: "10px"/"10%",relative to itself
-      opacity?: number; //default:0.5, value range [0-1], value greater 1 defaults to 1
+      opacity?: number; //default:0.5, value range [0-1], value greater than 1 defaults to 1
       left?: number | string;  //default: 0, number unit: px, string value: "10px"/"10%", relative to parent container
       top?: number | string;  //default: 0, number unit: px, string value: "10px"/"10%", relative to parent container
       right?: number | string;  //default: "", number unit: px, string value: "10px"/"10%", relative to parent container
@@ -1313,14 +1313,14 @@ interface ThumbnailViewerSettings {
       translateY?: number | string; //default: "",  number unit: px, string value: "10px"/"10%", relative to itself
     };
     pageNumber?: {
-      visibility?: string; //"visible": hidden", default: "hidden"
+      visibility?: string; //"visible" or "hidden", default: "hidden"
       width?: number | string; //default: "24px", number unit: px, string value: "24px"/"10%", relative to parent container
       height?: number | string; //default: "24px", number unit: px, string value: "24px"/"10%", relative to parent container
       background?: string; //default: "#ffffff"            
       borderWidth?: number | string; //default: "1px", unit: px, percentage value not supported
       borderColor?: string; //default: "#a79898"
       borderRadius?: number | string; //default: "50%", number unit: px, string value: "10px"/"10%", relative to itself
-      opacity?:number; //default: 0.5, value range [0-1], value greater 1 defaults to 1
+      opacity?:number; //default: 0.5, value range [0-1], value greater than 1 defaults to 1
       color?: string; //default: "#000000", supports #16 hexadecimal only
       fontFamily?: string; //default: "sans-serif"
       fontSize?: number | string; //default: 12, unit: px, percentage value not supported
@@ -1467,7 +1467,7 @@ interface Area {
 
 ```typescript
 interface CheckboxSettings {
-  visibility?: string; //"visible": hidden", default: "hidden" 
+  visibility?: string; //"visible" or "hidden", default: "hidden" 
   width?: number | string; //default: "24px", number unit: px, string value: "24px"/"10%", relative to parent container
   height?: number | string; //default: "24px", number unit: px, string value: "24px"/"10%", relative to parent container
   background?: string; //default: "#ffffff"
@@ -1476,7 +1476,7 @@ interface CheckboxSettings {
   checkMarkColor?: string; //default: "#000000"
   checkMarkLineWidth?: number | string; //default: "2px", unit: px, percentage value not supported
   borderRadius?: number | string;  //default: 0, number unit: px, string value: "10px"/"10%", relative to itself
-  opacity?: number; //default:0.5, value range [0-1], value greater 1 defaults to 1
+  opacity?: number; //default:0.5, value range [0-1], value greater than 1 defaults to 1
   left?: number | string;  //default: 0, number unit: px, string value: "10px"/"10%", relative to parent container
   top?: number | string;  //default: 0, number unit: px, string value: "10px"/"10%", relative to parent container
   right?: number | string;  //default: "", number unit: px, string value: "10px"/"10%", relative to parent container
@@ -1494,14 +1494,14 @@ interface CheckboxSettings {
 
 ```typescript
 interface PageNumberSettings {       
-  visibility?: string; //"visible": hidden", default: "hidden" 
+  visibility?: string; //"visible" or "hidden", default: "hidden" 
   width?: number | string; //default: "24px", number unit: px, string value: "24px"/"10%", relative to parent container
   height?: number | string; //default: "24px", number unit: px, string value: "24px"/"10%", relative to parent container
   background?: string; //default:"#ffffff"            
   borderWidth?: number | string; //default: "1px", unit: px, percentage value not supported
   borderColor?: string; //default: "#a79898"
   borderRadius?: number | string; //default: "50%", number unit: px, string value: "10px"/"10%", relative to itself
-  opacity?:number; //default: 0.5, value range [0-1], value greater 1 defaults to 1
+  opacity?:number; //default: 0.5, value range [0-1], value greater than 1 defaults to 1
   color?: string; //default: "#000000", supports #16 hexadecimal only
   fontFamily?: string; //default: "sans-serif"
   fontSize?: number | string; //default: 12, unit: px, percentage value not supported
@@ -1700,7 +1700,7 @@ Set the `mode` parameter to choose the printing API:
 * `os`: Uses the operating system's API. Currently, only Windows is supported.
 * `browser`: Uses the browser's API.
 
-There are extra options for the `os` mode. You can set whether to show the print dialog to update the print setting. If the print dialog is not shown, it will use previous settings.
+There are extra options for the `os` mode. You can set whether to show the print dialog to update the print settings. If the print dialog is not shown, it will use previous settings.
 
 ## OCR
 
@@ -1804,7 +1804,7 @@ interface ReaderOptions {
 
 ### PDFWSettings
 
-Specify the pdf writing settings.
+Specify the PDF writing settings.
 
 **Syntax**
 
@@ -1854,7 +1854,7 @@ interface PDFWSettings {
     title?: string;
     /**
      * Specify the PDF version. For example, 1.5. The allowed values are 1.1 ~ 1.7.
-     * NOTE: If the compression type is PDF_JBig2, the lowest allowed version is 1.4
+     * NOTE: If the compression type is PDF_JBIG2, the lowest allowed version is 1.4
      * If the compression type is PDF_JP2000, the lowest allowed version is 1.5
      */
     version?: string;
@@ -2253,13 +2253,13 @@ interface Region {
 ```typescript
 interface FormField {
     /**
-     * Specify the block size. By default, it's 10240.
+     * Add a field to the HTTP Post Form.
      * @param key Specify the key of the field.
-     * @param value Sepcify the value of the field.
+     * @param value Specify the value of the field.
      */
     Add: (
-        key: string;
-        value: string;
+        key: string,
+        value: string
     ) => boolean;
 }
 ```
@@ -2269,16 +2269,16 @@ interface FormField {
 ```typescript
 interface SourceValue {
     /**
-     * Specify the block size. By default, it's 10240.
+     * Add a file to upload.
      * @param source A URL to specify the content of the file.
      * Normally it's generated by {GenerateURLForUploadData()}
      * @param name Specify the name of the file.
      * @param key Specify the key of the file in the request. This key can be used to retrieve the file content in server-side scripts.
      */
     Add: (
-        source: string;
-        name: string;
-        key?: string;
+        source: string,
+        name: string,
+        key?: string
     ) => void;
 }
 ```

@@ -9,11 +9,11 @@ description: Dynamic Web TWAIN SDK Documentation API Reference Global APIs Page
 
 # Global
 
-> The Global Web TWAIN properties and methods on this page live in the namespace `{Dynamsoft.DWT}`,
+> The Global Web TWAIN properties and methods on this page live in the namespace `{Dynamsoft.DWT}`.
 
 **Methods**
 
-| [`CreateDWTObject()`](#createdwtobject) | [`CreateDWTobjectEx()`](#createdwtobjectex) | [`DeleteDWTObject()`](#deletedwtobject) | [`GetWebTwain()`](#getwebtwain) |
+| [`CreateDWTObject()`](#createdwtobject) | [`CreateDWTObjectEx()`](#createdwtobjectex) | [`DeleteDWTObject()`](#deletedwtobject) | [`GetWebTwain()`](#getwebtwain) |
 | [`Load()`](#load)                       | [`RegisterEvent()`](#registerevent)         | [`Unload()`](#unload)                   |                                 |
 
 <!-- [`UpdateCert()`](#updatecert)  -->
@@ -171,7 +171,7 @@ Creates a new `WebTwain` instance that listens to the specified host and ports. 
 CreateDWTObject(
     ContainerId: string,
     successCallBack: (DWTObject: WebTwain) => void,
-    failureCallBack: ({code: number, message: string}) => void
+    failureCallBack: (error: {code: number, message: string}) => void
 ): void;
 
 CreateDWTObject(
@@ -180,13 +180,13 @@ CreateDWTObject(
     port: string | number,
     portSSL: string | number,
     successCallBack: (DWTObject: WebTwain) => void,
-    failureCallBack: ({code: number, message: string}) => void
+    failureCallBack: (error: {code: number, message: string}) => void
 ): void;
 ```
 
 **Parameters**
 
-`ContainerId`: Specify the id of HTML element (typically of the type HTMLDivElement) to hold the UI.
+`ContainerId`: Specify the id of the HTML element (typically of the type HTMLDivElement) to hold the UI.
 
 `host`: Specify the host. Default value: `"127.0.0.1"`
 
@@ -200,7 +200,8 @@ CreateDWTObject(
 
 `failureCallback`: A callback function that is executed if the request fails.
 
-- `errorString`: The error string.
+- `code`: The error code.
+- `message`: The error string.
 
 **Availability**
 
@@ -282,7 +283,7 @@ Dynamsoft.DWT.CreateDWTObject(
 Creates a new UI-less `WebTwain` instance. This instance will be uniquely identified by the parameter `WebTwainId`.
 
 > [!CAUTION]
-> Disable auto-loading a `WebTwain` instance when creating a `WebTwain` instance with `CreateDWTObject` by setting `Dynamsoft.DWT.AutoLoad = false` and `Dynamsoft.DWT.Containers = []` in the `dynamsoft.webtwain.config.js` file.
+> Disable auto-loading a `WebTwain` instance when creating a `WebTwain` instance with `CreateDWTObjectEx` by setting `Dynamsoft.DWT.AutoLoad = false` and `Dynamsoft.DWT.Containers = []` in the `dynamsoft.webtwain.config.js` file.
 
 **Syntax**
 
@@ -290,13 +291,13 @@ Creates a new UI-less `WebTwain` instance. This instance will be uniquely identi
 CreateDWTObjectEx(
   dwtInitialConfig: DWTInitialConfig,
   successCallBack: (DWTObject: WebTwain) => void,
-  failureCallBack: ({code: number, message: string}) => void
+  failureCallBack: (error: {code: number, message: string}) => void
 ): void;
 ```
 
 **Parameters**
 
-`dwtInitialConfig`: Specify the initial configuration of the instance. Please refer to [`DWTInitialConfig`](/_articles/info/api/interfaces.md#DWTInitialConfig).
+`dwtInitialConfig`: Specify the initial configuration of the instance. Please refer to [`DWTInitialConfig`](/_articles/info/api/interfaces.md#dwtinitialconfig).
 
 `successCallback`: A callback function that is executed if the request succeeds.
 
@@ -709,7 +710,7 @@ Defines the Id and UI of the WebTwain instances.
 Containers: Container[];
 ```
 
-Please refer to [`Container`](/_articles/info/api/interfaces.md#Container).
+Please refer to [`Container`](/_articles/info/api/interfaces.md#container).
 
 **Availability**
 
@@ -745,7 +746,7 @@ Define the display info.
 CustomizableDisplayInfo: DisplayInfo;
 ```
 
-Please refer to [`DisplayInfo`](/_articles/info/api/interfaces.md#DisplayInfo).
+Please refer to [`DisplayInfo`](/_articles/info/api/interfaces.md#displayinfo).
 
 **Availability**
 
@@ -773,7 +774,7 @@ Please refer to [`DisplayInfo`](/_articles/info/api/interfaces.md#DisplayInfo).
 
 ## DeviceFriendlyName
 
-This property allows you to specify a specified name to the client machine that will be used to identify the client machine when using Dynamsoft License Server. If this is not set, a randomly generated non-traceable UID will be generated.
+This property allows you to specify a name to the client machine that will be used to identify the client machine when using Dynamsoft License Server. If this is not set, a randomly generated non-traceable UID will be generated.
 
 **Syntax**
 
@@ -809,7 +810,7 @@ DeviceFriendlyName: string;
 
 If enabled, the library will use HTTP to communicate with the service. The host must be `localhost` or `127.0.0.1`. The default value is `false`.
 
-It works on FireFox and Chromium-based browsers. Internet Explorer and Safari are not supported.
+It works on Firefox and Chromium-based browsers. Internet Explorer and Safari are not supported.
 
 **Syntax**
 
@@ -955,7 +956,7 @@ Default Value: `false`.
 
 ## JSVersion
 
-This is a readonly property that specifies what version the server side Dynamic Web TWAIN resources are being used with the web application.
+This is a readonly property that specifies what version of the server-side Dynamic Web TWAIN resources is being used with the web application.
 
 **Syntax**
 
@@ -1035,7 +1036,7 @@ Dynamsoft.DWT.ProductKey = "t0076lQAAAGNcO61He******;t0076lQAAAGNcO61He******";
 
 ## ResourcesPath
 
-Sets or returns the path to the directory containing Dynamic Web TWAIN resource files are hosted.
+Sets or returns the path to the directory where the Dynamic Web TWAIN resource files are hosted.
 
 **Syntax**
 
@@ -1069,7 +1070,7 @@ ResourcesPath: string;
 
 ## ServiceInstallerLocation
 
-Sets or returns where the path to the Dynamic Web TWAIN Service installers are hosted.
+Sets or returns the path where the Dynamic Web TWAIN Service installers are hosted.
 
 **Syntax**
 
@@ -1141,7 +1142,7 @@ UseDefaultViewer: boolean;
 
 ## IfCheckCORS
 
-Whether to check CORS issue in detail.
+Whether to check CORS issues in detail.
 
 **Syntax**
 
@@ -1255,7 +1256,7 @@ Token: string;
 
 ## OnWebTwainReady
 
-A built-in callback triggered when the Web TWAIN resources have completed loading
+A built-in callback triggered when the Web TWAIN resources have completed loading.
 
 **Syntax**
 

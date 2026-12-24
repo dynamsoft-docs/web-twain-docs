@@ -11,7 +11,7 @@ description: Dynamic Web TWAIN SDK Documentation API Reference RESTful API
 
 # RESTful API
 
-This is the comprehensive reference for the Dynamic Web TWAIN RESTful API. By default, all APIs use the root URL [`https://127.0.0.1:18623/api`](https://127.0.0.1:18623/api) set by the Dynamic Web TWAIN Service. (can also use [`http://127.0.0.1:18622/api`](http://127.0.0.1:18622/api)) Read about how to alter the address along with a developer walkthrough in our [user guide](/_articles/extended-usage/restful-api.md).
+This is the comprehensive reference for the Dynamic Web TWAIN RESTful API. By default, all APIs use the root URL [`https://127.0.0.1:18623/api`](https://127.0.0.1:18623/api) set by the Dynamic Web TWAIN Service. (You can also use [`http://127.0.0.1:18622/api`](http://127.0.0.1:18622/api).) Read about how to alter the address along with a developer walkthrough in our [user guide](/_articles/extended-usage/restful-api.md).
 
 [**Authentication**](#authentication)
 
@@ -90,7 +90,7 @@ fetch(url, requestOptions)
 
 See the [Access Token](/_articles/extended-usage/access-token.md) guide for how to enable token validation and create a token. The request examples elsewhere in this reference omit the `Authorization` header for brevity; add it to every request when token validation is enabled.
 
-If the header is missing, the token is invalid or expired, the service returns `401 Unauthorized`. If the token is valid but does not have permission for the requested operation (for example, a non-admin token accessing an administrator-only setting), the service returns `403 Forbidden`. A `403` is also returned for license errors.
+If the header is missing, or the token is invalid or expired, the service returns `401 Unauthorized`. If the token is valid but does not have permission for the requested operation (for example, a non-admin token accessing an administrator-only setting), the service returns `403 Forbidden`. A `403` is also returned for license errors.
 
 ## Server Control
 
@@ -293,7 +293,7 @@ Get a list of scanners from the host. By default this returns all scanners, but 
 
 |Name|Location|Type|Required|Restrictions|Description|
 |---|---|---|---|---|---|
-|`type`|query|[`ScannerType`](#scannertype) | no | One or a combination of:<br/>  - `0x10`: `TWAINSCANNER`<br/> - `0x20`: `WIASCANNER`<br/> - `0x40`: `TWAINX64SCANNER`<br/> - `0x80`: `ICASCANNER`<br/> - `0x100`: `SANESCANNER`<br/> - `0x200`: `ESCLSCANNER`<br/> - `0x400`: `WIFIDIRECTSCANNER`<br/> - `0x800`: `WIATWAINSCANNER` |Device type(s), can be one or a combination, specifies TWAIN/TWAIN64/WIA/ICA/SANE by default.|
+|`type`|query|[`ScannerType`](#scannertype) | no | One or a combination of:<br/>  - `0x10`: `TWAINSCANNER`<br/> - `0x20`: `WIASCANNER`<br/> - `0x40`: `TWAINX64SCANNER`<br/> - `0x80`: `ICASCANNER`<br/> - `0x100`: `SANESCANNER`<br/> - `0x200`: `ESCLSCANNER`<br/> - `0x400`: `WIFIDIRECTSCANNER`<br/> - `0x800`: `WIATWAINSCANNER` |Device type(s). Can be one or a combination. Specifies TWAIN/TWAIN64/WIA/ICA/SANE by default.|
 
 #### Request Example
 
@@ -371,9 +371,9 @@ You can scan with a specified scanner, or use the latest scanner by default. Thi
 - Set scanner capabilities
 - Show the scanner UI when the client is on the same machine that the Dynamic Web TWAIN Service is running on.
 - Get the scanned image with the `jobuid` once the scan job completes, or save to a specified document
-- Create a pending job with the specified scanner. (every scanner can only have one pending job) We recommend creating pending jobs for **shared scanners**. By default, requests for the job are bound to the domain of the client that created the scan job.
+- Create a pending job with the specified scanner (every scanner can only have one pending job). We recommend creating pending jobs for **shared scanners**. By default, requests for the job are bound to the domain of the client that created the scan job.
 
-The `config`, `settings`, and `capability` all provide **different ways** to specify the **same scan settings** for the scan job. These settings override each other in predicable ways as outlined in [`CreateScanJobOptions`](#createscanjoboptions), but we recommend only using **one of the three parameters** for clarity, whichever is most convenient to you.
+The `config`, `settings`, and `capability` all provide **different ways** to specify the **same scan settings** for the scan job. These settings override each other in predictable ways as outlined in [`CreateScanJobOptions`](#createscanjoboptions), but we recommend only using **one of the three parameters** for clarity, whichever is most convenient to you.
 
 After creating a scan job, the job either:
 
@@ -391,7 +391,7 @@ After creating a scan job, the job either:
 
 #### Request Example
 
-Start a scan job as pending and check the feeder. The `device` and `settings` values were obtained from earlier `/device/scanners/twain/settings` and `/device/scanners` calls. Various scanning configurations are set with the `config` parameter:
+Start a scan job as pending and check the feeder. The `device` and `settings` values were obtained from earlier `/device/scanners/jobs/{jobuid}/scanner/settings` and `/device/scanners` calls. Various scanning configurations are set with the `config` parameter:
 
 ```js
 const url = new URL("https://127.0.0.1:18623/api");
@@ -723,7 +723,7 @@ HTTP Status Code **200**
 
 Delete a scan job, provided its `jobuid`.
 
-if the job is running, cancel then delete the scan job, including all scanned documents. Obtain the `jobuid` from the response of the [`POST /device/scanners/jobs`](#post-devicescannersjobs) scan job creation request.
+If the job is running, this request cancels it, then deletes the scan job, including all scanned documents. Obtain the `jobuid` from the response of the [`POST /device/scanners/jobs`](#post-devicescannersjobs) scan job creation request.
 
 #### Parameters
 
@@ -915,7 +915,7 @@ This request only supports TWAIN scanners, and is only valid when the job is pen
 
 #### Request Example
 
-Get the `settings` of the scanner performing a scan job and show the UI
+Get the `settings` of the scanner performing a scan job and show the UI:
 
 ```js
 const url = new URL("https://127.0.0.1:18623/api");
@@ -926,6 +926,7 @@ url.pathname = `${url.pathname}/${pathSegments.join('/')}`;
 const params = new URLSearchParams();
 params.append(`showui`, 'true');
 
+url.search = params.toString();
 let requestOptions = {
    method: 'GET',
    redirect: 'follow'
@@ -1051,7 +1052,7 @@ fetch(url, requestOptions)
 
 |HTTP Status Code |Meaning|Description|Data Schema|
 |---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|successful operation. Also returns the image url; if scanning to a document, also return document UID and page UID.|[`OutputInfo`](/_articles/info/api/interfaces.md#outputinfo)|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful operation. Also returns the image url; if scanning to a document, also return document UID and page UID.|[`OutputInfo`](/_articles/info/api/interfaces.md#outputinfo)|
 |204|[No Content](https://tools.ietf.org/html/rfc7231#section-6.3.5)|No more pages, scan done.|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|The provided job UID is invalid.|[`Error`](#error)|
 |405|[Method Not Allowed](https://tools.ietf.org/html/rfc7231#section-6.5.5)|Method not allowed.|[`Error`](#error)|
@@ -1182,7 +1183,7 @@ fetch(url, requestOptions)
 |400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Bad request, e.g. parameter is invalid.|[`Error`](#error)|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|The provided job UID is invalid.|[`Error`](#error)|
 |405|[Method Not Allowed](https://tools.ietf.org/html/rfc7231#section-6.5.5)|Method not allowed.|[`Error`](#error)|
-|409|[Conflict](https://tools.ietf.org/html/rfc7231#section-6.5.8)|The job is in pending.|[`Error`](#error)|
+|409|[Conflict](https://tools.ietf.org/html/rfc7231#section-6.5.8)|The job is pending.|[`Error`](#error)|
 |410|[Gone](https://tools.ietf.org/html/rfc7231#section-6.5.9)|Job was deleted. Return 404 instead upon restart of the Dynamic Web TWAIN Service as that clears all job info.|[`Error`](#error)|
 
 #### Response Examples
@@ -1243,7 +1244,7 @@ fetch(url, requestOptions)
 
 Get the page in a scan job, provided its `jobuid`.
 
-Use the `type` parameter to set the format of the image as either `jpeg` or `png`. This API will not return until the scanned page is ready. If the response code is `200`, you can keep calling this API until a code `204` response. Obtain the `jobuid` from the response of the [`POST /device/scanners/jobs`](#post-devicescannersjobs) scan job creation request.
+Use the `type` parameter to set the format of the image as either `image/jpeg` or `image/png`. This API will not return until the scanned page is ready. If the response code is `200`, you can keep calling this API until a code `204` response. Obtain the `jobuid` from the response of the [`POST /device/scanners/jobs`](#post-devicescannersjobs) scan job creation request.
 
 #### Parameters
 
@@ -1426,7 +1427,7 @@ fetch(url, requestOptions)
 
 Get info of a document stored in the working directory of the Dynamic Web TWAIN Service, provided the `documentuid`.
 
-This information consists of the `documentuid` and an array of page `uid`. If the document is password-encrypted, this request must provide the password for access. Obtain the `document` from the response of the [`POST storage/documents`](#post-storagedocuments) document creation request.
+This information consists of the `documentuid` and an array of page `uid`s. If the document is password-encrypted, this request must provide the password for access. Obtain the `documentuid` from the response of the [`POST storage/documents`](#post-storagedocuments) document creation request.
 
 #### Parameters
 
@@ -1661,7 +1662,7 @@ fetch(url, requestOptions)
 
 Delete a stored document.
 
-Delete a document stored in the working directory of the Dynamic Web TWAIN Service. If the document is password-encrypted, this request must provide the password for access. Obtain the `document` from the response of the [`POST storage/documents`](#post-storagedocuments) document creation request.
+Delete a document stored in the working directory of the Dynamic Web TWAIN Service. If the document is password-encrypted, this request must provide the password for access. Obtain the `documentuid` from the response of the [`POST storage/documents`](#post-storagedocuments) document creation request.
 
 #### Parameters
 
@@ -1751,7 +1752,7 @@ fetch(url, requestOptions)
 
 Get pages of a stored document, provided its `documentuid`.
 
-Get pages of a document stored in the working directory of the Dynamic Web TWAIN Service. By default this API retrieves the pages as a single `PDF`, but can also provide a multi-page `TIFF` file, or retrieve pages separately as`JPEG` or `PNG` files. This API can select multiple pages by page `uid` or page index. If no pages are specified and the format is either `PDF` or `TIFF`, it retrieves all pages in the document as one file. The API can also specify file attributes such as file encryption password and compression level, as well as file metadata such as creation date, author name, and key words. If the document is password-encrypted, this request must provide the password for access. Obtain the `document` from the response of the [`POST storage/documents`](#post-storagedocuments) document creation request.
+Get pages of a document stored in the working directory of the Dynamic Web TWAIN Service. By default this API retrieves the pages as a single `PDF`, but can also provide a multi-page `TIFF` file, or retrieve pages separately as `JPEG` or `PNG` files. This API can select multiple pages by page `uid` or page index. If no pages are specified and the format is either `PDF` or `TIFF`, it retrieves all pages in the document as one file. The API can also specify file attributes such as file encryption password and compression level, as well as file metadata such as creation date, author name, and key words. If the document is password-encrypted, this request must provide the password for access. Obtain the `documentuid` from the response of the [`POST storage/documents`](#post-storagedocuments) document creation request.
 
 #### Parameters
 
@@ -1763,7 +1764,7 @@ Get pages of a document stored in the working directory of the Dynamic Web TWAIN
 |`pages`|query|`string`| no | - Comma-separated integers: page indices<br/> - Comma-separated UIDs: page UIDs |Default value `''` - comma-separated page identifiers - either indices or `uid`, e.g. `pages=5,2,1` if using indices. If no pages are specified and the output `type` is either `image/png` or `image/jpeg`, only return the first page; if `type` is `image/tiff` or `application/pdf`, return all pages in the document.|
 |`author`|query|`string`| no | none |Default value `''` - author name.|
 |`compression`|query|`integer(int32)`| no | - `0`: `PDF_AUTO`<br/> - `2`: `PDF_FAX4`<br/> - `3`: `PDF_LZW`<br/> - `5`: `PDF_JPEG`<br/> - `6`: `PDF_JP2000`<br/> - `7`: `PDF_JBIG2`<br/> - `0`: `TIFF_AUTO`<br/> - `1`: `TIFF_NONE`<br/> - `2`: `TIFF_RLE`<br/> - `3`: `TIFF_FAX3`<br/> - `3`: `TIFF_T4`<br/> - `4`: `TIFF_FAX4`<br/> - `4`: `TIFF_T6`<br/> - `5`: `TIFF_LZW`<br/> - `7`: `TIFF_JPEG`<br/> - `32773`: `TIFF_PACKBITS` |Default value `0` - compression type for `PDF` and `TIFF`. The default value `0` corresponds to auto-compression. See the enumerations for [`TIFF`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_tiffcompressiontype) and [`PDF`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_pdfcompressiontype) for valid compression methods.|
-|`pageType`|query|`integer(int32)`| no | - `0`: `Page_Default`<br/> - `1`: `Page_Custom`<br/> - `2`: `Page_A4`<br/> - `3`: `Page_A4_Reverse`<br/> - `4`: `Page_A3`<br/> - `5`: `Page_A3_Reverse`<br/> - `6`: `Page_Letter`<br/> - `7`: `Page_Letter_Reverse`<br/> - `8`: `Page_Legal`<br/> - `9`: `Page_Legal_Reverse` |Default value `0` - standard dimensions for the page. See [`EnumDWT_CapSupportedSizes`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_capsupportedsizes) for more details.|
+|`pageType`|query|`integer(int32)`| no | - `0`: `Page_Default`<br/> - `1`: `Page_Custom`<br/> - `2`: `Page_A4`<br/> - `3`: `Page_A4_Reverse`<br/> - `4`: `Page_A3`<br/> - `5`: `Page_A3_Reverse`<br/> - `6`: `Page_Letter`<br/> - `7`: `Page_Letter_Reverse`<br/> - `8`: `Page_Legal`<br/> - `9`: `Page_Legal_Reverse` |Default value `0` - standard dimensions for the page. See [`EnumPDF_Page`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumpdf_page) for more details.|
 |`creator`|query|`string`| no | none |Default value `''` - creator name.|
 |`creationDate`|query|`string`| no | none |Default value `''` - creation date.|
 |`keyWords`|query|`string`| no | none |Default value `''` - key words.|
@@ -1861,7 +1862,7 @@ fetch(url, requestOptions)
 
 Insert pages into a stored document, provided its `documentuid`.
 
-This API is used to insert scanned pages from a scan job to a document stored in the working directory of the Dynamic Web TWAIN Service. The API appends pages to the end of the document by default, though it can specify an insertion index. Obtain the `document` from the response of the [`POST storage/documents`](#post-storagedocuments) document creation request.
+This API is used to insert scanned pages from a scan job to a document stored in the working directory of the Dynamic Web TWAIN Service. The API appends pages to the end of the document by default, though it can specify an insertion index. Obtain the `documentuid` from the response of the [`POST storage/documents`](#post-storagedocuments) document creation request.
 
 #### Parameters
 
@@ -1990,7 +1991,7 @@ Delete a page in a stored document, provided its `documentuid` and page `uid`/in
 |Name|Location|Type|Required|Restrictions|Description|
 |---|---|---|---|---|---|
 |`documentuid`|path|`string`| yes | none |The UID of the document.|
-|`param`|path|`string`| yes | - None-negative integer less than page count: page index<br/> - valid page UID: page UID |UID of the page or 0-based page index.|
+|`param`|path|`string`| yes | - Non-negative integer less than page count: page index<br/> - valid page UID: page UID |UID of the page or 0-based page index.|
 |`DWT-DOC-PASSWORD`|header|`string`| no | length <= 32 characters |The password of the document (32 characters max).|
 
 #### Request Example:
@@ -2085,7 +2086,7 @@ Barcode scanning requires a valid Barcode Reader Add-On license.
 |---|---|---|---|---|---|
 |`DWT-PRODUCT-KEY`|header|`string`| yes | none |A DWT license key with the Barcode Reader and RESTful API module. Contact our [sales team](https://www.dynamsoft.com/company/contact/) for a full license, or get a [30-day free trial](https://www.dynamsoft.com/web-twain/downloads/).|
 |`source`|body|`string`| yes |Scan job URL |Image source URL from the scan job, e.g. `https://127.0.0.1:18623/api/device/scanners/jobs/dd40716d-48d1-4d32-89f7-1d53f9665d91/next-page?page=19522d0c5282`.|
-|`settings`|body|`string`| Valid barcode reading template JSON - see [`RuntimeSettings`](/_articles/info/api/interfaces.md#runtimesettings) for more details |no| Barcode reader template settings. Defaults to the `BestCoverage` setting by default. The basic settings are `BestCoverage`, `BestSpeed`, and `Balance`. Read the Barcode Reader Add-On guide for details on [basic settings](/_articles/extended-usage/barcode-processing.md#built-in-modes) and advanced [scanning templates](/_articles/extended-usage/barcode-processing.md#set-the-runtime-settings-using-json).|
+|`settings`|body|`string`|no| Valid barcode reading template JSON - see [`RuntimeSettings`](/_articles/info/api/interfaces.md#runtimesettings) for more details | Barcode reader template settings. Defaults to the `BestCoverage` setting. The basic settings are `BestCoverage`, `BestSpeed`, and `Balance`. Read the Barcode Reader Add-On guide for details on [basic settings](/_articles/extended-usage/barcode-processing.md#built-in-modes) and advanced [scanning templates](/_articles/extended-usage/barcode-processing.md#set-the-runtime-settings-using-json).|
 
 #### Request Example:
 
@@ -2422,15 +2423,15 @@ One or a combination of:
 
 ```
 
-We also return websocket protocol info. but not list.
+We also return websocket protocol info, but do not list it here.
 
 #### Attributes
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |`name`|`string`|true|none|Scanner name|
-|`type`|[`ScannerType`](#scannertype)|true|none|one value of `ScannerType`|
-|`device`|`string`|true|none|A json string of the scanner details.|
+|`type`|[`ScannerType`](#scannertype)|true|none|One value of `ScannerType`|
+|`device`|`string`|true|none|A JSON string of the scanner details.|
 
 ### `CreateScanJobOptions`
 
@@ -2468,16 +2469,16 @@ We also return websocket protocol info. but not list.
 #### Attributes
 
 
-|Name|Type|Required|Restrictions|Description|
+|Name|Location|Type|Required|Description|
 |---|---|---|---|---|
-| `autoRun`| body| `boolean` | no | Default value `true` - run the scan job immediately after creation. If false, the job gets created but does not run. Rather, the job status is set to pending, the scanner gets locked (no other RESTful client can use the scanner until this job completes or gets canceled), and the image source opens automatically if the scanner is a twain source. We recommend settings this to `false` to prevent other machines from capturing the scan job.|
+| `autoRun`| body| `boolean` | no | Default value `true` - run the scan job immediately after creation. If false, the job gets created but does not run. Rather, the job status is set to pending, the scanner gets locked (no other RESTful client can use the scanner until this job completes or gets canceled), and the image source opens automatically if the scanner is a TWAIN source. We recommend setting this to `false` to prevent other machines from capturing the scan job.|
 | `requestFocusForScanningUI`| body| `boolean` | no | Default value `true` - If true, the scanner UI will be brought to the top and get focus.|
 | `scannerFailureTimeout` | body     | `integer(int32)` | no       | Default value `15` - communication time-out with scanner for an operation (open source, set capability/settings, acquire image)in seconds, which resets upon successful completion of the operation. The operation fails if it exceeds the time-out without a response, e.g. trying to open a disconnected scanner, a paper jam, the user not interacting with an error dialog, etc. Therefore, we recommend setting a longer time-out if the user is not physically close to the scanner.          |
 | `jobTimeout`            | body     | `integer(int32)` | no       | Time-out for the scan job in seconds. Default value is `0` which never times out. If you create a pending job, the scanner automatically locks. You can release the scanner by deleting the job or allowing the job to time out. The timer begins once the pending job is created, and the timer stops once the job starts running. The timer resets (if set) when the job is done (completed, canceled or fault). |
 | `device`                | body     | `string`         | no       | JSON string of scanner info in `Device.device` returned by [`GET /device/scanners`](#get-devicescanners).  |
 | `config`                | body     | `object`         | no       | Further scanner configurations, applied in the following order: `settings` -> `caps` -> `config`. |
 | `caps`                  | body     | `object`         | no       | scanner capability setting  |
-| `settings`              | body     | `string`         | no       | TWAIN-specific scanner settings, returned by `/device/scanners/twain/settings`. When both `caps` and `settings` exist, DWT applies `settings` first, then applies `caps` second.  |
+| `settings`              | body     | `string`         | no       | TWAIN-specific scanner settings, returned by `/device/scanners/jobs/{jobuid}/scanner/settings`. When both `caps` and `settings` exist, DWT applies `settings` first, then applies `caps` second.  |
 | `checkFeederLoaded`     | body     | `boolean`        | no       | When `true`, detects if the feeder is loaded on TWAIN scanners with supported drivers. Default value `false`. May not be reliable for unsupported drivers. |
 
 
@@ -2503,7 +2504,7 @@ We also return websocket protocol info. but not list.
 |---|---|---|---|---|
 |`jobuid`|`string`|true|none|none|
 |`status`|`string`|true|- `pending`: pending<br/> - `running`: running<br/> - `completed`: completed<br/> - `faulted`: faulted<br/> - `canceled`: canceled|If the job is completed, the status will be `completed`; If faulted, the status will be `faulted`, e.g. failed to open source, scanner was locked by others. Possible job status transitions: <br />  1. `pending`->`running`->`completed`<br />  2. `pending`->`running`->`faulted`<br />  3. `pending`->`running`->`canceled`|
-|`scanner`|[`Scanner`](#scanner)|true|none|We also return websocket protocol info. but not list.|
+|`scanner`|[`Scanner`](#scanner)|true|none|We also return websocket protocol info, but do not list it here.|
 
 ### `ScannerJobInfo`
 
@@ -2592,7 +2593,7 @@ some settings only admin can change. can only update any of them.
 
 ```
 
-Currently, only return log level.
+Currently, only the log level is returned.
 
 #### Attributes
 
@@ -2613,7 +2614,7 @@ Currently, only return log level.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|`password`|`string`|false|none|length <= 32 characters |The password of the document (32 characters max).|
+|`password`|`string`|false|length <= 32 characters|The password of the document (32 characters max).|
 
 ### `VersionInfo`
 
@@ -2632,14 +2633,14 @@ Currently, only return log level.
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|`version`|`string`|false|none|server api version.|
+|`version`|`string`|false|none|Server API version.|
 |`compatible`|`boolean`|false|none|server is compatible with the client.|
 |`moduleVersions`|`object`|false|none|the versions of different modules of the server. Keys are module names, values are arrays of version strings.|
 
 ### `CheckBlankSettings`
 
 ```json
-"settings": {
+{
   "minBlockHeight": 20,
   "maxBlockHeight": 30
 }

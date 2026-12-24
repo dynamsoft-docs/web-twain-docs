@@ -192,7 +192,7 @@ Cancel(job: Job): boolean;
 </table>
 </div>
 
-### CancelAllupload()
+### CancelAllUpload()
 
 Cancel all jobs.
 
@@ -371,7 +371,7 @@ job.FormField.Add("customField", "FormFieldValue");
 
 ### HttpHeader
 
-Specifies headers in the the HTTP Post Request of the upload job. For example: `job.HttpHeader["Content-Type"] = "text/plain";`
+Specifies headers in the HTTP Post Request of the upload job. For example: `job.HttpHeader["Content-Type"] = "text/plain";`
 
 **Syntax**
 
@@ -471,7 +471,7 @@ ServerUrl: string;
 
 ### SourceValue
 
-Specifies the files to be uploaded and the name for it. The files are specified by URLs which can be created with the method [`GenerateURLForUploadData()`](/_articles/info/api/WebTwain_Util.md#generateurlforuploaddata).
+Specifies the files to be uploaded and their names. The files are specified by URLs which can be created with the method [`GenerateURLForUploadData()`](/_articles/info/api/WebTwain_Util.md#generateurlforuploaddata).
 
 **Syntax**
 
@@ -592,7 +592,7 @@ OnUploadTransferPercentage: (
 
 `job`: A job object.
 
-`sPercentage`: The percentage of the completion of the job.
+`percentage`: The percentage of the completion of the job.
 
 **Availability**
 
@@ -620,7 +620,7 @@ OnUploadTransferPercentage: (
 
 ```javascript
 job.OnUploadTransferPercentage = FileUpload_OnUploadTransferPercentage;
-function FileUpload_ OnUploadTransferPercentage (job, sPercentage){
+function FileUpload_OnUploadTransferPercentage (job, sPercentage){
     console.log(sPercentage);
 }
 ```
@@ -672,7 +672,7 @@ function FileUpload_OnRunSuccess(job) {
 
 ### OnRunFailure
 
-The event is triggered when an upload job completes successfully.
+The event is triggered when an upload job fails.
 
 **Syntax**
 

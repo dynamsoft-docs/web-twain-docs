@@ -213,7 +213,7 @@ SetConvertMode(mode: Dynamsoft.DWT.EnumDWT_ConvertMode | number): boolean;
 
 **Parameters**
 
-`mode`: Specify the mode. Please refer to [`EnumDWT_ConvertMode`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_convertmode). The default value is 3 (`Dynamsoft.DWT.EnumDWT_ConvertMode.CM_AUTO`)
+`mode`: Specify the mode. Please refer to [`EnumDWT_ConvertMode`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_convertmode). The default value is 3 (`Dynamsoft.DWT.EnumDWT_ConvertMode.CM_AUTO`).
 
 **Availability**
 
@@ -243,7 +243,7 @@ There are three conversion modes
 
 - `CM_RENDERALL` (1): All the content in the target PDF file will be rasterized.
 - `CM_IMAGEONLY` (2): The PDF Rasterizer is turned off.
-- `CM_AUTO` (3): The library automatically detect whether a file needs to be rasterized or not and then process the file accordingly.
+- `CM_AUTO` (3): The library automatically detects whether a file needs to be rasterized or not and then processes the file accordingly.
 
 Use this method before you import a PDF into the viewer with methods such as [`LoadImage()`](/_articles/info/api/WebTwain_IO.md#loadimage){:target="\_blank"}, [`HTTPDownload()`](/_articles/info/api/WebTwain_IO.md#httpdownload){:target="\_blank"}, and [`FTPDownload()`](/_articles/info/api/WebTwain_IO.md#ftpdownload){:target="\_blank"}.
 

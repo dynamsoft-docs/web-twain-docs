@@ -7,7 +7,7 @@ description: Dynamic Web TWAIN Documentation API List
 breadcrumbText: API Reference
 ---
 
-> Some old APIs are deprecated, check out [Deprecated Features and APIs](/_articles/info/schedule/deprecated.md)
+> Some old APIs are deprecated. Check out [Deprecated Features and APIs](/_articles/info/schedule/deprecated.md).
 
 # API List
 
@@ -29,7 +29,7 @@ breadcrumbText: API Reference
 
 ### Methods
 
-| [`CreateDWTObject()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#createdwtobject) | [`CreateDWTobjectEx()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#createdwtobjectex) | [`DeleteDWTObject()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#deletedwtobject) | [`GetWebTwain()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#getwebtwain) |
+| [`CreateDWTObject()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#createdwtobject) | [`CreateDWTObjectEx()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#createdwtobjectex) | [`DeleteDWTObject()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#deletedwtobject) | [`GetWebTwain()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#getwebtwain) |
 | [`Load()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#load) | [`RegisterEvent()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#registerevent) | [`Unload()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#unload) | |
 
  <!-- [`UpdateCert()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#updatecert)         -->

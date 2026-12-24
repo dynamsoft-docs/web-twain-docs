@@ -105,7 +105,7 @@ AcquireImage(
 
 **Parameters**
 
-`deviceConfiguration`: Configuration for the acquisition. Please refer to [`DeviceConfiguration`](/_articles/info/api/interfaces.md#DeviceConfiguration).
+`deviceConfiguration`: Configuration for the acquisition. Please refer to [`DeviceConfiguration`](/_articles/info/api/interfaces.md#deviceconfiguration).
 
 `successCallback`: A callback function that is executed if the request succeeds.
 
@@ -563,7 +563,7 @@ Return all available data sources (scanners, etc.) and optionally all detailed i
 **Syntax**
 
 ```typescript
-GetSourceNamesAsync(bIncludeDetails: boolean): Promise<string[] | ISourceDetails[]>;
+GetSourceNamesAsync(bIncludeDetails: boolean): Promise<string[] | SourceDetails[]>;
 ```
 
 **Parameters**
@@ -1382,7 +1382,7 @@ You can use [`SetImageLayout()`](#setimagelayout) to set the image layout manual
 
 ## RewindPage()
 
-If called while the `{IfFeederEnabled}` property is true, the data source will return the current page to the input area, and return the last page from the output area into the acquisition area.
+If called while the `IfFeederEnabled` property is true, the data source will return the current page to the input area, and return the last page from the output area into the acquisition area.
 
 **Syntax**
 
@@ -1505,11 +1505,11 @@ SetCustomDSDataEx(dsDataString: string): boolean;
 
 **Usage notes**
 
-Typically the data source data string is created by the method [`GetCustomDSDataEx()`](#getcustomdsdataex)
+Typically the data source data string is created by the method [`GetCustomDSDataEx()`](#getcustomdsdataex).
 
 ```javascript
 // Please note, the API only works for TWAIN driver.
-DWTObject.SetCustomDSData("the base64 string of your profile");
+DWTObject.SetCustomDSDataEx("the base64 string of your profile");
 ```
 
 ---
@@ -1759,7 +1759,7 @@ The value of this property defaults to `true`, meaning that the newly acquired i
 
 If it's set to `false` , the images will be inserted before the current image. Note that by design, the current image is always the previously acquired image. This means that the images acquired after setting `IfAppendImage` to `false` will be displayed/retained in reverse order.
 
-Read this [article](/_articles/faq/insert-new-pages-to-existing-document.md#can-i-insert-newly-scanned-pages-to-an-existing-document) learn how to insert new images to a specified index in the image buffer.
+Read this [article](/_articles/faq/insert-new-pages-to-existing-document.md#can-i-insert-newly-scanned-pages-to-an-existing-document) to learn how to insert new images to a specified index in the image buffer.
 
 ---
 
@@ -1799,7 +1799,7 @@ IfDisableSourceAfterAcquire: boolean;
 
 ```javascript
 DWTObject.OpenSource();
-DWTObject.IfDisableSourceAfterAcquire = true; // Close the scanner UI after images acquired.
+DWTObject.IfDisableSourceAfterAcquire = true; // Close the scanner UI after images are acquired.
 DWTObject.IfShowUI = true;
 DWTObject.AcquireImage(successCallback,failureCallback);
 
@@ -1912,7 +1912,7 @@ IfFeederEnabled: boolean;
 
 Set this property after [`OpenSource()`](/_articles/info/api/WebTwain_Acquire.md#opensource) and before [`AcquireImage()`](/_articles/info/api/WebTwain_Acquire.md#acquireimage) for the setting to take effect upon calling [`AcquireImage()`](/_articles/info/api/WebTwain_Acquire.md#acquireimage).
 
-If the property is set to `true`, the data source attempt to acquire images from the document feeder first. Otherwise, if the data source does not have a document feeder, the data source will use the flatbed.
+If the property is set to `true`, the data source attempts to acquire images from the document feeder first. Otherwise, if the data source does not have a document feeder, the data source will use the flatbed.
 
 **Example**
 
@@ -1967,7 +1967,7 @@ IfShowUI: boolean;
 
 **Usage notes**
 
-when the property is set to `true`, the data source displays its user interface when [`AcquireImage()`](/_articles/info/api/WebTwain_Acquire.md#acquireimage) is called. Otherwise, the scan starts immediately without displaying the UI.
+When the property is set to `true`, the data source displays its user interface when [`AcquireImage()`](/_articles/info/api/WebTwain_Acquire.md#acquireimage) is called. Otherwise, the scan starts immediately without displaying the UI.
 
 It is recommended to use this API after [`OpenSource()`](/_articles/info/api/WebTwain_Acquire.md#opensource) is called.
 
@@ -2033,10 +2033,10 @@ The allowed values for `EnumDWT_Driver` are
 
 | Label             | Value | Description                                                                         |
 | :---------------- | :---- | :---------------------------------------------------------------------------------- |
-| TWAIN             | 0     | Use data sources that conforms to the TWAIN protocol **(Default value on Windows)** |
-| ICA               | 3     | Use data sources that conforms to the Image Capture Architecture                    |
-| SANE              | 3     | Use data sources that conforms to the SANE API **(Default value on Linux)**         |
-| TWAIN_AND_ICA     | 4     | Use both TWAIN and ICA data sources **(Default value on MacOS)**                    |
+| TWAIN             | 0     | Use data sources that conform to the TWAIN protocol **(Default value on Windows)** |
+| ICA               | 3     | Use data sources that conform to the Image Capture Architecture                    |
+| SANE              | 3     | Use data sources that conform to the SANE API **(Default value on Linux)**         |
+| TWAIN_AND_ICA     | 4     | Use both TWAIN and ICA data sources **(Default value on macOS)**                    |
 | TWAIN_AND_TWAIN64 | 4     | Use both 32bit and 64bit TWAIN drivers                                              |
 | TWAIN64           | 5     | Use 64bit TWAIN sources                                                             |
 
@@ -2661,7 +2661,7 @@ IfAutomaticDeskew: boolean;
 
 **Usage notes**
 
-The property works only if the device and its driver supports automatic de-skewing. You can check for device capability support in the device's user manual.
+The property works only if the device and its driver support automatic de-skewing. You can check for device capability support in the device's user manual.
 
 ---
 
@@ -3499,7 +3499,7 @@ PixelFlavor: number;
 
 Available values:
 
-- 0: Chocolate. Zero pixel represents darkest shade
+- 0: Chocolate. Zero pixel represents darkest shade.
 - 1: Vanilla. Zero pixel represents lightest shade.
 
 ---
@@ -3638,7 +3638,7 @@ XferCount: number;
 
 **Usage notes**
 
-Allowed values are between -1 and 215, where -1 indicate multiple images.
+Allowed values are between -1 and 2<sup>15</sup>, where -1 indicates multiple images.
 
 ---
 
@@ -3858,7 +3858,7 @@ RegisterEvent('OnPreTransfer',function(){...});
 
 In the callback function of this event, you can:
 
-- Check [`PendingXFERs`](#pendingxfers) for the number of pending transfers.
+- Check [`PendingXfers`](#pendingxfers) for the number of pending transfers.
 - Get information about the transferred image, such as [`ImageLayoutDocumentNumber`](#imagelayoutdocumentnumber), [`ImageLayoutFrameLeft`](#imagelayoutframeleft), [`ImageLayoutFrameTop`](#imagelayoutframetop), [`ImageLayoutFrameRight`](#imagelayoutframeright), [`ImageLayoutFrameBottom`](#imagelayoutframebottom), [`ImageLayoutPageNumber`](#imagelayoutpagenumber), [`ImageLayoutFrameNumber`](#imagelayoutframenumber), etc.
 - Call [`CancelAllPendingTransfers()`](#cancelallpendingtransfers) to cancel the rest of the transfers.
 
@@ -4008,9 +4008,9 @@ Please refer to [`Capabilities`](/_articles/info/api/interfaces.md#capabilities)
 
 **Usage notes**
 
-For simplicity, Dynamsoft designed the API with a simplified parameter `Capabilities` which only requires the minimum information to set a capability: a number to specify the capability and a value to set the capability to. DWT takes care of container type setting, value type setting as well as data validation, all behind the scene.
+For simplicity, Dynamsoft designed the API with a simplified parameter `Capabilities` which only requires the minimum information to set a capability: a number to specify the capability and a value to set the capability to. DWT takes care of container type setting, value type setting as well as data validation, all behind the scenes.
 
-Take note of the **overall** `exception` parameter and the **individual** `exception` parameter for each capability. If the overall parameter is set to `fail`, the setting aborts upon encountering the first exception raised while setting any of the capabilities. If the overall parameter is set to `fail`, the API carries on setting the next capability upon encountering a exception setting a previous capability.
+Take note of the **overall** `exception` parameter and the **individual** `exception` parameter for each capability. If the overall parameter is set to `fail`, the setting aborts upon encountering the first exception raised while setting any of the capabilities. If the overall parameter is set to `ignore`, the API carries on setting the next capability upon encountering an exception while setting a previous capability.
 
 The individual `exception` argument is optional but takes precedence if set. In other words, you can set the overall `exception` to `ignore` and then set the individual one to `fail` for critical capabilities. This way, you get notified if these critical capabilities fail to be set, and ignore failing to set less important capabilities.
 

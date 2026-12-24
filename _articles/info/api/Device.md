@@ -21,7 +21,7 @@ interface Device {
      * The displayed name of the device.
      */
     readonly displayName: string;
-    readonly deviceType: Dynamsoft.EnumDWT_DeviceType;
+    readonly deviceType: Dynamsoft.DWT.EnumDWT_DeviceType;
     readonly serviceInfo?: ServiceInfo;
     readonly deviceInfo?: any;
     acquireImage(
@@ -33,7 +33,7 @@ interface Device {
 
 **Methods**
 
-| [`DeviceObject.acquireImage()`](#deviceobject.acquireimage) |
+| [`DeviceObject.acquireImage()`](#deviceobjectacquireimage) |
 
 ---
 
@@ -49,7 +49,7 @@ acquireImage(deviceConfiguration: DeviceConfiguration | null, sendTo: WebTwain):
 interface DeviceConfiguration {
     IfShowUI?: boolean; //Whether to show the built-in User Interface from the device vendor
     PixelType?: Dynamsoft.DWT.EnumDWT_PixelType | number | string; //Whether to scan in color, grey or black & white
-    Resolution?: number; //Measured by dots per pixel (DPI)
+    Resolution?: number; //Measured by dots per inch (DPI)
     IfFeederEnabled?: boolean; //Whether to use the document feeder or the flatbed of the device
     IfDuplexEnabled?: boolean; //Whether to scan one side or both sides
     IfDisableSourceAfterAcquire?: boolean; //Whether to close the built-in User Interface after acquisition. Only valid when {IfShowUI} is true.

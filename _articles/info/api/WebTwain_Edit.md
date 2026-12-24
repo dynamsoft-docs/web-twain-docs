@@ -142,6 +142,7 @@ ChangeImageSize(
 ```
 
 **Parameters**
+
 `index`: Specify the index of the image to be changed. The index is 0-based.
 
 `width`: Specify the new width.
@@ -154,8 +155,8 @@ ChangeImageSize(
 
 `failureCallback`: A callback function that is executed if the request fails.
 
-    - `errorCode`: The error code.
-    - `errorString`: The error string.
+- `errorCode`: The error code.
+- `errorString`: The error string.
 
 **Availability**
 
@@ -228,7 +229,7 @@ SetDPI(
 `failureCallback`: A callback function that is executed if the request fails.
 
 - `errorCode`: The error code.
-- `errorString` The error string.
+- `errorString`: The error string.
 
 **Availability**
 
@@ -1262,7 +1263,7 @@ CutFrameToClipboard(
 
 **Usage notes**
 
-The empty area resulted from the crop/erase/cut will be filled with the color set with [`BackgroundFillColor`](#backgroundfillcolor).
+The empty area resulting from the crop/erase/cut will be filled with the color set with [`BackgroundFillColor`](#backgroundfillcolor).
 
 ---
 
@@ -1319,9 +1320,9 @@ ChangeBrightnessAsync(
 
 **Parameters**
 
-`index`: Specify the index of image in buffer.
+`index`: Specify the index of the image in the buffer.
 
-`value`: Specify the brightness. Allowed values [-1000~1000]. Negative value means decrease the brightness.
+`value`: Specify the brightness. Allowed values [-1000~1000]. A negative value decreases the brightness.
 
 **Availability**
 
@@ -1362,9 +1363,9 @@ ChangeContrastAsync(
 
 **Parameters**
 
-`index`: Specify the index of image in buffer.
+`index`: Specify the index of the image in the buffer.
 
-`value`: Specify the contrast. Allowed values [-1000~1000]. Negative value means decrease the contrast.
+`value`: Specify the contrast. Allowed values [-1000~1000]. A negative value decreases the contrast.
 
 **Availability**
 
