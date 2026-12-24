@@ -14,7 +14,7 @@ last_modified: 2026-12-22 00:00:00 +0000
 
 ## How can I show the default image editor tool?
 
-Image editor can be easily integrated by using the code sample provided below.
+The image editor can be easily integrated by using the code sample provided below.
 
 ```javascript
 // The below command will use the default settings in which it shows all buttons in toolbar and also takes up entire screen.

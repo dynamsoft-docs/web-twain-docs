@@ -27,7 +27,7 @@ You are saving a black and white image as a JPEG file but JPEG standard only all
 Make sure the pixel type of the image in the buffer is Gray or RGB. If it is not, you can either save it in another format or convert the image to grayscale using the method [ConvertToGrayScale()](/_articles/info/api/WebTwain_Edit.md#converttograyscale).
 
 ```javascript
-if ( /*If save in JPEG*/ ) {
+if ( true /*If save in JPEG*/ ) {
 
     //Check whether the current image is B&W
     //1 is B&W, 8 is Gray, 24 is RGB

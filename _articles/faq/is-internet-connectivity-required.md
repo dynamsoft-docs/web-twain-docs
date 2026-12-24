@@ -14,7 +14,7 @@ last_modified: 2022-10-21 14:05:54 +0000
 
 ## Is internet connectivity required to use all licenses?
 
-No it is not mandatory, but different licensing options leverage different techniques.
+No, it is not mandatory, but different licensing options leverage different techniques.
 Generally, you need to use a license server program to distribute your purchased license seats to specified devices.
 
 Option #1: Connect to a license server hosted by Dynamsoft

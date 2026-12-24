@@ -26,7 +26,7 @@ Dynamic Web TWAIN Service (also called "Dynamsoft Service") is required for the 
 
 ## Three processes
 
-By default, there are three Dynamic Web TWAIN Service processes running which use the same file `DynamicWebTWAINService.exe` but initiated with different arguments:
+By default, there are three Dynamic Web TWAIN Service processes running which use the same file `DynamicWebTWAINService.exe` but are initiated with different arguments:
 
 - The **main process** starts without any argument as follows:
 
@@ -67,7 +67,7 @@ There are multiple files and folders in the service directory. Taking Windows se
 * `DSConfiguration.ini` : Service configuration file.
 * `DWASManager_19000318.dll` : The service manager. The name of the file may vary among different versions.
 * `DynamicWebTWAINService.exe` : The service.
-* `service.ini` : Define service name.
+* `service.ini` : Defines the service name.
 * `user_config.ini` : User configuration file.
 * `welcome.htm` : The home page for the service (present when you visit http://127.0.0.1:18625)
 
@@ -147,12 +147,12 @@ https://127.0.0.1:18623/dwt/dwt_16100728/img?id=414778098&index=5&width=585&heig
 
 ## Three processes
 
-By default, there are three Dynamsoft Service processes running which use the same file `DynamsoftService.exe` but initiated with different arguments:
+By default, there are three Dynamsoft Service processes running which use the same file `DynamsoftService.exe` but are initiated with different arguments:
 
 - The **main process** starts without any argument as follows:
 
   ``` cmd
-  C:\Windows\SysWOW64\Dynamsoft\DynamsoftServicex64\DynamsoftService.exe
+  C:\Windows\SysWOW64\Dynamsoft\DynamsoftServicex64_{version number}\DynamsoftService.exe
   ```
 
 - Then there is a **monitor process** which is meant to monitor the main process and automatically start it in case it crashes. The monitor process starts like this:
@@ -189,7 +189,7 @@ There are multiple files and folders in the service directory. Taking Windows se
 * `DWASManager_16000428.dll` : The service manager. The name of the file may vary among different versions.
 * `DynamsoftService.exe` : The service.
 * `DynamicSocket.dll` : For socket connections.
-* `service.ini` : Define service name.
+* `service.ini` : Defines the service name.
 * `user_config.ini` : User configuration file.
 * `welcome.htm` : The home page for the service (present when you visit http://127.0.0.1:18625)
 

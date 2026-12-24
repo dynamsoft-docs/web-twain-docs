@@ -20,4 +20,4 @@ last_modified: 2024-09-19 08:47:35 +0000
 
 - As the second step, invoke the remove command to delete the selected images.
 
-[DWTObject.RemoveAllSelectedImages();](/_articles/info/api/WebTwain_Buffer.md#removeallselectedimages){:target="_blank"} // This command will remove all the images that were selected in first step.
+[DWTObject.RemoveAllSelectedImages();](/_articles/info/api/WebTwain_Buffer.md#removeallselectedimages){:target="_blank"} // This command will remove all the images that were selected in the first step.

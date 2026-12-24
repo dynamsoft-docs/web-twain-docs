@@ -26,4 +26,4 @@ To enable HTTPS,
 
 To upload documents via HTTP/HTTPS, we recommend following [Uploading over HTTP](/_articles/general-usage/image-export/server-upload.md#uploading-over-http){:target="_blank"}.
 
-> Note - that if you use this feature, you need to enable HTTPS on the server. For how to enable HTTPS, please check out the manual of your webserver.
+> Note that if you use this feature, you need to enable HTTPS on the server. For how to enable HTTPS, please check out the manual of your webserver.

@@ -40,7 +40,7 @@ Visit the CDN site: [https://www.unpkg.com/browse/dwt/dist/dist/](https://www.un
 ![download_installer](/assets/imgs/download_msi_from_cdn.png)
 
 **Step 3:**
-Click on the "View Raw" button, it will start to download the installer.
+Click on the "View Raw" button to start downloading the installer.
 ![download_raw](/assets/imgs/download_view_raw.png)
 
 <div class="multi-panel-end"></div>

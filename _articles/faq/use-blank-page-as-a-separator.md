@@ -45,7 +45,7 @@ function AcquireImage() {
             };
 
             DWTObject.OpenSource();
-            DWTObject.IfDisableSourceAfterAcquire = false;	// Scanner source will be disabled/closed automatically after the scan. 
+            DWTObject.IfDisableSourceAfterAcquire = true;	// Scanner source will be disabled/closed automatically after the scan. 
             DWTObject.AcquireImage(OnAcquireImageSuccess, OnAcquireImageFailure);
         }, function () {
             console.log('SelectSource failed!');

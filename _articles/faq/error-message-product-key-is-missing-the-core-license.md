@@ -20,7 +20,7 @@ You get an error message that says "The current product key is missing the core 
 
 ### Cause
 
-You are missing a license for the core module of Dynamic Web TWAIN, most likely only an addon license has been used.
+You are missing a license for the core module of Dynamic Web TWAIN; most likely only an addon license has been used.
 
 ### Resolution
 

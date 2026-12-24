@@ -22,7 +22,7 @@ description: Dynamic Web TWAIN SDK Documentation. This will help you integrate d
 
 1. Platform support: Broad compatibility with browsers, operating systems, and image sources
 2. Image acquisition:
-    - Connect to scanners from web browser with industry standard protocols
+    - Connect to scanners from a web browser with industry standard protocols
     - Communicate with scanners using a background service ([The Dynamic Web TWAIN Service](/_articles/faq/what-does-dynamsoft-service-do-on-end-user-machine.md)) with flexible configurations
 3. Image upload:
     - Upload over HTTP, HTTPS (HTTP + TLS), and FTP
@@ -52,7 +52,7 @@ You can find supported systems, browsers, and hardware in the following pages:
 * [System requirements](/_articles/introduction/system-requirements.md)
 * [Hardware requirements](/_articles/introduction/imaging-hardware.md)
 
-In addition, [local network access permission](https://www.dynamsoft.com/web-twain/docs/faq/chromium-142-local-network-access-issue.html) and [HTTPS](https://www.dynamsoft.com/web-twain/docs/faq/http-insecure-websites-in-chromium-browser.html) are also required by latest browsers.
+In addition, [local network access permission](https://www.dynamsoft.com/web-twain/docs/faq/chromium-142-local-network-access-issue.html) and [HTTPS](https://www.dynamsoft.com/web-twain/docs/faq/http-insecure-websites-in-chromium-browser.html) are also required by the latest browsers.
 
 ## API Reference
 

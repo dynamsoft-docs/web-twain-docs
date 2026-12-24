@@ -20,7 +20,7 @@ Although most of our customers have their own development teams (some are develo
 The following is how VDS works
 
 * Step 1: The customer sends over their requirements and other materials if required
-* Step 2: Dynamsoft analyzes the requirements and decide whether `Dynamic Web TWAIN` meets them
+* Step 2: Dynamsoft analyzes the requirements and decides whether `Dynamic Web TWAIN` meets them
 
 > This step usually involves communicating back and forth until the requirements are clear enough and you can decide whether to proceed.
 
@@ -31,8 +31,8 @@ The following is how VDS works
 
 ## Customization Service
 
-Dynamsoft provides many public samples and code snippets free of cost to all customers. The code in these materials can be customized at will. However, the resources files provided with each SDK **should not be changed** unless otherwise mentioned in this documentation. If you want to make unmentioned changes to any of these files in the documentation, you must first consult [Dynamsoft Support](/_articles/about/getsupport.md) to learn whether or not it can be done and if so, what that would entail from our end. If it involves a considerable amount of extra effort from the Dynamsoft team, the "Customization Service" (CS) may apply.
+Dynamsoft provides many public samples and code snippets free of cost to all customers. The code in these materials can be customized at will. However, the resource files provided with each SDK **should not be changed** unless otherwise mentioned in this documentation. If you want to make changes to any of these files that are not mentioned in the documentation, you must first consult [Dynamsoft Support](/_articles/about/getsupport.md) to learn whether or not it can be done and if so, what that would entail from our end. If it involves a considerable amount of extra effort from the Dynamsoft team, the "Customization Service" (CS) may apply.
 
-The difference between VDS and CS is that the latter involves changes to the `Dynamic Web TWAIN` SDK itself and is considered much more complicated from a technical standpoint. However, in term of the customer's workflow to get a customization job done, the steps are the same as VDS.
+The difference between VDS and CS is that the latter involves changes to the `Dynamic Web TWAIN` SDK itself and is considered much more complicated from a technical standpoint. However, in terms of the customer's workflow to get a customization job done, the steps are the same as VDS.
 
 If you are interested in this type of professional service, please contact [Dynamsoft Support](/_articles/about/getsupport.md).

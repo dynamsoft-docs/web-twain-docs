@@ -35,7 +35,7 @@ DWTObject.Addon.PDF.SetReaderOptions({
     }
 });
 
-DWTObject.LoadImage();
+DWTObject.LoadImage("", onSuccess, onFailure);
 ```
 
 #### Related Links

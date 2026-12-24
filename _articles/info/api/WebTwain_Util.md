@@ -182,7 +182,7 @@ Dynamsoft.FileUploader.Init(
 );
 DWTObject.GenerateURLForUploadData(
     [0, 1],
-    EnumDWT_ImageType.IT_PDF,
+    Dynamsoft.DWT.EnumDWT_ImageType.IT_PDF,
     function (resultURL, newIndices, enumImageType) {
         var serverUrl = "https://yoursite/yourserverurl.aspx";
         var jobtemp = dsUploadManager.CreateJob();

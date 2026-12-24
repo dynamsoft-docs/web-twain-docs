@@ -18,4 +18,4 @@ You can change/hide the loading bar which is shown during document scanning. The
 
 <br />
 
-> Note: there is a known issue in v17.3, if you cannot hide the loading bar with the above method, please refer to this [link](/_articles/faq/unable-hide-loading-bar.md).
+> Note: there is a known issue in v17.3. If you cannot hide the loading bar with the above method, please refer to this [link](/_articles/faq/unable-hide-loading-bar.md).

@@ -11,7 +11,7 @@ description: This page gives a general introduction to document scanners, which 
 
 # Scanner
 
-Scanners are the major object which Dynamic Web TWAIN interacts with. We are going to give a brief introduction to it, focusing on what matters to Dynamic Web TWAIN.
+The scanner is the major object which Dynamic Web TWAIN interacts with. We are going to give a brief introduction to it, focusing on what matters to Dynamic Web TWAIN.
 
 ## Scanner Types
 

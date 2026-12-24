@@ -22,7 +22,7 @@ To enable HTTPS,
 
 - Set the SSL port with the API [HTTPPort](/_articles/info/api/WebTwain_IO.md#httpport){:target="_blank"}.
 
-- Call the API <a href="/web-twain/docs/info/api/WebTwain_IO.html#httpupload" target="_blank">HTTPUpload to upload the documents.
+- Call the API <a href="/web-twain/docs/info/api/WebTwain_IO.html#httpupload" target="_blank">HTTPUpload</a> to upload the documents.
 
 For more information on how to use HTTPUpload, please check [here](/_articles/info/api/WebTwain_IO.md#httpupload){:target="_blank"}.
 

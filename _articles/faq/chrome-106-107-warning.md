@@ -31,10 +31,10 @@ Based on Google developer guide, the setting for attribute `willReadFrequently` 
 
 ### Solution
 
-Step 1. Navigate to '<strong>../Resources/dynamsoft.webtwain.initiate.js</strong>' replace all `getContext("2d")` to `getContext("2d",{willReadFrequently:true})`
+Step 1. Navigate to '<strong>../Resources/dynamsoft.webtwain.initiate.js</strong>' and replace all `getContext("2d")` with `getContext("2d",{willReadFrequently:true})`
 
 
-Step 2. Navigate to '<strong>../Resources/src/dynamsoft.viewer.js</strong>' replace all `getContext("2d")` to `getContext("2d",{willReadFrequently:true})`
+Step 2. Navigate to '<strong>../Resources/src/dynamsoft.viewer.js</strong>' and replace all `getContext("2d")` with `getContext("2d",{willReadFrequently:true})`
 
 ### Status
 

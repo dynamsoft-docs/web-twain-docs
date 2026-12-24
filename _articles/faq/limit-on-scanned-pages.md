@@ -14,7 +14,7 @@ last_modified: 2026-01-21 14:32:41 -0800
 
 ## Is there a limit on the number of pages I can scan at a time? Where do you store them after scanning?
 
-Dynamic Web TWAIN Desktop Service edition allows you to scan unlimited number of pages from a physical document scanner.
+Dynamic Web TWAIN Desktop Service edition allows you to scan an unlimited number of pages from a physical document scanner.
 The Desktop Service edition can run in 32-bit and 64-bit and the data is stored raw in DIB format. Starting from version 15.0, 64-bit has been made the default option on a 64-bit OS and that means the available address space is large enough that you are unlikely to hit memory limits in normal scenarios. However, physical memory size is always finite, so a good practice is to store images to memory by default and temporarily cache some images to the local disk when the used memory size exceeds a specific value (e.g. 800MB).
 
 Note the disk caching feature is turned on by default and you can change the setting by using the following APIs
