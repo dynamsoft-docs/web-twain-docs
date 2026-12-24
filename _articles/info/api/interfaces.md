@@ -1034,6 +1034,8 @@ interface EditorSettings {
 }
 ```
 
+If you do not set `element`, the image editor opens over the whole page when you call its `show()` method, on top of the viewer and its thumbnails. For an example, see [How can I show the default image editor tool?](/_articles/faq/show-default-image-editor.md).
+
 - [EnumDWT_WorkMode](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_workmode).
 
 
