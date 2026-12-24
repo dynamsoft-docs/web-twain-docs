@@ -68,22 +68,21 @@ function UploadAsJPG() {
 ```csharp
 <%@ Page Language="C#" %>
 <%
-    try
+    // Outside the web root, so that the web server cannot run or serve the files
+    string uploadDir = @"C:\dwt-uploads";
+    System.IO.Directory.CreateDirectory(uploadDir);
+    int uploadedImagesCount;
+    int.TryParse(Request.Form["UploadedImagesCount"], out uploadedImagesCount);
+    for (int i = 0; i < uploadedImagesCount && i < Request.Files.Count; i++)
     {
-        String strImageName;
-        String strInfo = HttpContext.Current.Request["UploadedImagesCount"];
-        short uploadedImagesCount = Convert.ToInt16(strInfo);
-        HttpFileCollection files = HttpContext.Current.Request.Files;
-        for (short i = 0; i < uploadedImagesCount; i++)
+        HttpPostedFile uploadfile = Request.Files["image_" + i];
+        if (uploadfile != null)
         {
-            HttpPostedFile uploadfile = files["image_" + i.ToString()];
-            strImageName = uploadfile.FileName;
-    
-            uploadfile.SaveAs(Server.MapPath(".") + "\\UploadedImages\\" + strImageName + ".jpg");
+            // The server makes the name, and the only extension is ".jpg"
+            uploadfile.SaveAs(System.IO.Path.Combine(uploadDir, System.Guid.NewGuid().ToString("N") + ".jpg"));
         }
-    }
-    catch
-    {
     }
 %>
 ```
+
+Your application must authenticate the caller before it accepts the files.
