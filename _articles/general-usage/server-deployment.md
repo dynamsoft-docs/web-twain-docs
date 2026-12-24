@@ -30,11 +30,11 @@ The deployment of Dynamic Web TWAIN is easy. Simply copy the Resources folder to
 |:-:|:-:|:-:|
 | `.js` | `application/javascript` | All Browsers |
 | `.css` | `text/css` | All Browsers |
-| `.wasm` | `application/wasm` | [WASM Browsers]({{site.getstarted}}Platform.html#wasm-browsers) |
-| `.msi` | `application/octet-stream` | [Browsers on Windows]({{site.getstarted}}Platform.html#browsers-on-windows) |
-| `.pkg` | `application/pkg-mac` | [Browsers on macOS]({{site.getstarted}}Platform.html#browsers-on-macos) |
-| `.deb` | `application/x-debian-package` | [Browsers on Linux]({{site.getstarted}}Platform.html#browsers-on-linux) |
-| `.rpm` | `application/x-redhat-package-manager` | [Browsers on Linux]({{site.getstarted}}Platform.html#browsers-on-linux) |
+| `.wasm` | `application/wasm` | [WASM Browsers](/_articles/introduction/system-requirements.md) |
+| `.msi` | `application/octet-stream` | [Browsers on Windows](/_articles/introduction/system-requirements.md) |
+| `.pkg` | `application/pkg-mac` | [Browsers on macOS](/_articles/introduction/system-requirements.md) |
+| `.deb` | `application/x-debian-package` | [Browsers on Linux](/_articles/introduction/system-requirements.md) |
+| `.rpm` | `application/x-redhat-package-manager` | [Browsers on Linux](/_articles/introduction/system-requirements.md) |
 
 ### Enable HTTPS
 

@@ -114,7 +114,7 @@ We use [`HTTPUpload()`](/_articles/info/api/WebTwain_IO.md#httpupload) to perfor
 - Target images in the buffer specified by the `indices` array for uploading.
   - We can only use more than one index when the target image format is `PDF` or `TIF`.
 - Encode the images in the image format specified by `type`. In this case, we call it with the `Dynamsoft.DWT.EnumDWT_ImageType.IT_PDF` enum to encode to PDF.
-  - This API supports `BMP` , `JPG` , `TIF` , `PNG` and `PDF` formats. Learn more about supported file formats [here]({{site.getstarted}}filetype.html).
+  - This API supports `BMP` , `JPG` , `TIF` , `PNG` and `PDF` formats. Learn more about supported file formats [here](/_articles/introduction/supported-file-formats.md).
   - Only `TIF`s and `PDF`s support multi-page files, and they use the `Dynamsoft.DWT.EnumDWT_ImageType.IT_TIF` and `Dynamsoft.DWT.EnumDWT_ImageType.IT_PDF` values, respectively.
 - Convert the encoded images into a type specified by `Dynamsoft.DWT.EnumDWT_UploadDataFormat` (either binary or Base64 strings). In this case we convert to binary.
 - Create an HTTP Form and perform an asynchronous HTTP (Ajax) request to send the form to the server-side script at the location specified by `url`.

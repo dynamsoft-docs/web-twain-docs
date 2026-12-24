@@ -16,7 +16,7 @@ DWT offers several methods to save images from the `WebTwain` image buffer local
 
 ## Saving Locally
 
-The `WebTwain` image buffer can output images directly to disk, and supports `BMP` , `JPG` , `TIF` , `PNG` and `PDF` formats. Of note, `TIF` and `PDF` come with multi-image support. Learn more about supported file formats [here]({{site.getstarted}}filetype.html).
+The `WebTwain` image buffer can output images directly to disk, and supports `BMP` , `JPG` , `TIF` , `PNG` and `PDF` formats. Of note, `TIF` and `PDF` come with multi-image support. Learn more about supported file formats [here](/_articles/introduction/supported-file-formats.md).
 
 Each file format has its own file saving API, as shown here:
 
