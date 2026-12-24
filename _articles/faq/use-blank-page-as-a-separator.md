@@ -83,6 +83,8 @@ async function CheckBlankPage() { //Function for checking a blank page, called w
                     }
 
                     startindex = i + 1; //set the start index for next search 1 higher than current page
+                } else {
+                    i--; //check index 0 again, because the next image moved there
                 }
             } else if (i == DWTObject.HowManyImagesInBuffer - 1) { //the last few images are not blank
                 var selectedCount = i - startindex + 1; // set how many images are selected

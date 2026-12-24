@@ -52,6 +52,8 @@ DWTObject.AcquireImage();
 If the scanner itself doesn't support discarding blank pages, you can also use the [ `IsBlankImageExpress` ](/_articles/info/api/WebTwain_Buffer.md#isblankimageexpress) method to do this as a workaround. To detect and discard blank pages automatically, you can do it in the [ `OnPostTransfer` ](/_articles/info/api/WebTwain_Acquire.md#onposttransfer) event which fires after each transfer.
 
 ```javascript
+DWTObject.RegisterEvent("OnPostTransfer", DWTObject_OnPostTransfer);
+
 function DWTObject_OnPostTransfer() {
   DWTObject.BlankImageMaxStdDev = 20;
   if (DWTObject.IsBlankImageExpress(DWTObject.CurrentImageIndexInBuffer)) {

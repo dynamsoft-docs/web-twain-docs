@@ -14,14 +14,16 @@ last_modified: 2026-07-30 09:44:34 +0000
 
 ## How can I create a thumbnail viewer to view images?
 
-You can create a thumbnail viewer by using the API [createThumbnailViewer()](/_articles/info/api/WebTwain_Viewer.md#createthumbnailviewer){:target="_blank"}. You can either use the default settings or customize the viewer as shown below:
+You can create a thumbnail viewer by using the API [createThumbnailViewer()](/_articles/info/api/WebTwain_Viewer.md#createthumbnailviewer){:target="_blank"}. You can either use the default settings or customize the viewer as shown below. Use only one of the two blocks, because a `WebTwain` instance can have only one thumbnail viewer. A second call returns the existing viewer and does not apply new settings.
 
 ```javascript
 // Use default settings
 var objThumbnailViewer = DWTObject.Viewer.createThumbnailViewer();
 objThumbnailViewer.background = "rgb(0,0,255)";
 objThumbnailViewer.show();
+```
 
+```javascript
 // Customize the thumbnail viewer
 var thumbnailViewerSettings = {
   location: "left",
