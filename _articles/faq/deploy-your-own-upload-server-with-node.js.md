@@ -56,36 +56,11 @@ Please ensure that Node.js is installed. The recommended version is v20.13.1.
 <pre><code>npm start
 </code></pre>
 </li>
-<li><p>Modify the client-side upload function 
- In <code>{path}\Sample\Scripts\online_demo_operation.js</code>, modify the &quot;URL&quot; parameter of <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a> to match the actual path of the upload server you deployed. The &quot;URL&quot; parameter accepts both absolute and relative paths.</p>
+<li><p>Set the upload URL. In <code>{path}\Sample\index.html</code>, change the <code>strUploadFileActionPage</code> variable to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
 </li>
 </ol>
-<pre><code>function Upload() {
-  if (DWTObject &amp;&amp; DWTObject.HowManyImagesInBuffer &gt; 0) {
-    //Path to the server-side script. You can adjust it according to the actual path of the upload server you deployed.
-    var strUrl = &quot;http://localhost:2020/Upload&quot;;
-    var imgAry = [DWTObject.CurrentImageIndexInBuffer];
-    DWTObject.HTTPUpload(
-      strUrl, 
-      imgAry, 
-      Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG,
-      Dynamsoft.DWT.EnumDWT_UploadDataFormat.Binary, 
-      &quot;WebTWAINImage.png&quot;, 
-      onUploadSuccess, 
-      onUploadFailure);
-  } else {
-    alert(&quot;There is no image in buffer.&quot;);
-  }
-}
-
-function onUploadSuccess() {
-  alert(&quot;Upload successful&quot;);
-}
-
-function onUploadFailure(errorCode, errorString, sHttpResponse) {
-  alert(sHttpResponse.length &gt; 0 ? sHttpResponse : errorString);
-}
+<pre><code>var strUploadFileActionPage = &quot;http://localhost:2020/Upload&quot;;
 </code></pre>
 <ol start="4">
 <li><p>Copy the &quot;Sample&quot; directory to the web server. </p>
@@ -105,7 +80,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 
 ### Prerequisite:
 
-Please ensure that Node.js is installed. The recommended version is v20.13.1.
+Please ensure that Node.js v22.12.0 or later is installed.
 
 ### Steps:
 
@@ -124,39 +99,11 @@ Please ensure that Node.js is installed. The recommended version is v20.13.1.
 <pre><code>npm start
 </code></pre>
 </li>
-<li><p>Modify the client-side upload function 
- In <code>{path}\Sample\src\app\components\tools\dwtService.ts</code>, modify the &quot;URL&quot; parameter of <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a> to match the actual path of the upload server you deployed. The &quot;URL&quot; parameter accepts both absolute and relative paths.</p>
+<li><p>Set the upload URL. In <code>{path}\Sample\src\app\environments\environment.ts</code>, change the <code>uploadTargetURL</code> value to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
 </li>
 </ol>
-<pre><code>Upload(): Promise&lt;any&gt; {
-  return new Promise((res, rej) =&gt; {
-    if (this._dwtObject &amp;&amp; this._dwtObject.HowManyImagesInBuffer &gt; 0) {
-      //Path to the server-side script. You can adjust it according to the actual path of the upload server you deployed.
-      let strUrl = &quot;http://localhost:2020/Upload&quot;;
-      let imgAry = [this._dwtObject.CurrentImageIndexInBuffer];
-      this._dwtObject.HTTPUpload(
-        strUrl, 
-        imgAry, 
-        Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG,
-        Dynamsoft.DWT.EnumDWT_UploadDataFormat.Binary, 
-        &quot;WebTWAINImage.png&quot;, 
-        ()=&gt;{
-          res();
-        }, (errCode, errString, responseStr) =&gt; { 
-          rej({
-            code: errCode,
-            message: errString
-          });
-        });
-     } else {
-      rej({
-        code: -1,
-        message: &quot;There is no image in buffer.&quot;
-      });
-    }
-  });
-}
+<pre><code>uploadTargetURL: 'http://localhost:2020/Upload'
 </code></pre>
 <ol start="4">
 <li><p>Run the client-side project</p>
@@ -187,7 +134,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 
 ### Prerequisite:
 
-Please ensure that Node.js is installed. The recommended version is v20.13.1.
+Please ensure that Node.js v22.12.0 or later is installed.
 
 ### Steps:
 
@@ -206,39 +153,11 @@ Please ensure that Node.js is installed. The recommended version is v20.13.1.
 <pre><code>npm start
 </code></pre>
 </li>
-<li><p>Modify the client-side upload function 
- In <code>{path}\Sample\src\components\tools\dwtService.js</code>, modify the &quot;URL&quot; parameter of <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a> to match the actual path of the upload server you deployed. The &quot;URL&quot; parameter accepts both absolute and relative paths.</p>
+<li><p>Set the upload URL. In <code>{path}\Sample\src\environments\environment.js</code>, change the <code>uploadTargetURL</code> value to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
 </li>
 </ol>
-<pre><code>Upload() {
-  return new Promise((res, rej) =&gt; {
-    if (this._dwtObject &amp;&amp; this._dwtObject.HowManyImagesInBuffer &gt; 0) {
-      //Path to the server-side script. You can adjust it according to the actual path of the upload server you deployed.
-      let strUrl = &quot;http://localhost:2020/Upload&quot;;
-      let imgAry = [this._dwtObject.CurrentImageIndexInBuffer];
-      this._dwtObject.HTTPUpload(
-        strUrl, 
-        imgAry, 
-        Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG,
-        Dynamsoft.DWT.EnumDWT_UploadDataFormat.Binary, 
-        &quot;WebTWAINImage.png&quot;, 
-        ()=&gt;{
-          res();
-        }, (errCode, errString, responseStr) =&gt; { 
-          rej({
-            code: errCode,
-            message: errString
-          });
-        });
-     } else {
-      rej({
-        code: -1,
-        message: &quot;There is no image in buffer.&quot;
-      });
-    }
-  });
-}
+<pre><code>uploadTargetURL: 'http://localhost:2020/Upload'
 </code></pre>
 <ol start="4">
 <li><p>Run the client-side project</p>
@@ -288,39 +207,11 @@ Please ensure that Node.js is installed. The recommended version is v20.13.1.
 <pre><code>npm start
 </code></pre>
 </li>
-<li><p>Modify the client-side upload function 
- In <code>{path}\Sample\src\components\tools\dwtService.ts</code>, modify the &quot;URL&quot; parameter of <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a> to match the actual path of the upload server you deployed. The &quot;URL&quot; parameter accepts both absolute and relative paths.</p>
+<li><p>Set the upload URL. In <code>{path}\Sample\src\environments\environment.tsx</code>, change the <code>uploadTargetURL</code> value to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
 </li>
 </ol>
-<pre><code>Upload(): Promise&lt;any&gt; {
-  return new Promise((res, rej) =&gt; {
-    if (this._dwtObject &amp;&amp; this._dwtObject.HowManyImagesInBuffer &gt; 0) {
-      //Path to the server-side script. You can adjust it according to the actual path of the upload server you deployed.
-      let strUrl = &quot;http://localhost:2020/Upload&quot;;
-      let imgAry = [this._dwtObject.CurrentImageIndexInBuffer];
-      this._dwtObject.HTTPUpload(
-        strUrl, 
-        imgAry, 
-        Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG,
-        Dynamsoft.DWT.EnumDWT_UploadDataFormat.Binary, 
-        &quot;WebTWAINImage.png&quot;, 
-        ()=&gt;{
-          res();
-        }, (errCode, errString, responseStr) =&gt; { 
-          rej({
-            code: errCode,
-            message: errString
-          });
-        });
-     } else {
-      rej({
-        code: -1,
-        message: &quot;There is no image in buffer.&quot;
-      });
-    }
-  });
-}
+<pre><code>uploadTargetURL: 'http://localhost:2020/Upload'
 </code></pre>
 <ol start="4">
 <li><p>Run the client-side project</p>
@@ -370,39 +261,11 @@ Please ensure that Node.js is installed. The recommended version is v20.13.1.
 <pre><code>npm start
 </code></pre>
 </li>
-<li><p>Modify the client-side upload function 
- In <code>{path}\Sample\src\components\tools\dwtService.js</code>, modify the &quot;URL&quot; parameter of <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a> to match the actual path of the upload server you deployed. The &quot;URL&quot; parameter accepts both absolute and relative paths.</p>
+<li><p>Set the upload URL. In <code>{path}\Sample\src\environments\environment.js</code>, change the <code>uploadTargetURL</code> value to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
 </li>
 </ol>
-<pre><code>Upload() {
-  return new Promise((res, rej) =&gt; {
-    if (this._dwtObject &amp;&amp; this._dwtObject.HowManyImagesInBuffer &gt; 0) {
-      //Path to the server-side script. You can adjust it according to the actual path of the upload server you deployed.
-      let strUrl = &quot;http://localhost:2020/Upload&quot;;
-      let imgAry = [this._dwtObject.CurrentImageIndexInBuffer];
-      this._dwtObject.HTTPUpload(
-        strUrl, 
-        imgAry, 
-        Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG,
-        Dynamsoft.DWT.EnumDWT_UploadDataFormat.Binary, 
-        &quot;WebTWAINImage.png&quot;, 
-        ()=&gt;{
-          res();
-        }, (errCode, errString, responseStr) =&gt; { 
-          rej({
-            code: errCode,
-            message: errString
-          });
-        });
-     } else {
-      rej({
-        code: -1,
-        message: &quot;There is no image in buffer.&quot;
-      });
-    }
-  });
-}
+<pre><code>uploadTargetURL: 'http://localhost:2020/Upload'
 </code></pre>
 <ol start="4">
 <li><p>Run the client-side project</p>
@@ -452,39 +315,11 @@ Please ensure that Node.js is installed. The recommended version is v20.13.1.
 <pre><code>npm start
 </code></pre>
 </li>
-<li><p>Modify the client-side upload function 
- In <code>{path}\Sample\src\components\tools\dwtService.ts</code>, modify the &quot;URL&quot; parameter of <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a> to match the actual path of the upload server you deployed. The &quot;URL&quot; parameter accepts both absolute and relative paths.</p>
+<li><p>Set the upload URL. In <code>{path}\Sample\src\environments\environment.ts</code>, change the <code>uploadTargetURL</code> value to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
 </li>
 </ol>
-<pre><code>Upload(): Promise&lt;any&gt; {
-  return new Promise((res, rej) =&gt; {
-    if (this._dwtObject &amp;&amp; this._dwtObject.HowManyImagesInBuffer &gt; 0) {
-      //Path to the server-side script. You can adjust it according to the actual path of the upload server you deployed.
-      let strUrl = &quot;http://localhost:2020/Upload&quot;;
-      let imgAry = [this._dwtObject.CurrentImageIndexInBuffer];
-      this._dwtObject.HTTPUpload(
-        strUrl, 
-        imgAry, 
-        Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG,
-        Dynamsoft.DWT.EnumDWT_UploadDataFormat.Binary, 
-        &quot;WebTWAINImage.png&quot;, 
-        ()=&gt;{
-          res();
-        }, (errCode, errString, responseStr) =&gt; { 
-          rej({
-            code: errCode,
-            message: errString
-          });
-        });
-     } else {
-      rej({
-        code: -1,
-        message: &quot;There is no image in buffer.&quot;
-      });
-    }
-  });
-}
+<pre><code>uploadTargetURL: 'http://localhost:2020/Upload'
 </code></pre>
 <ol start="4">
 <li><p>Run the client-side project</p>

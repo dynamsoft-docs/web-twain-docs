@@ -44,36 +44,11 @@ Please ensure your web server supports PHP.
 <ol>
 <li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-PHP.zip">server-side PHP code</a>, unzip it and copy the aforementioned &quot;Upload&quot; directory to the &quot;Sample&quot; directory. Under the &quot;Upload&quot; root folder, there is a file &quot;SaveToFile.php&quot;. This is the backend page that accepts the uploaded data. </p>
 </li>
-<li><p>Modify the client-side upload function 
- In <code>{path}\Sample\Scripts\online_demo_operation.js</code>, modify the &quot;URL&quot; parameter of <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a> to match the actual path of the upload server you deployed. The &quot;URL&quot; parameter accepts both absolute and relative paths.</p>
+<li><p>Set the upload URL. In <code>{path}\Sample\index.html</code>, change the <code>strUploadFileActionPage</code> variable to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
 </li>
 </ol>
-<pre><code>function Upload() {
-  if (DWTObject &amp;&amp; DWTObject.HowManyImagesInBuffer &gt; 0) {
-    //Path to the server-side script. You can adjust it according to the actual path of the upload server you deployed.
-    var strUrl = &quot;http://{server-path}/Sample/Upload/SaveToFile.php&quot;;
-    var imgAry = [DWTObject.CurrentImageIndexInBuffer];
-    DWTObject.HTTPUpload(
-      strUrl, 
-      imgAry, 
-      Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG,
-      Dynamsoft.DWT.EnumDWT_UploadDataFormat.Binary, 
-      &quot;WebTWAINImage.png&quot;, 
-      onUploadSuccess, 
-      onUploadFailure);
-  } else {
-    alert(&quot;There is no image in buffer.&quot;);
-  }
-}
-
-function onUploadSuccess() {
-  alert(&quot;Upload successful&quot;);
-}
-
-function onUploadFailure(errorCode, errorString, sHttpResponse) {
-  alert(sHttpResponse.length &gt; 0 ? sHttpResponse : errorString);
-}
+<pre><code>var strUploadFileActionPage = &quot;http://{server-path}/Sample/Upload/SaveToFile.php&quot;;
 </code></pre>
 <ol start="3">
 <li><p>Copy the &quot;Sample&quot; directory to the web server. </p>
@@ -94,7 +69,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 ### Prerequisite:
 
 <ol>
-<li><p>Please ensure that Node.js is installed. The recommended version is v20.13.1.</p>
+<li><p>Please ensure that Node.js v22.12.0 or later is installed.</p>
 </li>
 <li><p>Please ensure your web server supports PHP.</p>
 </li>
@@ -105,39 +80,11 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 <ol>
 <li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-PHP.zip">server-side PHP code</a>, unzip it and copy the &quot;Upload&quot; directory to the &quot;Sample\src\public&quot; directory. Under the &quot;Upload&quot; folder, there is a file &quot;SaveToFile.php&quot;. This is the backend page that accepts the uploaded data. </p>
 </li>
-<li><p>Modify the client-side upload function 
- In <code>{path}\Sample\src\app\components\tools\dwtService.ts</code>, modify the &quot;URL&quot; parameter of <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a> to match the actual path of the upload server you deployed. The &quot;URL&quot; parameter accepts both absolute and relative paths.</p>
+<li><p>Set the upload URL. In <code>{path}\Sample\src\app\environments\environment.ts</code>, change the <code>uploadTargetURL</code> value to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
 </li>
 </ol>
-<pre><code>Upload(): Promise&lt;any&gt; {
-  return new Promise((res, rej) =&gt; {
-    if (this._dwtObject &amp;&amp; this._dwtObject.HowManyImagesInBuffer &gt; 0) {
-      //Path to the server-side script. You can adjust it according to the actual path of the upload server you deployed.
-      let strUrl = &quot;http://{server-path}/dist/Upload/SaveToFile.php&quot;;
-      let imgAry = [this._dwtObject.CurrentImageIndexInBuffer];
-      this._dwtObject.HTTPUpload(
-        strUrl, 
-        imgAry, 
-        Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG,
-        Dynamsoft.DWT.EnumDWT_UploadDataFormat.Binary, 
-        &quot;WebTWAINImage.png&quot;, 
-        ()=&gt;{
-          res();
-        }, (errCode, errString, responseStr) =&gt; { 
-          rej({
-            code: errCode,
-            message: errString
-          });
-        });
-     } else {
-      rej({
-        code: -1,
-        message: &quot;There is no image in buffer.&quot;
-      });
-    }
-  });
-}
+<pre><code>uploadTargetURL: 'http://{server-path}/dist/Upload/SaveToFile.php'
 </code></pre>
 <ol start="3">
 <li><p>Build the client-side project</p>
@@ -171,7 +118,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 ### Prerequisite:
 
 <ol>
-<li><p>Please ensure that Node.js is installed. The recommended version is v20.13.1.</p>
+<li><p>Please ensure that Node.js v22.12.0 or later is installed.</p>
 </li>
 <li><p>Please ensure your web server supports PHP.</p>
 </li>
@@ -182,39 +129,11 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 <ol>
 <li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-PHP.zip">server-side PHP code</a>, unzip it and copy the &quot;Upload&quot; directory to the &quot;Sample\public&quot; directory. Under the &quot;Upload&quot; folder, there is a file &quot;SaveToFile.php&quot;. This is the backend page that accepts the uploaded data. </p>
 </li>
-<li><p>Modify the client-side upload function 
- In <code>{path}\Sample\src\components\tools\dwtService.js</code>, modify the &quot;URL&quot; parameter of <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a> to match the actual path of the upload server you deployed. The &quot;URL&quot; parameter accepts both absolute and relative paths.</p>
+<li><p>Set the upload URL. In <code>{path}\Sample\src\environments\environment.js</code>, change the <code>uploadTargetURL</code> value to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
 </li>
 </ol>
-<pre><code>Upload() {
-  return new Promise((res, rej) =&gt; {
-    if (this._dwtObject &amp;&amp; this._dwtObject.HowManyImagesInBuffer &gt; 0) {
-      //Path to the server-side script. You can adjust it according to the actual path of the upload server you deployed.
-      let strUrl = &quot;http://{server-path}/dist/Upload/SaveToFile.php&quot;;
-      let imgAry = [this._dwtObject.CurrentImageIndexInBuffer];
-      this._dwtObject.HTTPUpload(
-        strUrl, 
-        imgAry, 
-        Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG,
-        Dynamsoft.DWT.EnumDWT_UploadDataFormat.Binary, 
-        &quot;WebTWAINImage.png&quot;, 
-        ()=&gt;{
-          res();
-        }, (errCode, errString, responseStr) =&gt; { 
-          rej({
-             code: errCode,
-             message: errString
-          });
-        });
-     } else {
-      rej({
-         code: -1,
-         message: &quot;There is no image in buffer.&quot;
-      });
-    }
-  });
-}
+<pre><code>uploadTargetURL: 'http://{server-path}/dist/Upload/SaveToFile.php'
 </code></pre>
 <ol start="3">
 <li><p>Build the client-side project</p>
@@ -259,39 +178,11 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 <ol>
 <li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-PHP.zip">server-side PHP code</a>, unzip it and copy the &quot;Upload&quot; directory to the &quot;Sample\public&quot; directory. Under the &quot;Upload&quot; folder, there is a file &quot;SaveToFile.php&quot;. This is the backend page that accepts the uploaded data. </p>
 </li>
-<li><p>Modify the client-side upload function 
- In <code>{path}\Sample\src\components\tools\dwtService.ts</code>, modify the &quot;URL&quot; parameter of <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a> to match the actual path of the upload server you deployed. The &quot;URL&quot; parameter accepts both absolute and relative paths.</p>
+<li><p>Set the upload URL. In <code>{path}\Sample\src\environments\environment.tsx</code>, change the <code>uploadTargetURL</code> value to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
 </li>
 </ol>
-<pre><code>Upload(): Promise&lt;any&gt; {
-  return new Promise((res, rej) =&gt; {
-    if (this._dwtObject &amp;&amp; this._dwtObject.HowManyImagesInBuffer &gt; 0) {
-      //Path to the server-side script. You can adjust it according to the actual path of the upload server you deployed.
-      let strUrl = &quot;http://{server-path}/dist/Upload/SaveToFile.php&quot;;
-      let imgAry = [this._dwtObject.CurrentImageIndexInBuffer];
-      this._dwtObject.HTTPUpload(
-        strUrl, 
-        imgAry, 
-        Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG,
-        Dynamsoft.DWT.EnumDWT_UploadDataFormat.Binary, 
-        &quot;WebTWAINImage.png&quot;, 
-        ()=&gt;{
-          res();
-        }, (errCode, errString, responseStr) =&gt; { 
-          rej({
-            code: errCode,
-            message: errString
-          });
-        });
-     } else {
-      rej({
-        code: -1,
-        message: &quot;There is no image in buffer.&quot;
-      });
-    }
-  });
-}
+<pre><code>uploadTargetURL: 'http://{server-path}/dist/Upload/SaveToFile.php'
 </code></pre>
 <ol start="3">
 <li><p>Build the client-side project</p>
@@ -336,39 +227,11 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 <ol>
 <li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-PHP.zip">server-side PHP code</a>, unzip it and copy the &quot;Upload&quot; directory to the &quot;Sample\public&quot; directory. Under the &quot;Upload&quot; folder, there is a file &quot;SaveToFile.php&quot;. This is the backend page that accepts the uploaded data. </p>
 </li>
-<li><p>Modify the client-side upload function 
- In <code>{path}\Sample\src\components\tools\dwtService.js</code>, modify the &quot;URL&quot; parameter of <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a> to match the actual path of the upload server you deployed. The &quot;URL&quot; parameter accepts both absolute and relative paths.</p>
+<li><p>Set the upload URL. In <code>{path}\Sample\src\environments\environment.js</code>, change the <code>uploadTargetURL</code> value to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
 </li>
 </ol>
-<pre><code>Upload() {
-  return new Promise((res, rej) =&gt; {
-    if (this._dwtObject &amp;&amp; this._dwtObject.HowManyImagesInBuffer &gt; 0) {
-      //Path to the server-side script. You can adjust it according to the actual path of the upload server you deployed.
-      let strUrl = &quot;http://{server-path}/dist/Upload/SaveToFile.php&quot;;
-      let imgAry = [this._dwtObject.CurrentImageIndexInBuffer];
-      this._dwtObject.HTTPUpload(
-        strUrl, 
-        imgAry, 
-        Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG,
-        Dynamsoft.DWT.EnumDWT_UploadDataFormat.Binary, 
-        &quot;WebTWAINImage.png&quot;, 
-        ()=&gt;{
-          res();
-        }, (errCode, errString, responseStr) =&gt; { 
-          rej({
-            code: errCode,
-            message: errString
-          });
-        });
-     } else {
-      rej({
-        code: -1,
-        message: &quot;There is no image in buffer.&quot;
-      });
-    }
-  });
-}
+<pre><code>uploadTargetURL: 'http://{server-path}/dist/Upload/SaveToFile.php'
 </code></pre>
 <ol start="3">
 <li><p>Build the client-side project</p>
@@ -413,39 +276,11 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 <ol>
 <li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-PHP.zip">server-side PHP code</a>, unzip it and copy the &quot;Upload&quot; directory to the &quot;Sample\public&quot; directory. Under the &quot;Upload&quot; folder, there is a file &quot;SaveToFile.php&quot;. This is the backend page that accepts the uploaded data. </p>
 </li>
-<li><p>Modify the client-side upload function 
- In <code>{path}\Sample\src\components\tools\dwtService.ts</code>, modify the &quot;URL&quot; parameter of <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a> to match the actual path of the upload server you deployed. The &quot;URL&quot; parameter accepts both absolute and relative paths.</p>
+<li><p>Set the upload URL. In <code>{path}\Sample\src\environments\environment.ts</code>, change the <code>uploadTargetURL</code> value to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
 </li>
 </ol>
-<pre><code>Upload(): Promise&lt;any&gt; {
-  return new Promise((res, rej) =&gt; {
-    if (this._dwtObject &amp;&amp; this._dwtObject.HowManyImagesInBuffer &gt; 0) {
-      //Path to the server-side script. You can adjust it according to the actual path of the upload server you deployed.
-      let strUrl = &quot;http://{server-path}/dist/Upload/SaveToFile.php&quot;;
-      let imgAry = [this._dwtObject.CurrentImageIndexInBuffer];
-      this._dwtObject.HTTPUpload(
-        strUrl, 
-        imgAry, 
-        Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG,
-        Dynamsoft.DWT.EnumDWT_UploadDataFormat.Binary, 
-        &quot;WebTWAINImage.png&quot;, 
-        ()=&gt;{
-          res();
-        }, (errCode, errString, responseStr) =&gt; { 
-          rej({
-            code: errCode,
-            message: errString
-          });
-        });
-     } else {
-      rej({
-        code: -1,
-        message: &quot;There is no image in buffer.&quot;
-      });
-    }
-  });
-}
+<pre><code>uploadTargetURL: 'http://{server-path}/dist/Upload/SaveToFile.php'
 </code></pre>
 <ol start="3">
 <li><p>Build the client-side project</p>
