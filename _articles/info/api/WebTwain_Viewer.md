@@ -46,12 +46,12 @@ Create a Dynamsoft Viewer instance and bind it to the WebTwain instance.
 **Syntax**
 
 ```typescript
-bind(element: HTMLDivElement | HTMLElement) : boolean;
+bind(element: HTMLDivElement | HTMLElement | string) : boolean;
 ```
 
 **Parameters**
 
-`element`: Specify an HTML element to create the viewer.
+`element`: Specify an HTML element, or its ID, to create the viewer.
 
 **Example**
 
@@ -690,7 +690,7 @@ Set how the page is fit in the viewer.
 
 ```typescript
 fitWindow(
-    type?: string
+    type?: 'width' | 'height'
 ): boolean;
 ```
 
@@ -732,8 +732,8 @@ This API only works if the view mode of the viewer is set to -1 by -1 ([`singleP
 
 The allowed values are
 
-width: Fit the page vertically.
-height: Fit the page horizontally.
+width: Fit the page horizontally.
+height: Fit the page vertically.
 
 If no parameter is provided, it tries to fit the whole page within the viewer.
 

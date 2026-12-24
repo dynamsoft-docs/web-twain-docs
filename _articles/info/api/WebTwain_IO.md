@@ -1472,6 +1472,15 @@ HTTPUpload(
 ): void;
 ```
 
+```javascript
+// Post only the form fields added with SetHTTPFormField(), without images
+HTTPUpload(
+    URL: string,
+    onEmptyResponse: () => void,
+    onServerReturnedSomething: (errorCode: number, errorString: string, response: string) => void
+): void;
+```
+
 **Parameters**
 
 `URL`: The server-side script to receive the post. For the sample code of Server Script, please refer to [Upload-Server-Script](/_articles/general-usage/server-side-scripting.md#how-to-process-uploaded-files).

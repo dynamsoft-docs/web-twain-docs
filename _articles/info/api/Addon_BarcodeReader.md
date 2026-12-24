@@ -96,7 +96,7 @@ Update the runtime settings with a given object or use the string "speed", "bala
 **Syntax**
 
 ```typescript
-updateRuntimeSettings(settings: RuntimeSettings): Promise<RuntimeSettings> ;
+updateRuntimeSettings(settings: RuntimeSettings | string): Promise<RuntimeSettings> ;
 ```
 
 **Parameters**
