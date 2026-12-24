@@ -20,7 +20,7 @@ If your server has Content-Security-Policy enabled, you might get an error when 
 ```
 CSP14312: Resource violated directive 'default-src 'self' 'unsafe-inline' 'unsafe-eval'' in Content-Security-Policy: wss://127.0.0.1:8992/. Resource will be blocked.
 ```
-In such cases, you will need to modify your Content-Security-Policy settings to allow the loading of Dynamic Web TWAIN JS files like dynamsoft.webtwain.initiate.js, dynamsoft.webtwain.config.js, etc.
+In such cases, you will need to modify your Content-Security-Policy settings to allow connections to the Dynamic Web TWAIN Service.
 
 To do so, please set the Content-Security-Policy value on the client or server side to:
 ```
