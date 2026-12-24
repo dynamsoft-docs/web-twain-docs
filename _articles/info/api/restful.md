@@ -1170,7 +1170,7 @@ let requestOptions = {
 };
 
 fetch(url, requestOptions)
-   .then(response => response.text())
+   .then(response => response.blob())
    .then(result => console.log(result))
    .catch(error => console.log('error', error));
 ```
@@ -1273,7 +1273,7 @@ let requestOptions = {
 };
 
 fetch(url, requestOptions)
-   .then(response => response.text())
+   .then(response => response.blob())
    .then(result => console.log(result))
    .catch(error => console.log('error', error));
 ```
@@ -1799,7 +1799,7 @@ let requestOptions = {
 };
  
 fetch(url, requestOptions)
-   .then(response => response.text())
+   .then(response => response.blob())
    .then(result => console.log(result))
    .catch(error => console.log('error', error));
 ```
@@ -1885,6 +1885,7 @@ url.pathname = `${url.pathname}/${pathSegments.join('/')}`;
 
 let myHeaders = new Headers();
 myHeaders.append("DWT-DOC-PASSWORD", "myPassword");
+myHeaders.append("Content-Type", "application/json");
 
 let raw = JSON.stringify({
   insertPos: 1,
@@ -2099,6 +2100,7 @@ url.pathname = `${url.pathname}/${pathSegments.join('/')}`;
 
 let myHeaders = new Headers();
 myHeaders.append("DWT-PRODUCT-KEY", "YOUR_LICENSE_KEY_HERE");
+myHeaders.append("Content-Type", "application/json");
 
 let raw = JSON.stringify({
   settings: '{"ImageParameter":{"Name":"BestSpeed","BarcodeFormatIds_2":["BF2_POSTALCODE","BF2_DOTCODE"],"DeblurLevel":3,"ExpectedBarcodesCount":512,"LocalizationModes":[{"Mode":"LM_SCAN_DIRECTLY"}],"TextFilterModes":[{"MinImageDimension":262144,"Mode":"TFM_GENERAL_CONTOUR"}]}}',
@@ -2576,7 +2578,7 @@ We also return websocket protocol info, but do not list it here.
 
 ```
 
-some settings only admin can change. can only update any of them.
+Some settings require administrator privileges to change. You can send only the settings that you want to change.
 
 #### Attributes
 

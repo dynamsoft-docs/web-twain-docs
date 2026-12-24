@@ -259,7 +259,7 @@ Dynamsoft.FileUploader.Init(
 
 **Events**
 
-|                                                             |
+|                                                             |                                 |                                 |
 | :---------------------------------------------------------- | :------------------------------ | ------------------------------- |
 | [`OnUploadTransferPercentage`](#onuploadtransferpercentage) | [`OnRunSuccess`](#onrunsuccess) | [`OnRunFailure`](#onrunfailure) |
 

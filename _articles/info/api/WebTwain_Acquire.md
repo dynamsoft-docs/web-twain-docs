@@ -1569,7 +1569,7 @@ Make sure the format you set is supported by the data source.
 Example argument for the parameter `fileName`
 
 - "C:\\webtwain.jpg": The next scanned image will be compressed as a JPEG file named `webtwain` and transferred to "C:\\".
-- "C:\\webtwain" + <> + ".jpg": The scanned images will result in "C:\\webtwain1.jpg", "C:\\webtwain2.jpg", "C:\\webtwain3.jpg", etc.
+- "C:\\webtwain" + <%d> + ".jpg": The scanned images will result in "C:\\webtwain1.jpg", "C:\\webtwain2.jpg", "C:\\webtwain3.jpg", etc.
 - "C:\\webtwain" + <%06d> + ".jpg": The scanned images will result in "C:\\webtwain000001.jpg", "C:\\webtwain000002.jpg", "C:\\webtwain000003.jpg", etc.
 
 Available file formats are defined in [`Dynamsoft.DWT.EnumDWT_FileFormat`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_fileformat).
@@ -3421,8 +3421,6 @@ Please refer to [`EnumDWT_MagType`](/_articles/info/api/Dynamsoft_Enum.md#dynams
 </div>
 
 **Usage notes**
-
-The values returned by these APIs are expressed in the measurement unit defined by the [`Unit`](#unit) property, which is `inches` by default.
 
 These APIs are only valid in the callbacks for the events [`OnPreTransfer`](#onpretransfer) and [`OnPostTransfer`](#onposttransfer).
 

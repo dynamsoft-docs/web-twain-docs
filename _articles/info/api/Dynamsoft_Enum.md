@@ -310,6 +310,8 @@ Note:
 | PDF_JP2000 | 6     |
 | PDF_JBIG2  | 7     |
 
+`PDF_FAX3` is replaced with `PDF_FAX4` when you set the compression type.
+
 ## Dynamsoft.DWT.EnumDWT_ShowMode
 
 | Label     | Value |
