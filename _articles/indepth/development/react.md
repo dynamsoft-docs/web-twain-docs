@@ -13,7 +13,7 @@ description: Dynamic Web TWAIN SDK Documentation React Integration Page
 
 ## Preparation
 
-Make sure you have [node](https://nodejs.org/) installed. `node 20.18.2` is used in the example below.
+Make sure you have [node](https://nodejs.org/) installed. The current version of Vite requires `node` 20.19+ or 22.12+.
 
 ## Create the Sample Project
 

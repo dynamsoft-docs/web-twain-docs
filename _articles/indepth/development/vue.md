@@ -209,7 +209,7 @@ You should be able to open a file or capture an image.
 
 ## Preparation
 
-The recommended versions for Vue and Node are `v3.2.22` and `v16+` respectively.
+The current version of `create-vue` requires Node.js 22.18+ or 24.12+.
 
 ## Create the sample project
 
