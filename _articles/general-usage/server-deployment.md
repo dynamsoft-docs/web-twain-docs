@@ -58,8 +58,8 @@ When you set `ResourcesPath` wrong, static files such as `dynamsoft.webtwain.ins
 If you wish to use an absolute path to include the library, this is supported.
 
 ``` html
-<script src="https://www.dynamsoft.com/dwt/demo/Resources/dynamsoft.webtwain.initiate.js"></script>
-<script src="https://www.dynamsoft.com/dwt/demo/Resources/dynamsoft.webtwain.config.js"></script>
+<script src="https://{your-server}/Resources/dynamsoft.webtwain.initiate.js"></script>
+<script src="https://{your-server}/Resources/dynamsoft.webtwain.config.js"></script>
 ```
 
 #### Change ResourcePath using a relative path
