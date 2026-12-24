@@ -452,7 +452,7 @@ Updated third-party libraries to enhance security.
 
 
 #### Optimized Android Service for document scanning from Android devices
-- The Android service is available on <a href="https://play.google.com/store/apps/details?id=com.dynamsoft.mobilescan" target="_blank">Google Play Store</a>.
+- The Android service is available on Google Play Store.
 - Expanded the capabilities of the Android platform. See <a href="https://www.dynamsoft.com/web-twain/docs/info/api/#android" target="_blank">the APIs supported on Android service</a>.
 
 #### Remote Scan
@@ -509,7 +509,7 @@ The Plus Edition was a temporary offering, as its enhanced features were integra
 ##### Service Edition for Android
   - Enable document scanning from eSCL-compatible scanners or Wi-Fi Direct scanners directly to your Android mobile device. Please refer to <a href="https://www.dynamsoft.com/blog/announcement/web-twain-android-service-scan-document/" target="_blank">this blog</a> for more details.
   
-  [Get Dynamsoft Service in Google Play](https://play.google.com/store/apps/details?id=com.dynamsoft.mobilescan)
+  Get Dynamsoft Service in Google Play
 
 ##### Scanner
   - Added new method [GetDevicesAsync](/_articles/info/api/WebTwain_Acquire.md#getdevicesasync){:target="_blank"}.

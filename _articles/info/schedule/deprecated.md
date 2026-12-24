@@ -150,11 +150,11 @@ OCR Basic and OCR Pro client-side are deprecated.
 
 | v16.2 | v16.1- |
 |:-|:-|
-| [ `Addon.Camera.showVideo()` ](/_articles/info/api/Addon_Camera.md#showvideo) | `Viewer.showVideo()` |
-| [ `Addon.Camera.closeVideo()` ](/_articles/info/api/Addon_Camera.md#closevideo) | `Viewer.closeVideo()` |
-| [ `Addon.Camera.off()` ](/_articles/info/api/Addon_Camera.md#off) | `Viewer.off()` |
-| [ `Addon.Camera.on("video-closed")` ](/_articles/info/api/Addon_Camera.md#video-closed) | `Viewer.on("video-closed")` |
-| [ `Addon.Camera.on("video-error")` ](/_articles/info/api/Addon_Camera.md#video-error) | `Viewer.on("video-error")` |
+| [ `Addon.Camera.showVideo()` ](https://www.dynamsoft.com/web-twain/docs-archive/v17.2.1/info/api/Addon_Camera.html#showvideo) | `Viewer.showVideo()` |
+| [ `Addon.Camera.closeVideo()` ](https://www.dynamsoft.com/web-twain/docs-archive/v17.2.1/info/api/Addon_Camera.html#closevideo) | `Viewer.closeVideo()` |
+| `Addon.Camera.off()` | `Viewer.off()` |
+| [ `Addon.Camera.on("video-closed")` ](https://www.dynamsoft.com/web-twain/docs-archive/v17.2.1/info/api/Addon_Camera.html#video-closed) | `Viewer.on("video-closed")` |
+| [ `Addon.Camera.on("video-error")` ](https://www.dynamsoft.com/web-twain/docs-archive/v17.2.1/info/api/Addon_Camera.html#video-error) | `Viewer.on("video-error")` |
 
 ### Viewer
 
