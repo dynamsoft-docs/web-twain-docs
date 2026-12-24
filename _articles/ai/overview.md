@@ -24,4 +24,4 @@ Use the [agent skills](./agent-skills.md) in AI agents like Claude Code, Codex, 
 
 ## Use with LLMs
 
-Use [llms.txt](/llms.txt) and [llms-full.txt](/llms-full.txt) to provide documentation for large language models (LLMs) and the apps built on them.
+Use [llms.txt](https://www.dynamsoft.com/web-twain/docs/llms.txt) and [llms-full.txt](https://www.dynamsoft.com/web-twain/docs/llms-full.txt) to provide documentation for large language models (LLMs) and the apps built on them.
