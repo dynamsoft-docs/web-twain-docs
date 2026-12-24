@@ -1778,12 +1778,12 @@ Get pages of a document stored in the working directory of the Dynamic Web TWAIN
 
 #### Request Example
 
-Get two pages (by page `uid`) of a password-protected document as a TIFF file. Set a file password and a compression level of 50%:
+Get two pages (by page `uid`) of a password-protected document as a PDF file. Set a file password and a compression level of 50%:
 
 ```js
 const url = new URL("https://127.0.0.1:18623/api");
 const documentuid = `190807444d76`;
-const pathSegments = ['storage', 'documents', documentuid];
+const pathSegments = ['storage', 'documents', documentuid, 'content'];
 url.pathname = `${url.pathname}/${pathSegments.join('/')}`;
 url.searchParams.set('pages', '190817548d70,190817648270');
 url.searchParams.set('password', 'myFilePassword');
@@ -2475,7 +2475,7 @@ We also return websocket protocol info, but do not list it here.
 | `requestFocusForScanningUI`| body| `boolean` | no | Default value `true` - If true, the scanner UI will be brought to the top and get focus.|
 | `scannerFailureTimeout` | body     | `integer(int32)` | no       | Default value `15` - communication time-out with scanner for an operation (open source, set capability/settings, acquire image)in seconds, which resets upon successful completion of the operation. The operation fails if it exceeds the time-out without a response, e.g. trying to open a disconnected scanner, a paper jam, the user not interacting with an error dialog, etc. Therefore, we recommend setting a longer time-out if the user is not physically close to the scanner.          |
 | `jobTimeout`            | body     | `integer(int32)` | no       | Time-out for the scan job in seconds. Default value is `0` which never times out. If you create a pending job, the scanner automatically locks. You can release the scanner by deleting the job or allowing the job to time out. The timer begins once the pending job is created, and the timer stops once the job starts running. The timer resets (if set) when the job is done (completed, canceled or fault). |
-| `device`                | body     | `string`         | no       | JSON string of scanner info in `Device.device` returned by [`GET /device/scanners`](#get-devicescanners).  |
+| `device`                | body     | `string`         | no       | JSON string of scanner info in `Scanner.device` returned by [`GET /device/scanners`](#get-devicescanners).  |
 | `config`                | body     | `object`         | no       | Further scanner configurations, applied in the following order: `settings` -> `caps` -> `config`. |
 | `caps`                  | body     | `object`         | no       | scanner capability setting  |
 | `settings`              | body     | `string`         | no       | TWAIN-specific scanner settings, returned by `/device/scanners/jobs/{jobuid}/scanner/settings`. When both `caps` and `settings` exist, DWT applies `settings` first, then applies `caps` second.  |
@@ -2564,7 +2564,7 @@ We also return websocket protocol info, but do not list it here.
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
 |`uid`|`string`|true|none|document uid|
-|`metadata`|`object`|false|none|custom data attached to the document|
+|`metadata`|`string` or `object`|false|none|custom data attached to the document|
 |`pages`|[[`PageInfo`](#pageinfo)]|true|none|pages info|
 
 ### `ServerSettingsInput`
