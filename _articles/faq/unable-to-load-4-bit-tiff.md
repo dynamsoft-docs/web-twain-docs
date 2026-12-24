@@ -24,6 +24,6 @@ All versions prior to version 19.1 do not support importing 4-bit color images. 
 
 ### Resolution
 
-Support for 4-bit TIFF format was added in version 19.1. Therefore, please update to version 19.1 to resolve this issue.
+Support for 4-bit TIFF format on Windows was added in version 19.1. Therefore, please update to version 19.1 or later to resolve this issue.
 
 > If the resolution doesn't work for you, please [contact us](https://www.dynamsoft.com/company/contact/).
