@@ -29,7 +29,7 @@ Dynamic Web TWAIN loads its resources in two stages.
 
 1. Your HTML page first loads the two entry JavaScript files.
 
-2. After initialization, Dynamic Web TWAIN loads all remaining JavaScript files, CSS files according to the value of `Dynamsoft.DWT.ResourcesPath`.
+2. After initialization, Dynamic Web TWAIN loads all remaining JavaScript files and CSS files according to the value of `Dynamsoft.DWT.ResourcesPath`.
 
 The loading process is illustrated below.
 

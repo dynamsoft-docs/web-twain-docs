@@ -57,7 +57,7 @@ When you upload images in Dynamic Web TWAIN's buffer, you may receive the follow
     upload_max_filesize = 2M (You can change the value by yourself.)
     ```
     
-2. Please set the port number of the HTTP server in your code. You can use the [HTTPPort](/_articles/info/api/WebTwain_IO.md#httpport) property to set the port number. Click here for more information about this property.
+2. Please set the port number of the HTTP server in your code. You can use the [HTTPPort](/_articles/info/api/WebTwain_IO.md#httpport) property to set the port number.
 
 3. The problem may occur when you use "localhost" as the server name in the HTTP Upload method, when actually, you specified the address of your server using an IP address. In this case, please modify the server name to an available IP address in your code and then try again.
 

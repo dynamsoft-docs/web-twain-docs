@@ -48,7 +48,7 @@ Any HTTP workaround should be treated as temporary and may be removed in future 
 As suggested by Google and Chromium security guidance, the only durable solution is to migrate your public website from HTTP to HTTPS.  
 Once you update your website to HTTPS, please note that you also need to set [IfSSL](/_articles/info/api/WebTwain_IO.md#ifssl) to 'true' and specify the secure port number for SSL connection via the [HTTPPort](/_articles/info/api/WebTwain_IO.md#httpport) API before calling the HTTP upload method of the SDK.
 
-\*_If you are using an older version of Dynamic Web TWAIN (v12.3 or earlier), you need to upgrade your SDK to newer version, please contact <support@dynamsoft.com> for further assistance._
+\*_If you are using an older version of Dynamic Web TWAIN (v12.3 or earlier), you need to upgrade your SDK to a newer version. Please contact <support@dynamsoft.com> for further assistance._
 
 #### Workarounds if you need to keep HTTP for some time
 

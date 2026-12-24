@@ -3,7 +3,7 @@ layout: default-layout
 needAutoGenerateSidebar: true
 title: Dynamic Web TWAIN SDK HelloWorld
 keywords: Dynamic Web TWAIN, Documentation, Hello World, upload, helloworld
-breadcrumbText: Scan settings
+breadcrumbText: Hello World
 description: Dynamic Web TWAIN SDK HelloWorld
 ---
 # Hello World

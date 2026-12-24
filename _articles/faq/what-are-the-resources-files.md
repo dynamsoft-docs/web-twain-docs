@@ -22,7 +22,7 @@ You can typically find the `Resources` folder inside the following locations dep
 - Linux: Within the decompressed file `Dynamic Web TWAIN SDK {Version Number}/`
 - macOS: `/Applications/Dynamsoft/Dynamic Web TWAIN SDK {Version Number}/`
 
-> *Resources* is the default name of the folder that contain these files. In the <a href="https://github.com/Dynamsoft/Dynamic-Web-TWAIN" target="_blank">DWT npm package</a>, it's called *dist*.
+> *Resources* is the default name of the folder that contains these files. In the <a href="https://github.com/Dynamsoft/Dynamic-Web-TWAIN" target="_blank">DWT npm package</a>, it's called *dist*.
 
 <div class="multi-panel-switching-prefix"></div>
 

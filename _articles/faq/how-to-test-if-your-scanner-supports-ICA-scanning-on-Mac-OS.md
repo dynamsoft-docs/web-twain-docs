@@ -56,4 +56,4 @@ There are 3 ways to verify whether your scanner is ICA compliant.
 
 For more info, please check out the [official guide](https://support.apple.com/en-ca/guide/image-capture/imgcp1004/mac).
 
-- Check out the [official list](https://support.apple.com/en-us/HT201465) of supported ICA scanners on MacOS.
+- Check out the [official list](https://support.apple.com/en-us/HT201465) of supported ICA scanners on macOS.

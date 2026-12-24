@@ -17,7 +17,7 @@ last_modified: 2025-02-07 17:17:34 +0000
 Simply, you can use [PageSize](/_articles/info/api/WebTwain_Acquire.md#pagesize){:target="_blank"} to set the page size to be used when acquiring images.
 Or you can leverage the negotiation capabilities functionality by following the steps mentioned below.
 
-1. ask for the supported sizes of your device.
+1. Ask for the supported sizes of your device.
 ```javascript
 DWTObject.getCapabilities(
   function (result) {
@@ -36,7 +36,7 @@ DWTObject.getCapabilities(
 );
 ```
 
-2. set the page size to a size standard as needed.
+2. Set the page size to a size standard as needed.
 ```javascript
 DWTObject.setCapabilities(
   {

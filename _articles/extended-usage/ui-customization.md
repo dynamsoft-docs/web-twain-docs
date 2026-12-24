@@ -23,14 +23,14 @@ This dialog comes up when using `Dynamic Web TWAIN` scanner module under one of 
 * The Dynamic Web TWAIN Service is not running
 * A failure to connect to the Dynamic Web TWAIN Service
 
-If needing to disable the default dialog or come up with your own install dialog, you can make changes to `Dynamsoft._show_install_dialog()` in the **dynamsoft.webtwain.install.js** file.
+If you need to disable the default dialog or come up with your own install dialog, you can make changes to `Dynamsoft._show_install_dialog()` in the **dynamsoft.webtwain.install.js** file.
 ## Indicators
 
 ### Loading bar and backdrop
 
 ![UI 2](/assets/imgs/UI-8.png)
 
-This loading bar and backdrop shows up when creating a `WebTwain` instance or when you try to scan. The functions `Dynamsoft.DWT.OnWebTwainPreExecute()` and `Dynamsoft.DWT.OnWebTwainPostExecute()` are called before and after the process. You can customize the behavior like this
+This loading bar and backdrop show up when creating a `WebTwain` instance or when you try to scan. The functions `Dynamsoft.DWT.OnWebTwainPreExecute()` and `Dynamsoft.DWT.OnWebTwainPostExecute()` are called before and after the process. You can customize the behavior like this
 
 ``` javascript
 Dynamsoft.DWT.OnWebTwainPreExecute = function() {

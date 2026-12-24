@@ -30,8 +30,8 @@ When you upload images from Dynamic Web TWAIN's buffer, you may receive the foll
 1. Please make sure the address of the server is available. To check this, you can ping the address from a client machine.
    Note: Both the machine name and the IP address of the server can be used for the HTTP Upload method.
 
-2. Please make sure you specify the correct port. The default port is 80. If you are using other port, please use HTTPPort to specify it in code.
-   We recommend you get the Port and Server value this way:
+2. Please make sure you specify the correct port. The default port is 80. If you are using another port, please use HTTPPort to specify it in code.
+   We recommend you get the Port and Server values this way:
 
     ```javascript
     strHTTPServer = location.hostname;

@@ -52,4 +52,4 @@ There are a few things that you can try to reduce the size of a resulting file
     DWTObject.JPEGQuality = 20;
     ```
         
-  **Note that black & white image cannot be saved in the JPEG format. To reduce the size, please convert the image to grayscale.**
+  **Note that black & white images cannot be saved in the JPEG format. To reduce the size, please convert the image to grayscale.**

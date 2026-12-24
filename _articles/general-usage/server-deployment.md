@@ -24,7 +24,7 @@ The deployment of Dynamic Web TWAIN is easy. Simply copy the Resources folder to
 
 ### Make sure the static files can be served correctly
 
-`Dynamic Web TWAIN` comes with lots of static resources files, for the full list, check out [What are the Resources files](/_articles/faq/what-are-the-resources-files.md). The following table shows each file type and its MIME type which must be configured in your webserver in order for that type of file(s) to be correctly served to the client browsers.
+`Dynamic Web TWAIN` comes with lots of static resource files, for the full list, check out [What are the Resources files](/_articles/faq/what-are-the-resources-files.md). The following table shows each file type and its MIME type which must be configured in your webserver in order for that type of file(s) to be correctly served to the client browsers.
 
 | File Type | MIME Type | Required by |
 |:-:|:-:|:-:|
@@ -51,7 +51,7 @@ The global API [ `Dynamsoft.DWT.ResourcesPath` ](/_articles/info/api/Dynamsoft_W
 
 #### How to know ResourcesPath is wrong
 
-When you set `ResourcesPath` wrong, static files such as `dynamsoft.webtwain.install.js` , `dynamsoft.viewer.css` will fail to load and you see 404 errors in the browser console.
+When you set `ResourcesPath` wrong, static files such as `dynamsoft.webtwain.install.js` , `dynamsoft.webtwain.viewer.css` will fail to load and you see 404 errors in the browser console.
 
 #### Change ResourcePath using an absolute path
 
@@ -72,7 +72,7 @@ Dynamsoft.DWT.ResourcesPath = "New folder/Resources";
 
 #### Relocate the folder holding the client installer files
 
-As of DWT 18.4, you can now relocate the folder that houses the Dynamic Web TWAIN Service(formerly known as Dynamsoft Service) installer files to a location outside of the Resources folder.
+As of DWT 18.4, you can now relocate the folder that houses the Dynamic Web TWAIN Service (formerly known as Dynamsoft Service) installer files to a location outside of the Resources folder.
 
 The below example relocates the Resources folder to a projectfiles folder in the same project, and refers externally to find the client installer files.
 

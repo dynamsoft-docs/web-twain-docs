@@ -27,15 +27,15 @@ description: Dynamic Web TWAIN SDK Documentation Resources Page
 
 * <a href="https://www.dynamsoft.com/web-twain/resources/code-gallery/" target="_blank">Official samples</a> 
 
-> We have many prebuilt samples to demonstrate common user scenarios. All samples contain the resource files required in your application. If a sample is hosted on the Dynamsoft website (not Github), then the sample comes with a 30-day free trial license as well. Otherwise, you can [get a trial license](#how-do-i-get-a-trial-license).
+> We have many prebuilt samples to demonstrate common user scenarios. All samples contain the resource files required in your application. If a sample is hosted on the Dynamsoft website (not GitHub), then the sample comes with a 30-day free trial license as well. Otherwise, you can [get a trial license](#how-do-i-get-a-trial-license).
 
-* <a href="https://github.com/dynamsoft/web-twain-samples" target="_blank">Github repo</a>
+* <a href="https://github.com/dynamsoft/web-twain-samples" target="_blank">GitHub repo</a>
 
-> In our repository, we've shared many samples and other projects related to `Dynamic Web TWAIN` . Some of which may be experimental. To try out these samples, a [trial license](#how-do-i-get-a-trial-license) is required.
+> In our repository, we've shared many samples and other projects related to `Dynamic Web TWAIN`, some of which may be experimental. To try out these samples, a [trial license](#how-do-i-get-a-trial-license) is required.
 
 ## How do I get a trial License
 
-Please visit our <a href="https://www.dynamsoft.com/customer/license/trialLicense?product=dwt" target="_blank">customer portal</a> to request for a trial license.
+Please visit our <a href="https://www.dynamsoft.com/customer/license/trialLicense?product=dwt" target="_blank">customer portal</a> to request a trial license.
 
 ## Online Demo
 

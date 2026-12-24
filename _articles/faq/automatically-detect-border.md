@@ -16,6 +16,6 @@ last_modified: 2022-06-10 04:40:03 +0000
 
 Yes, Dynamic Web TWAIN SDK can automatically detect borders of the scanned document if it is supported by the device and its driver. You can check whether your device supports this capability from its user manual.
 
-Please use [IfAutomaticBorderDetection](/_articles/info/api/WebTwain_Acquire.md#ifautomaticborderdetection){:target="_blank"} property to enable this functionality.
+Please use the [IfAutomaticBorderDetection](/_articles/info/api/WebTwain_Acquire.md#ifautomaticborderdetection){:target="_blank"} property to enable this functionality.
 
 > Note: Once enabled, the data source (scanner) will automatically detect the borders of the document so that no extra margins are scanned.

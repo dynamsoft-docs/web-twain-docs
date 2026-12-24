@@ -42,7 +42,7 @@ Yes, as shown in the sample code below, you can use the parameters `buttons.titl
 
 ### Can I remove or add buttons on the toolbar of the Editor?
 
-While you can use `buttons.visibility` (as shown in the sample code below) to remove a default button(s), currently you cannot add a custom button.
+While you can use `buttons.visibility` (as shown in the sample code below) to remove one or more default buttons, currently you cannot add a custom button.
 
 ```javascript
 buttons: {

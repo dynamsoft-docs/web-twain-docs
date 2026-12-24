@@ -3,7 +3,7 @@ layout: default-layout
 needAutoGenerateSidebar: true
 title: Dynamic Web TWAIN SDK HelloWorld - Editing Images
 keywords: Dynamic Web TWAIN, Documentation, Hello World, editing, helloworld
-breadcrumbText: Uploading documents
+breadcrumbText: Editing Images
 description: Dynamic Web TWAIN SDK HelloWorld - Editing Images
 ---
 
@@ -183,7 +183,7 @@ Links to API Reference:
 
 ### Convert the image to black and white
 
-Click the ConvertToBW button and the image will change to black and white:
+Click the Convert to binary image button and the image will change to black and white:
 
 ![Hello World Edit sample with previous image binarized](/assets/imgs/HelloWorldEditBW2.png)
 

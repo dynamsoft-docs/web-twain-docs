@@ -28,7 +28,7 @@ If you still see the dialog after installation, try enabling [access to apps on 
 
 ## Allow Access to Local Apps
 
-In latest browsers, you may need to grant access to apps on your device to make proper scanning.
+In the latest browsers, you may need to grant access to apps on your device to scan properly.
 
 When it is asking for permission, please click "**Allow**".
 
@@ -46,7 +46,7 @@ The UI may vary according to different browsers and browser versions. The follow
 - Chrome 142-144
 - Edge 145+
 - Edge 142-144
-- FireFox
+- Firefox
 
 <div class="multi-panel-start"></div>
 

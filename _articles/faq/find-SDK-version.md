@@ -18,7 +18,7 @@ https://www.dynamsoft.com/web-twain/docs/faq/#project-deployment-and-end-user-in
 
 ### Introduction
 
-Due to Dynamic Web TWAIN being a long-standing and popular product among enterprises, customers who have integrated Dynamic Web TWAIN may be using various versions. To provide better technical support, customers will need to provide the SDK version number they are using to help support team understand the situation more accurately. This article will outline several methods to assist users in finding the current SDK version they are using.
+Due to Dynamic Web TWAIN being a long-standing and popular product among enterprises, customers who have integrated Dynamic Web TWAIN may be using various versions. To provide better technical support, customers will need to provide the SDK version number they are using to help the support team understand the situation more accurately. This article will outline several methods to assist users in finding the current SDK version they are using.
 
 
 ### Resolution
@@ -39,7 +39,7 @@ Due to Dynamic Web TWAIN being a long-standing and popular product among enterpr
     > For versions prior to 17.0, you can obtain the current SDK version by executing the code "`Dynamsoft.WebTwainEnv.JSVersion`"
 
 * Method 3
-    > Let's take Windows as a example, to find the version of Dynamic Web TWAIN Service (also called "Dynamsoft Service") on Windows, you can follow these steps:
+    > Let's take Windows as an example, to find the version of Dynamic Web TWAIN Service (also called "Dynamsoft Service") on Windows, you can follow these steps:
 
     > 1. Open the Control Panel.
     > 2. In the Control Panel, click on the "Uninstall a Program" option.

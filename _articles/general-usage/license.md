@@ -62,7 +62,7 @@ Contact our [sales team](https://www.dynamsoft.com/store/dynamic-web-twain/) to 
 
 <div class="multi-panel-start"></div>
 
-DLS-connected license keys begin with the `DLS` prefix. Learn more about the Dynamsoft Licensing Server [here](https://www.dynamsoft.com/license-server/docs/about/activate.html).
+DLS-connected license keys begin with the `DLS` prefix. Learn more about the Dynamsoft License Server [here](https://www.dynamsoft.com/license-server/docs/about/activate.html).
 
 1. Without add-ons: activate the license in the customer portal, then acquire the DLS key. This key only authorizes the use of the core DWT module.
 2. With add-ons: activate the license and configure the core DWT module along with add-ons into one project in DLS, then acquire the DLS key. This authorizes the use of the add-on modules on top of the core module.
@@ -77,7 +77,7 @@ Offline license keys usually begin with the `f` prefix.
 
 ### Configuring Full License Keys
 
-To use a full license key, set the value of [`Dynamsoft.DWT.ProductKey`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#productkey) to the key string. (**Note**: prior to version 17.0, this property was `Dynamsoft.WebTwainEnv.ProductKey`) The configuration differs depending on how a project loads DWT resource files (see [loading library resources](/_articles/general-usage/resource-loading.md) for more details).
+To use a full license key, set the value of [`Dynamsoft.DWT.ProductKey`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#productkey) to the key string. (**Note**: prior to version 17.0, this property was `Dynamsoft.WebTwainEnv.ProductKey`). The configuration differs depending on how a project loads DWT resource files (see [loading library resources](/_articles/general-usage/resource-loading.md) for more details).
 
 <div class="multi-panel-switching-prefix"></div>
 

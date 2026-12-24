@@ -25,7 +25,7 @@ With the increasing use of barcode reading in document management systems, the B
 
 ### Step one - Include the add-on
 
-To include this add-on is to reference the necessary JavaScript file which is included in the [resources files](/_articles/faq/what-are-the-resources-files.md).
+To include this add-on is to reference the necessary JavaScript file which is included in the [resource files](/_articles/faq/what-are-the-resources-files.md).
 
 > If you are using the [dwt package](https://www.npmjs.com/package/dwt), the barcode reader is already included in the main JavaScript file ( `dynamsoft.webtwain.min.js` or `dynamsoft.webtwain.min.mjs` ) which means you can skip this step.
 
@@ -99,7 +99,7 @@ DWTObject.Addon.BarcodeReader.decode(imageIndex)
 
 Most of the time, you simply need to use the default decode method to read most of the barcode images out there. However, you may encounter some barcodes that fail to be read and sometimes you might want to limit which barcode types the reader should pick up, and more.
 
-The runtime settings of the add-on gives you access to a wide array of customizable parameters, all of which you can check out with the method [ `getRuntimeSettings()` ](/_articles/info/api/Addon_BarcodeReader.md#getruntimesettings) and change with the method [ `updateRuntimeSettings()` ](/_articles/info/api/Addon_BarcodeReader.md#updateruntimesettings). Now to demonstrate a few typical customization scenarios:
+The runtime settings of the add-on give you access to a wide array of customizable parameters, all of which you can check out with the method [ `getRuntimeSettings()` ](/_articles/info/api/Addon_BarcodeReader.md#getruntimesettings) and change with the method [ `updateRuntimeSettings()` ](/_articles/info/api/Addon_BarcodeReader.md#updateruntimesettings). Now to demonstrate a few typical customization scenarios:
 
 ### Specify the Barcode Type(s) to Read
 
@@ -292,7 +292,7 @@ Using pages with barcodes as document separators and classifying images with the
 
 ### As document separators
 
-The following code reads all images and use those with barcodes to separate images into different documents.
+The following code reads all images and uses those with barcodes to separate images into different documents.
 
 ``` javascript
 // `aryIndices` consists of multiple arrays each of which represents a document

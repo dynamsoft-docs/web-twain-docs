@@ -29,7 +29,7 @@ To include the PDF add-on, simply add a reference to the corresponding JavaScrip
 
 ### Open an image-only PDF file
 
-If the PDF file only has one image per page, it can load the file by extracting the images. Most of the PDF files are scanned documents.
+If the PDF file only has one image per page, `Dynamic Web TWAIN` can load the file by extracting the images. Most of the PDF files are scanned documents.
 
 ### Open a PDF file with more than images
 
@@ -118,7 +118,7 @@ When you set a password prior to generating a PDF file, that password becomes ne
 
 ## Append Pages to a PDF
 
-If you need to append a scanned document to a PDF file and keep the rest pages unmodified. You can use the following code to read a PDF file by setting the `preserveUnmodifiedOnSave` property to `true`.
+If you need to append a scanned document to a PDF file and keep the rest of the pages unmodified, you can use the following code to read a PDF file by setting the `preserveUnmodifiedOnSave` property to `true`.
 
 ```js
 DWTObject.Addon.PDF.SetReaderOptions({

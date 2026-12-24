@@ -42,8 +42,8 @@ wmic product where name="Dynamic Web TWAIN Service" call uninstall /nointeractiv
 
 ### On Linux
 
-* Run the file `uninstall.sh` . The file can be found in `opt/dynamsoft/Dynamic Web TWAIN Service {version number}`
-* Remove the folder `opt/dynamsoft/Dynamic Web TWAIN Service {version number}`
+* Run the file `uninstall.sh` . The file can be found in `/opt/dynamsoft/Dynamic Web TWAIN Service {version number}`
+* Remove the folder `/opt/dynamsoft/Dynamic Web TWAIN Service {version number}`
 
 <div class="multi-panel-end"></div>
 
@@ -71,8 +71,8 @@ wmic product where name="Dynamsoft Service" call uninstall /nointeractive
 
 ### On Linux
 
-* Run the file `uninstall.sh` . The file can be found in `opt/dynamsoft/DynamsoftService`
-* Remove the folder `opt/dynamsoft/DynamsoftService`
+* Run the file `uninstall.sh` . The file can be found in `/opt/dynamsoft/DynamsoftService`
+* Remove the folder `/opt/dynamsoft/DynamsoftService`
 
 <div class="multi-panel-end"></div>
 

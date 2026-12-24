@@ -9,7 +9,7 @@ description: "How to set up an access token to control the use of Dynamic Web TW
 
 # Access Token
 
-You can enable access token to avoid the APIs of Dynamic Web TWAIN Service being called by unknown applications for better security.
+You can enable access tokens to avoid the APIs of Dynamic Web TWAIN Service being called by unknown applications for better security.
 
 It can control the access via the JavaScript library and the REST APIs.
 
@@ -37,7 +37,7 @@ It can control the access via the JavaScript library and the REST APIs.
 
 ## How to Use Token Validation
 
-1. Configure the service to enable token validation. Open CMD as administrator to run the following command.
+1. Configure the service to enable token validation. Open CMD as administrator to run the following commands.
 
    1. Set a password for the service, which is required to enable token validation.
 

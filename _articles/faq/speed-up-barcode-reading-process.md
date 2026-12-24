@@ -23,4 +23,4 @@ There are several runtime settings you can use to speed up the barcode reading p
 
 For more details on runtime settings, please check [here](/_articles/extended-usage/barcode-processing.md#runtime-settings){:target="_blank"}.
 
-In addition, the size of the image generated during the scanning process also impacts the reading performance. You can check your scanning settings to balance the image qualify and size.
+In addition, the size of the image generated during the scanning process also impacts the reading performance. You can check your scanning settings to balance the image quality and size.

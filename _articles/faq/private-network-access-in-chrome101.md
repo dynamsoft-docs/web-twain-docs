@@ -23,7 +23,7 @@ https://www.dynamsoft.com/web-twain/docs/faq/#project-deployment-and-end-user-in
 
 <span style="background-color:#f9f2f4; color:#c7254e">July 7, 2022: Google has updated the timeline for this preflight request feature. The experiment is scheduled again for Chrome 104 and may be released in Chrome 107 at the earliest. Please refer to Google's feature updates <a href="https://chromestatus.com/feature/5436853517811712" target="_blank">here</a>.</span>
 
-<span style="background-color:#f9f2f4; color:#c7254e">March 7, 2022: The experiment in Chrome 98 was rolled back due to stability and compatibility issues discovered in the rollout to Chrome stable. These issues will be fixed before the experiment is tried again, no earlier than in Chrome 101. Learn more in the blink-dev@chromium.org Intent to Ship email thread for more details.</span>
+<span style="background-color:#f9f2f4; color:#c7254e">March 7, 2022: The experiment in Chrome 98 was rolled back due to stability and compatibility issues discovered in the rollout to Chrome stable. These issues will be fixed before the experiment is tried again, no earlier than in Chrome 101. Learn more in the blink-dev@chromium.org Intent to Ship email thread.</span>
 
 ### Symptom
 
@@ -60,7 +60,7 @@ To avoid this potential issue, you can apply one of the following solutions:
 
    In version 17.2.1, we have made changes to handle preflight requests on our end to resolve the issue. You can test the latest version with our <a href="https://www.dynamsoft.com/web-twain/downloads/" target="_blank">free trial</a> and when you are ready to upgrade, please contact <a href="mailto:sales@dynamsoft.com" target="_blank">sales@dynamsoft.com</a> to request the upgrade.
 
-   Please note that once upgraded, the Dynamic Web TWAIN Service on all client machines also need to be updated. You may consider [installing Dynamic Web TWAIN Service silently](/_articles/faq/can-i-install-dynamsoft-service-silently.md#can-i-install-dynamsoft-service-silently){:target="_blank"}.
+   Please note that once upgraded, the Dynamic Web TWAIN Service on all client machines also needs to be updated. You may consider [installing Dynamic Web TWAIN Service silently](/_articles/faq/can-i-install-dynamsoft-service-silently.md#can-i-install-dynamsoft-service-silently){:target="_blank"}.
 
 2. Disable Private Network Access checks using enterprise policies
 

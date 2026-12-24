@@ -14,7 +14,7 @@ One of the solutions that Dynamsoft offers is the [MRZ Scanner](https://www.dyna
 In this article, we will address how you can integrate the MRZ Scanner JavaScript Edition with Dynamic Web TWAIN to read the Machine-Readable Zone (MRZ) of passports, ID cards, and visas from scanned or loaded images, without the need for a camera input. For each document, the sample shows the parsed MRZ fields, a cropped image of the card or passport page, and the holder's portrait when one is found.
 
 > [!NOTE]
-> You can download the [full sample code](https://github.com/Dynamsoft/web-twain-codelab/tree/main/with-other-sdks/mrz-scanner) from the Dynamic Web TWAIN Codelab Github repository. The sample is split across several files, so this article explains how the pieces fit together and points you to the relevant code rather than reproducing all of it. Please use this sample as reference when building your own application.
+> You can download the [full sample code](https://github.com/Dynamsoft/web-twain-codelab/tree/main/with-other-sdks/mrz-scanner) from the Dynamic Web TWAIN Codelab GitHub repository. The sample is split across several files, so this article explains how the pieces fit together and points you to the relevant code rather than reproducing all of it. Please use this sample as reference when building your own application.
 
 ## Initialization
 
@@ -113,7 +113,7 @@ MRZ reading and parsing are unchanged, and the cropped image still comes from th
 
 Please note that in order to properly function, the sample will need to be hosted on a server. The scripts are ES modules, and browsers do not load modules from `file://` URLs.
 
-If you are using VS Code, a quick and easy way to serve the project is using the [Live Server (Five Server) VSCode extension](https://marketplace.visualstudio.com/items?itemName=yandeu.five-server). Simply install the extension, open the `index.html` file in the editor, and click "Go Live" in the bottom right corner of the editor. This will serve the application at `http://127.0.0.1:5500/`. Alternatively, you can also use IIS or Github Pages to quickly serve your application.
+If you are using VS Code, a quick and easy way to serve the project is using the [Live Server (Five Server) VSCode extension](https://marketplace.visualstudio.com/items?itemName=yandeu.five-server). Simply install the extension, open the `index.html` file in the editor, and click "Go Live" in the bottom right corner of the editor. This will serve the application at `http://127.0.0.1:5500/`. Alternatively, you can also use IIS or GitHub Pages to quickly serve your application.
 
 Plain HTTP is fine on `localhost`. To open the sample from another machine on your network, serve it over HTTPS.
 

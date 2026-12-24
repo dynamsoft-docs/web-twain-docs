@@ -47,4 +47,4 @@ Try uploading to the same domain or update the server-side configuration to allo
 >
 > After updating the server configuration file, you'll need to restart the server (i.e. IIS).
 >
-> If you are downloading a file, you might need to clear the browser cache because a cached file will not be requested again from the server, thus still no 'Access-Control-Allow-Origin' header will be presented.
+> If you are downloading a file, you might need to clear the browser cache because a cached file will not be requested again from the server, thus still no 'Access-Control-Allow-Origin' header will be present.

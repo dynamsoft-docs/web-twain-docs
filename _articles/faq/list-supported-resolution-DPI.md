@@ -46,7 +46,7 @@ DWTObject.getCapabilities(
       if (result[i].capability.value === Dynamsoft.DWT.EnumDWT_Cap.ICAP_XRESOLUTION) {
         if (result[i].conType.label === 'TWON_ENUMERATION') { // If the capability's Value Type is Enumeration
             dpi = result[i].enums;
-            console.log(dpi); // The list of supported resolution.
+            console.log(dpi); // The list of supported resolutions.
         } else if (result[i].conType.label === 'TWON_RANGE') { // If the capability's Value Type is Range
             max = result[i].maxValue;
             min = result[i].minValue;

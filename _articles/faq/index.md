@@ -43,16 +43,16 @@ description: Dynamic Web TWAIN SDK Documentation FAQ
 21.  [How can I use a custom capability of my scanner hardware when there is no direct API to set it?](/_articles/faq/custom-capability.md)
 22.  [Is there a limit on the number of pages I can scan at a time? Where do you store them after scanning?](/_articles/faq/limit-on-scanned-pages.md)
 23.  [Document scanning via the Dynamic Web TWAIN SDK is slower than using the native scanner application. How can I speed it up?](/_articles/faq/document-scanning-slow-than-native.md)
-24.  [Can I use built-in or USB webcam to capture document?](/_articles/faq/use-usb-webcam-to-capture.md)
+24.  [Can I use built-in or USB webcam to capture documents?](/_articles/faq/use-usb-webcam-to-capture.md)
 25.  [Can I import existing images or PDF documents using the Dynamic Web TWAIN SDK?](/_articles/faq/import-existing-documents-or-images.md)
-26.  [Can I download an image from a FTP or HTTP server using the Dynamic Web TWAIN SDK?](/_articles/faq/download-image-from-FTP-or-HTTP-server.md)
+26.  [Can I download an image from an FTP or HTTP server using the Dynamic Web TWAIN SDK?](/_articles/faq/download-image-from-FTP-or-HTTP-server.md)
 27.  [How can I trigger an automatic workflow right after document scanning or image importing?](/_articles/faq/trigger-automatic-workflow-after-scanning.md)
 28.  [Do you support capturing documents from mobile cameras?](/_articles/faq/support-capture-from-mobile-camera.md)
 29.  [How to scan documents on mobile devices?](/_articles/faq/how-to-scan-documents-on-mobile-devices.md)
 30.  [Do you support fingerprint or medical imaging devices?](/_articles/faq/fingerprint-medical-imaging.md)
 31.  [Is the AcquireImage() method synchronous or asynchronous?](/_articles/faq/acquireimage-sync-or-async.md)
 32.  [How can I support WIA scanner drivers in my application?](/_articles/faq/support-wia-scanner-drivers.md)
-33.  [Why are my images coming out distorted in MacOS Sonoma?](/_articles/faq/macos-sonoma-distorted-scans.md)
+33.  [Why are my images coming out distorted in macOS Sonoma?](/_articles/faq/macos-sonoma-distorted-scans.md)
 34.  [How can I save the settings from the scanner's UI and reuse them without opening the UI again?](/_articles/faq/save-and-reuse-scanner-settings.md)
 
 ## Image Viewer
@@ -65,7 +65,7 @@ description: Dynamic Web TWAIN SDK Documentation FAQ
 6.  [How can I disable drag and drop images in the viewer?](/_articles/faq/disable-drag-and-drop-in-images.md)
 7.  [How can I show multiple images at a time?](/_articles/faq/show-multiple-images.md)
 8.  [How can I show page number on each image?](/_articles/faq/show-page-number.md)
-9.  [How can I resize the view of image (e.g. zoom in/out on an image)?](/_articles/faq/resize-view-of-image.md)
+9.  [How can I resize the view of an image (e.g. zoom in/out on an image)?](/_articles/faq/resize-view-of-image.md)
 10.  [What mouse click events does the viewer support?](/_articles/faq/mouse-click-events-supported.md)
 11.  [How can I insert an image after a selected image in the viewer?](/_articles/faq/insert-image-after-selected-image.md)
 12.  [Can I protect sensitive information of an image from being seen?](/_articles/faq/protect-sensitive-information.md)
@@ -94,7 +94,7 @@ description: Dynamic Web TWAIN SDK Documentation FAQ
 4.  [How can I change/hide the UI of the progress bar when importing or uploading images?](/_articles/faq/hide-progress-bars.md)
 5.  [Can I customize UI elements of the built-in image editor?](/_articles/faq/customize-ui-elements-of-image-editor.md)
 6.  [Can I stop the scanner from showing its default popup when there is a paper jam?](/_articles/faq/stop-default-scanner-popup.md)
-7.  [Why I cannot hide the loading bar (spinner)?](/_articles/faq/unable-hide-loading-bar.md)
+7.  [Why can I not hide the loading bar (spinner)?](/_articles/faq/unable-hide-loading-bar.md)
 
 ## Document Saving
 
@@ -142,7 +142,7 @@ description: Dynamic Web TWAIN SDK Documentation FAQ
 7.  [Does your Barcode Reader addon support patch code?](/_articles/faq/does-barcode-addon-support-patch-code.md)
 8.  [How can I separate my documents automatically by barcode?](/_articles/faq/separate-documents-by-barcode.md)
 9.  [Is there any way to speed up the barcode reading process?](/_articles/faq/speed-up-barcode-reading-process.md)
-10.  [What types of webcams does the Webcam Capture addon support](/_articles/faq/webcam-supported-by-webcam-capture-addon.md)
+10.  [What types of webcams does the Webcam Capture addon support?](/_articles/faq/webcam-supported-by-webcam-capture-addon.md)
 11.  [How can I prompt users for a password when loading a password-protected PDF?](/_articles/faq/prompt-password-for-protected-pdf.md)
 12.  [How can I add more OCR languages for the Windows.Media.Ocr engine?](/_articles/faq/add-ocr-language-for-windows-media-ocr.md)
 
@@ -205,7 +205,7 @@ description: Dynamic Web TWAIN SDK Documentation FAQ
 26.  [Warning Message - Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true](/_articles/faq/chrome-106-107-warning.md)
 27.  [Error Message - Uncaught TypeError: Cannot read properties of null (reading 'appendChild') or Failed to execute 'appendChild' on 'Node': parameter 1 is not of type 'Node'](/_articles/faq/type-error-appendchild.md)
 28.  [Error Message - User cancelled the operation](/_articles/faq/error-message-user-cancelled-the-operation.md)
-29.  [The loading bar keeps spinning when capture the image with iPhone.](/_articles/faq/the-loading-bar-keeps-spinning-when-capture-the-image-with-iphone.md)
+29.  [The loading bar keeps spinning when capturing an image with iPhone.](/_articles/faq/the-loading-bar-keeps-spinning-when-capture-the-image-with-iphone.md)
 30.  [How to debug on Dynamic Web TWAIN online demo?](/_articles/faq/debug-on-online-demo.md)
 31.  [Dynamic Web TWAIN prompts the .deb installer for Windows](/_articles/faq/incorrect-installer-for-windowsARM64.md)
 32.  [Why am I unable to load the TIFF file into Dynamic Web TWAIN?](/_articles/faq/unable-to-load-4-bit-tiff.md)
@@ -216,7 +216,7 @@ description: Dynamic Web TWAIN SDK Documentation FAQ
 ## Licensing and Purchase
 
 1.  [Is internet connectivity required to use all licenses?](/_articles/faq/is-internet-connectivity-required.md)
-2.  [Does the per-server license allow unlimited number of client devices and end users?](/_articles/faq/does-per-server-allow-unlimited.md)
+2.  [Does the per-server license allow an unlimited number of client devices and end users?](/_articles/faq/does-per-server-allow-unlimited.md)
 3.  [What license should I purchase if I am providing SaaS?](/_articles/faq/which-license-purchase-needed-for-saas.md)
 4.  [For the per-client-device licensing model, can seats taken by retired/unused devices be released from the license?](/_articles/faq/release-license-seats.md)
 5.  [Will a client machine take an additional license seat if its operating system is reinstalled?](/_articles/faq/seat-taken-if-os-reinstalled.md)
@@ -226,7 +226,7 @@ description: Dynamic Web TWAIN SDK Documentation FAQ
 9.  [I need to resell the SDK within my application to my customers. What options do you offer?](/_articles/faq/resell-sdk.md)
 10.  [Are you flexible to discuss custom licensing models?](/_articles/faq/flexible-to-custom-license.md)
 11.  [Do you have any local resellers from whom I can purchase a license of the Dynamic Web TWAIN SDK?](/_articles/faq/local-resellers.md)
-12.  [Do I get free upgrade if there is a newer version available?](/_articles/faq/free-upgrade.md)
+12.  [Do I get a free upgrade if there is a newer version available?](/_articles/faq/free-upgrade.md)
 13.  [What is your discount policy?](/_articles/faq/discount-policy.md)
 14.  [What's your refund policy?](/_articles/faq/refund-policy.md)
 

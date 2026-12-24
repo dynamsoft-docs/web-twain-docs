@@ -12,7 +12,7 @@ description: Dynamic Web TWAIN SDK General Usage Guide - Image Editing
 > Prerequisite: [DWT Initialization](/_articles/general-usage/initialization.md)<br/>
 > Prerequisite: [Managing the Image Buffer](/_articles/general-usage/image-processing/buffer-management.md)
 
-DWT provides a wide range of common image editing features to modify scanned documents in web applications. The editing APIs are straight-forward for developers to implement rich editing features.
+DWT provides a wide range of common image editing features to modify scanned documents in web applications. The editing APIs are straightforward for developers to implement rich editing features.
 
 ## Example - Rotating Images
 
@@ -84,7 +84,7 @@ Note that the two callbacks are optional arguments.
 
 ## Example - Changing Interpolation Methods
 
-Many DWT editing APIs can use different built-in image interpolation methods to suit different usage scenarios. To demonstrate these interpolation methods,we use the extended rotation API, which uses a specified interpolation method during the rotation. Use the following sample to see it in action:
+Many DWT editing APIs can use different built-in image interpolation methods to suit different usage scenarios. To demonstrate these interpolation methods, we use the extended rotation API, which uses a specified interpolation method during the rotation. Use the following sample to see it in action:
 
 ```html
     <head>
@@ -205,7 +205,7 @@ Flip the specified image horizontally:
 
 - Scale the specified image to the given length and width (in pixel distances), using an interpolation method specified by `Dynamsoft.DWT.EnumDWT_InterpolationMethod`:
 `DWTObject.ChangeImageSize(imageIndex, newWidth, newHeight, interpolationMethod)` 
-- Scale the image to the given width in pixel distance (and retaining the height) by adding a margin or removing part of the image:
+- Scale the image to the given width in pixel distance (while retaining the height) by adding a margin or removing part of the image:
 `DWTObject.SetImageWidth(imageIndex, newWidth)`
 
 ### Converting Image Resolution, Color mode, and Pixel Bit Depth

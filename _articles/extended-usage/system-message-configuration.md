@@ -10,7 +10,7 @@ description: Configuring System Messages
 
 # Configuring System Messages
 
-DWT provides various system messages during all parts of runtime. Some of these messages are errors which are useful for debugging/reporting purposes, such as indicating that the [Dynamic Web TWAIN Service](/_articles/faq/what-does-dynamsoft-service-do-on-end-user-machine.md) has not been installed on end user's system. Other messages provide information directly to the end user, such as labelling the image source selection prompt overlay (scanner selection).
+DWT provides various system messages during all parts of runtime. Some of these messages are errors which are useful for debugging/reporting purposes, such as indicating that the [Dynamic Web TWAIN Service](/_articles/faq/what-does-dynamsoft-service-do-on-end-user-machine.md) has not been installed on the end user's system. Other messages provide information directly to the end user, such as labeling the image source selection prompt overlay (scanner selection).
 
 These system messages are configurable. Notably, we recommend changing these system messages for the purposes of translating the default English messages to other localizations.
 
@@ -138,7 +138,7 @@ The messages are grouped into categories:
 
 - `errorMessages` mainly contains loading/instantiation error messages.
 - `customProgressText` are loading messages that appear during processes such as data IO and image encoding/decoding.
-- `buttons` `Viewer` editor/DDV element tooltip labels?
+- `buttons` contains the tooltip labels of the `Viewer` editor buttons.
 - `dialogText` provides confirmation messages and the source selection message to the user. 
 
 ## Configuring the `_show_install_dialog()` Function
@@ -147,4 +147,4 @@ The `Dynamsoft._show_install_dialog()` function defined in the `dynamsoft.webtwa
 
 ![install dialog](/assets/imgs/Initialization-1.png)
 
-As the dialog box contains instructions for installing the Dynamic Web TWAIN Service, consider altering the message strings for localization purposes. Generally we discourage directly modifying the resource files, but this dialogue function contains styling and messaging which may be tailored the web application itself. Try not to alter the platform detection logic too greatly, as this may interfere with the Dynamic Web TWAIN Service installation procedure. Please contact the [support team](/_articles/about/getsupport.md) for any further questions.
+As the dialog box contains instructions for installing the Dynamic Web TWAIN Service, consider altering the message strings for localization purposes. Generally we discourage directly modifying the resource files, but this dialog function contains styling and messaging which may be tailored to the web application itself. Try not to alter the platform detection logic too greatly, as this may interfere with the Dynamic Web TWAIN Service installation procedure. Please contact the [support team](/_articles/about/getsupport.md) for any further questions.

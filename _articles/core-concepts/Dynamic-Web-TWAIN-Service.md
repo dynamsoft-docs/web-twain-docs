@@ -5,7 +5,7 @@ needGenerateH3Content: true
 noTitleIndex: true
 title: Dynamic Web TWAIN Core Concepts - Dynamic Web TWAIN Service
 keywords: Dynamic Web TWAIN, Documentation, Plugin, Service, Concept
-breadcrumbText: TWAIN
+breadcrumbText: Dynamic Web TWAIN Service
 description: This page gives a general introduction to Dynamic Web TWAIN Service, which makes it possible to access imaging devices in the browser.
 ---
 

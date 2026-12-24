@@ -21,7 +21,7 @@ Create a `HelloWorld.html` file anywhere and copy the `Resources` folder to the 
 
 - Windows: `C:\Program Files (x86)\Dynamsoft\Dynamic Web TWAIN SDK {Version Number}\`
 - Linux: Within the decompressed file `Dynamic Web TWAIN SDK {Version Number}/`
-- MacOS: `/Applications/Dynamsoft/Dynamic Web TWAIN SDK {Version Number}/`
+- macOS: `/Applications/Dynamsoft/Dynamic Web TWAIN SDK {Version Number}/`
 
 ### Include the DWT Scripts
 
@@ -42,7 +42,7 @@ Add this `<div>` in the `<body>` element:
 <div id="dwtcontrolContainer"></div>
 ```
 
-> `dwtcontrolContainer` is the default `id` for the `div` in the default DWT resources, and any of the Dynamsoft-provided demos. If you would like to use a different `id` for this `div`, you will need to change `Dynamsoft.DWT.Containers` in the file `dynamsoft.webtwain.config.js` to match.
+> `dwtcontrolContainer` is the default `id` for the `div` in the default DWT resources, and in all of the Dynamsoft-provided demos. If you would like to use a different `id` for this `div`, you will need to change `Dynamsoft.DWT.Containers` in the file `dynamsoft.webtwain.config.js` to match.
 
 DWT has an event registration API, `Dynamsoft.DWT.RegisterEvent`, that we can use here to retrieve the initialized `WebTwain` object only when DWT is fully initialized. This `WebTwain` object is the entrypoint to most APIs in DWT.
 

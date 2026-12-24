@@ -20,7 +20,7 @@ description: Dynamic Web TWAIN SDK Documentation Vue Integration Page
 
 ## Preparation
 
-Make sure you have [node](https://nodejs.org/), [yarn](https://yarnpkg.com/cli/install), and [Vue CLI](https://cli.vuejs.org/) installed. `node 14.4.0` , `yarn 1.22.4`, and `@vue/cli 4.46` are used in the example below.
+Make sure you have [node](https://nodejs.org/), [yarn](https://yarnpkg.com/cli/install), and [Vue CLI](https://cli.vuejs.org/) installed. `node 14.4.0` , `yarn 1.22.4`, and `@vue/cli 4.4.6` are used in the example below.
 
 ## Create the sample project
 
@@ -30,7 +30,7 @@ Make sure you have [node](https://nodejs.org/), [yarn](https://yarnpkg.com/cli/i
 vue create dwt-vue
 ```
 
-### Navigate to the root directory of the application and install the `dwt` and `ncp` package
+### Navigate to the root directory of the application and install the `dwt` and `ncp` packages
 
 ``` cmd
 yarn add dwt@19.5.2
@@ -40,7 +40,7 @@ yarn add dwt@19.5.2
 yarn add ncp
 ```
 
-> `ncp` is used to copy static resources files.
+> `ncp` is used to copy static resource files.
 
 ## Configure the project
 
@@ -197,7 +197,7 @@ yarn serve
 
 #### On desktop
 
-If you have installed `DWT` and have configured a valid `ProductKey` . You will have a working page to scan documents from your scanner now. Otherwise, you should see instructions on [this page](/_articles/general-usage/initialization.md#installation-of-the-dynamsoft-service) that guides you on installing the library.
+If you have installed `DWT` and have configured a valid `ProductKey`, you will have a working page to scan documents from your scanner now. Otherwise, you should see instructions on [this page](/_articles/general-usage/initialization.md#installation-of-the-dynamsoft-service) that guide you on installing the library.
 
 #### On mobile
 
@@ -221,7 +221,7 @@ Assume the project name is "dwt-vue3"
 npm init vue@latest
 ```
 
-### Navigate to the root directory of the application and install the `dwt` and `ncp` package
+### Navigate to the root directory of the application and install the `dwt` and `ncp` packages
 
 ``` cmd
 cd dwt-vue3
@@ -389,7 +389,7 @@ npm run dev
 
 #### On desktop
 
-If you have installed `DWT` and have configured a valid `ProductKey` . You will have a working page to scan documents from your scanner now. Otherwise, you should see instructions on [this page](/_articles/general-usage/initialization.md#installation-of-the-dynamsoft-service) that guides you on installing the library.
+If you have installed `DWT` and have configured a valid `ProductKey`, you will have a working page to scan documents from your scanner now. Otherwise, you should see instructions on [this page](/_articles/general-usage/initialization.md#installation-of-the-dynamsoft-service) that guide you on installing the library.
 
 
 ## Official Samples

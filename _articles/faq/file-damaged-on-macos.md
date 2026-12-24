@@ -14,7 +14,7 @@ last_modified: 2025-12-08 07:56:47 +0000
 
 ### Symptom
 
-When attempt to use the scanner on macOS, an error message states “<xxx.ds> is damaged and can’t be opened”.
+When attempting to use the scanner on macOS, an error message states “<xxx.ds> is damaged and can’t be opened”.
 
 ![ds-is-damaged](/assets/imgs/ds-is-damaged.png)
 

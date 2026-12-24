@@ -18,4 +18,4 @@ Starting from version 17.0, we provide an ARM64 version of the Dynamic Web TWAIN
 
 So for any ARM64 based devices running on Linux OS, such as Raspberry Pi or Jetson Nano, you can also scan documents from physical scanners to the device's browser clients.
 
-MIPS 64-bit version of the Dynamic Web TWAIN Service is also available in the SDK package, if you need to support any MIPS devices.
+A MIPS 64-bit version of the Dynamic Web TWAIN Service is also available in the SDK package, if you need to support any MIPS devices.

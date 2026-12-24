@@ -17,7 +17,7 @@ In this section, we'll look at these APIs.
 
 ![Hardware-Scanners-Cameras-1](/assets/imgs/Hardware-Scanners-Cameras-1.png)
 
-* TWAIN is an application programming interface (API) and communication protocol that regulate communication between software and digital imaging devices, such as image scanners and digital cameras. 
+* TWAIN is an application programming interface (API) and communication protocol that regulates communication between software and digital imaging devices, such as image scanners and digital cameras. 
 
 * TWAIN is supported on Microsoft Windows, Linux, and macOS X. However, based on our experience and the experience of many customers, TWAIN only works well on Windows. On Linux, [SANE](#sane) is the better and preferred alternative; on macOS, [ICA](#ica) is the better and preferred alternative.
 

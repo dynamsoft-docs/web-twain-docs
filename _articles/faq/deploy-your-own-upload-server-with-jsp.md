@@ -37,7 +37,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 
 ### Prerequisite:
 
-Please ensure your web server that has the Java Development Kit (JDK) installed and supports Java Server Pages (JSP).
+Please ensure your web server has the Java Development Kit (JDK) installed and supports Java Server Pages (JSP).
 
 ### Steps:
 
@@ -99,7 +99,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 <ol>
 <li><p>Please ensure that Node.js is installed. The recommended version is v20.13.1.</p>
 </li>
-<li><p>Please ensure your web server that has the Java Development Kit (JDK) installed and supports Java Server Pages (JSP).</p>
+<li><p>Please ensure your web server has the Java Development Kit (JDK) installed and supports Java Server Pages (JSP).</p>
 </li>
 </ol>
 
@@ -179,7 +179,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 <ol>
 <li><p>Please ensure that Node.js is installed. The recommended version is v20.13.1.</p>
 </li>
-<li><p>Please ensure your web server that has the Java Development Kit (JDK) installed and supports Java Server Pages (JSP).</p>
+<li><p>Please ensure your web server has the Java Development Kit (JDK) installed and supports Java Server Pages (JSP).</p>
 </li>
 </ol>
 
@@ -259,7 +259,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 <ol>
 <li><p>Please ensure that Node.js is installed. The recommended version is v20.13.1.</p>
 </li>
-<li><p>Please ensure your web server that has the Java Development Kit (JDK) installed and supports Java Server Pages (JSP).</p>
+<li><p>Please ensure your web server has the Java Development Kit (JDK) installed and supports Java Server Pages (JSP).</p>
 </li>
 </ol>
 
@@ -339,7 +339,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 <ol>
 <li><p>Please ensure that Node.js is installed. The recommended version is v20.13.1.</p>
 </li>
-<li><p>Please ensure your web server that has the Java Development Kit (JDK) installed and supports Java Server Pages (JSP).</p>
+<li><p>Please ensure your web server has the Java Development Kit (JDK) installed and supports Java Server Pages (JSP).</p>
 </li>
 </ol>
 
@@ -419,7 +419,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 <ol>
 <li><p>Please ensure that Node.js is installed. The recommended version is v20.13.1.</p>
 </li>
-<li><p>Please ensure your web server that has the Java Development Kit (JDK) installed and supports Java Server Pages (JSP).</p>
+<li><p>Please ensure your web server has the Java Development Kit (JDK) installed and supports Java Server Pages (JSP).</p>
 </li>
 </ol>
 

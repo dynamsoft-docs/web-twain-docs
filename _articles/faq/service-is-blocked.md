@@ -46,7 +46,7 @@ To determine which process is blocking Dynamic Web TWAIN Service, please follow 
 2. Open the file wts.log and search for the string "GetConnectionProcessID" to locate the line:
 *GetConnectionProcessID:: connection client 1960 process is xxxxx.*
 
-[xxxxx] indicates the connection process id, which will identify a process in Task Manager. This process should should typically be a browser process.
+[xxxxx] indicates the connection process id, which will identify a process in Task Manager. This process should typically be a browser process.
 
 ![service blocked-3](/assets/imgs/service-blocked-3.png)
 

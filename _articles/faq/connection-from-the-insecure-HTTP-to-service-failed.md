@@ -16,13 +16,13 @@ last_modified: 2023-01-05 09:58:27 +0000
 
 ### Symptom 
 
-On Windows 7 x86, Win7 64 Enterprise (or any older Windows OS), you get an error message that says **"The connection from the insecure (HTTP) web page to the local 'Dynamsoft Service' failed. To fix the issue, please update your website to HTTPS or refer to [this article](/_articles/faq/http-insecure-websites-in-chromium-browser.md){:target="_blank"} for other workarounds"** even if you are accessing a secure (HTTPs) web page.
+On Windows 7 x86, Win7 64 Enterprise (or any older Windows OS), you get an error message that says **"The connection from the insecure (HTTP) web page to the local 'Dynamsoft Service' failed. To fix the issue, please update your website to HTTPS or refer to [this article](/_articles/faq/http-insecure-websites-in-chromium-browser.md){:target="_blank"} for other workarounds"** even if you are accessing a secure (HTTPS) web page.
 
-And refresh the web page does not work. 
+Refreshing the web page does not help. 
 
 ### Cause 
 
-This issue is only limited on Windows 7, likely the cause is due to TLS 1.2 is not enabled on Windows 7 by default (this protocol is enabled by default on Windows 8 and higher versions), which leads to GoDaddy Cert can't be recognized.
+This issue is limited to Windows 7. The likely cause is that TLS 1.2 is not enabled on Windows 7 by default (this protocol is enabled by default on Windows 8 and higher versions), so the GoDaddy certificate cannot be recognized.
 
 ### Resolution 
 

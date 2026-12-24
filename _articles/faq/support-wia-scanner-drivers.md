@@ -19,7 +19,7 @@ Prior to Dynamic Web TWAIN version 18.2, WIA drivers are not supported and TWAIN
 As of Dynamic Web TWAIN version 18.2, we officially support WIA 2.0. By comparison, `WIA` can only control a very limited set of general capabilities of the device, while `TWAIN` can control all standard and even custom capabilities of the device. In addition, `WIA` has only two transfer modes (Memory, File), while `TWAIN` has three (Native, Memory, File).
 
 Since Dynamic Web TWAIN v18.0, we introduced a new set of scanner related APIs.
-To compatible with both TWAIN and WIA 2.0, 
+To be compatible with both TWAIN and WIA 2.0, 
 - If your application is already using the new set of APIs below, no application change is required.
 - If not, replace the old APIs with the matching new APIs.
 

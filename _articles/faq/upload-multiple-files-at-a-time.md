@@ -64,7 +64,7 @@ function UploadAsJPG() {
     convertImage(0);
 }
 ```
-2. On the server, add an action page to process the uploaded data, take c# as an example,
+2. On the server, add an action page to process the uploaded data, taking C# as an example,
 ```csharp
 <%@ Page Language="C#" %>
 <%

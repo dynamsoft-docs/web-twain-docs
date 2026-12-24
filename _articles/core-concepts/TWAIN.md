@@ -41,7 +41,7 @@ Sources.
    * The Source Manager can manage simultaneous sessions between an application and many 
 Sources.
 
-Normally, the system has the libraries built-in. Dynamsoft have the DLLs included in its Windows installer by default.
+Normally, the system has the libraries built-in. Dynamsoft has the DLLs included in its Windows installer by default.
 
 ### Source
 

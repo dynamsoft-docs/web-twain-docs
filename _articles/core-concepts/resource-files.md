@@ -5,7 +5,7 @@ needGenerateH3Content: true
 noTitleIndex: true
 title: Dynamic Web TWAIN Core Concepts - Resource Files
 keywords: Dynamic Web TWAIN, Documentation, Resource Files, Concept
-breadcrumbText: TWAIN
+breadcrumbText: Resource Files
 description: This page gives a general introduction to Dynamic Web TWAIN's resource files.
 ---
 

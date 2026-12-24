@@ -24,4 +24,4 @@ Documents can be saved in BMP / JPEG / TIFF / PNG / PDF format.
 
 - Dynamic Web TWAIN can read and write image-based PDF files; however, to read text-based PDF files, the [PDF Rasterizer add-on](/_articles/extended-usage/pdf-processing.md){:target="_blank"} is required.
 
-More details of each file type can be found <a href="{{site.getstarted}}filetype.html" target="_blank">here</a>
+More details of each file type can be found <a href="{{site.getstarted}}filetype.html" target="_blank">here</a>.

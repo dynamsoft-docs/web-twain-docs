@@ -59,11 +59,11 @@ The service is installed in the following folders on different platforms by defa
 
 - Windows:
   - version 19.0 and later: `C:\Program Files (x86)\Dynamsoft\Dynamic Web TWAIN Service {versionnumber}`
-  - version 18.5.1 and earlier: `C:\Windows\SysWOW64\Dynamsoft\DynamsoftServicex64_{versionnumber}`)
+  - version 18.5.1 and earlier: `C:\Windows\SysWOW64\Dynamsoft\DynamsoftServicex64_{versionnumber}`
 - macOS: 
   - version 19.2 and later: `/Users/{username}/Applications/Dynamsoft/Dynamic Web TWAIN Service {versionnumber}`
   - version 19.0-19.1: `/Applications/Dynamsoft/Dynamic Web TWAIN Service {versionnumber}`
-  - version 18.5.1 and earlier: `/Applications/Dynamsoft/DynamsoftServicex64_{versionnumber}/{installed version No.}`)
+  - version 18.5.1 and earlier: `/Applications/Dynamsoft/DynamsoftServicex64_{versionnumber}/{installed version No.}`
 - Linux: 
   - version 19.0 and later:  `/opt/dynamsoft/Dynamic Web TWAIN Service {versionnumber}`
   - version 18.5.1 and earlier: `/opt/dynamsoft/DynamsoftService`
@@ -76,7 +76,7 @@ There are some files and folders you may pay attention to:
 
 ## IP and ports
 
-The Dynamic Web TWAIN Service uses `localhost` and `18622` `18625` ports for HTTP connection and `18623` `18626` ports for HTTPS connection.  
+The Dynamic Web TWAIN Service uses `localhost` and ports `18622` and `18625` for HTTP connections and ports `18623` and `18626` for HTTPS connections.  
 
 These ports can be configured in the `DSConfiguration.ini` file located in the service's installation folder.
 
@@ -89,7 +89,7 @@ By default, the `Access-Control-Allow-Origin` setting is not configured in the i
 
 You can set multiple origins by using commas as the separator, and `http://` or `https://` needs to be specified before each origin. If there is a port for the origin, please remember to specify it. If not specified, the default port is 80.
 
-No origin:
+Any origin:
 
 ```bash
 Access-Control-Allow-Origin=*
@@ -122,7 +122,7 @@ When a request comes from a different origin, a CORS error message will be displ
 
 The service provides a web page to know its status and make basic configurations. You can access it through <http://127.0.0.1:18625>.
 
-For security reasons, the web setup is disabled by default. You modify the following line in `DSConfiguration.ini` to enable it. If you cannot find the line, you can add it manually.
+For security reasons, the web setup is disabled by default. You can modify the following line in `DSConfiguration.ini` to enable it. If you cannot find the line, you can add it manually.
 
 ```diff
 - EnableWebSetup=FALSE

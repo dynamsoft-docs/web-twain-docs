@@ -2,10 +2,10 @@
 layout: default-layout
 noTitleIndex: true
 needAutoGenerateSidebar: true
-title: The loading bar keeps spinning when capture the image with iPhone.
+title: The loading bar keeps spinning when capturing an image with iPhone.
 keywords: Dynamic Web TWAIN, Error Troubleshooting, wasm, iphone
-breadcrumbText: The loading bar keeps spinning when capture the image with iPhone.
-description: The loading bar keeps spinning when capture the image with iPhone.
+breadcrumbText: The loading bar keeps spinning when capturing an image with iPhone.
+description: The loading bar keeps spinning when capturing an image with iPhone.
 date: 2023-05-22 14:37:58 +0000
 last_modified: 2023-09-26 09:40:57 +0000
 ---
@@ -36,7 +36,7 @@ if (Dynamsoft.navInfoSync.biPhone || Dynamsoft.navInfoSync.biPad) {
 
 - For NPM project, please upgrade your dwt package to `v17.3.4` or `v18.0.2`.
 
-- For Non-NPM application, please download the new camera.js file below and replace the old file with new one under `Resource/addon` directory.
+- For Non-NPM application, please download the new camera.js file below and replace the old file with the new one under `Resources/addon` directory.
     - [v17.3 camera.js file](https://tst.dynamsoft.com/public/DWT_FIX/v17.3/OffscreenCanvas/dynamsoft.webtwain.addon.camera.zip)
     - [v18.0 camera.js file](https://tst.dynamsoft.com/public/DWT_FIX/v18.0/OffscreenCanvas/dynamsoft.webtwain.addon.camera.zip)
 

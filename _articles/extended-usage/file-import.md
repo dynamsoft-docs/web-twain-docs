@@ -87,9 +87,9 @@ APIs used:
 
 ### Explanation
 
-We first enable file selection dialogue with the [`IfShowFileDialog`](/_articles/info/api/WebTwain_IO.md#ifshowfiledialog) property. Then, the call to [`LoadImageEx()`](/_articles/info/api/WebTwain_IO.md#loadimageex) can omit an explicit file path (the `""`). The second argument allows all DWT-supported file formats to appear in the selection dialogue.
+We first enable the file selection dialog with the [`IfShowFileDialog`](/_articles/info/api/WebTwain_IO.md#ifshowfiledialog) property. Then, the call to [`LoadImageEx()`](/_articles/info/api/WebTwain_IO.md#loadimageex) can omit an explicit file path (the `""`). The second argument allows all DWT-supported file formats to appear in the selection dialog.
 
-[`LoadImage()`](/_articles/info/api/WebTwain_IO.md#loadimage), works similarly to `LoadImageEx()`, but it does not specify an image file format:
+[`LoadImage()`](/_articles/info/api/WebTwain_IO.md#loadimage) works similarly to `LoadImageEx()`, but it does not specify an image file format:
 
 ```javascript
 DWTObject.LoadImage(
@@ -354,7 +354,7 @@ This sample code loads an image from a file, and then converts that image into a
 
 ## Downloading Files over HTTP(S)
 
-DWT supports files downloads over HTTP to access files over a network, either with a path to the file using the `HTTPDownload()` API, or a path to a server-side script that returns the file, with the `HTTPDownloadEx()` API. The following sample uses both to retrieve an image hosted by a local web server.
+DWT supports file downloads over HTTP to access files over a network, either with a path to the file using the `HTTPDownload()` API, or a path to a server-side script that returns the file, with the `HTTPDownloadEx()` API. The following sample uses both to retrieve an image hosted by a local web server.
 
 ### Sample Code
 
@@ -565,7 +565,7 @@ Drag/drop is built into the desktop version of the `WebTwain` `Viewer`. Users ca
 
 > This feature is only supported on desktop.
 
-This following sample loads the most recent file from the system clipboard with the [`LoadDibFromClipboard()`](/_articles/info/api/WebTwain_IO.md#loaddibfromclipboard) API. Note that this API only supports DIB files.
+The following sample loads the most recent file from the system clipboard with the [`LoadDibFromClipboard()`](/_articles/info/api/WebTwain_IO.md#loaddibfromclipboard) API. Note that this API only supports DIB files.
 
 ### Sample Code
 

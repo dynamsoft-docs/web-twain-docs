@@ -33,7 +33,7 @@ last_modified: 2022-10-21 14:05:54 +0000
 
 > If your device is not listed, please check if the driver is installed. Or, try running `Twacker` as admin to see if it shows up.
 
-- Choose the settings and click the Acquire to start scanning
+- Choose the settings and click Acquire to start scanning
 
 ![Hardware-Scanners-Cameras-8](/assets/imgs/Hardware-Scanners-Cameras-8.png)
 

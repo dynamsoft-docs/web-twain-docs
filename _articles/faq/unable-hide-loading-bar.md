@@ -2,17 +2,17 @@
 layout: default-layout
 noTitleIndex: true
 needAutoGenerateSidebar: true
-title: Why I cannot hide the loading bar (spinner)?
+title: Why can I not hide the loading bar (spinner)?
 keywords: Dynamic Web TWAIN, UI Customization, hide, spinner, loading bar
-breadcrumbText: Why I cannot hide the loading bar (spinner)?
-description: Why I cannot hide the loading bar (spinner)?
+breadcrumbText: Why can I not hide the loading bar (spinner)?
+description: Why can I not hide the loading bar (spinner)?
 date: 2022-08-05 11:32:29 +0000
 last_modified: 2022-08-28 20:58:54 +0000
 ---
 
 # UI Customization
 
-## Why I cannot hide the loading bar (spinner)?
+## Why can I not hide the loading bar (spinner)?
 
 ### Symptom:
 In v17.3 of the Dynamic Web TWAIN SDK, you may find the spinner is unable to hide with the method mentioned in this [article](/_articles/extended-usage/ui-customization.md#loading-bar-and-backdrop), it will continue to spin or will never stop.

@@ -23,7 +23,7 @@ The official [DWT installer](https://www.dynamsoft.com/web-twain/downloads) inst
 
 - On Windows: `C:\Program Files (x86)\Dynamsoft\Dynamic WebTWAIN SDK {version number}\Resources`
 - On Linux: Where you extracted the SDK archive file to - `{extracted directory}/Dynamic Web TWAIN SDK {version number}/Resources`
-- On MacOS: `/Applications/Dynamsoft/Dynamic Web TWAIN SDK {version number}/Resources`
+- On macOS: `/Applications/Dynamsoft/Dynamic Web TWAIN SDK {version number}/Resources`
 
 In which case they load like so:
 
@@ -47,13 +47,13 @@ This method organizes the resources a little differently compared to the files f
 - `dynamsoft.webtwain.config.js`
   - This file contains basic DWT configurations, e.g. configuring the product key, changing the initial dimensions of the image viewer, etc.
 
-Though these core resource files do not contain add-ons, we may load add-on resource files from the `{local SDK directory}/Resources/addon` directory. (just make sure that the license key permits the use of the add-on(s)) The 30-day trial license key that comes with the install includes all add-ons.
+Though these core resource files do not contain add-ons, we may load add-on resource files from the `{local SDK directory}/Resources/addon` directory. (just make sure that the license key permits the use of the add-on(s).) The 30-day trial license key that comes with the install includes all add-ons.
 
 ## Loading from CDN
 
-The most straight-forward method of loading resources is to fetch them from CDNs. (Both CDNs provide identical files) DWT resource files are hosted on [jsDelivr](https://jsdelivr.com/) and [UNPKG](https://unpkg.com/). Unlike our official SDK package, the CDNs require the user to supply a license key. See our [licensing page](/_articles/general-usage/license.md) for more details, and request a trial license [here](https://www.dynamsoft.com/customer/license/trialLicense/?product=dwt).
+The most straightforward method of loading resources is to fetch them from CDNs. (Both CDNs provide identical files) DWT resource files are hosted on [jsDelivr](https://jsdelivr.com/) and [UNPKG](https://unpkg.com/). Unlike our official SDK package, the CDNs require the user to supply a license key. See our [licensing page](/_articles/general-usage/license.md) for more details, and request a trial license [here](https://www.dynamsoft.com/customer/license/trialLicense/?product=dwt).
 
-The resources obtained from the package managers differ slightly from the ones found in the official SDK package, in that it has the property `Dynamsoft.DWT.AutoLoad = false`, whereas it is `true` in the official SDK package. This property controls initialization behavior; read our [initialization guide](/_articles/extended-usage/advanced-initialization.md) to learn more.
+The resources obtained from the package managers differ slightly from the ones found in the official SDK package, in that they have the property `Dynamsoft.DWT.AutoLoad = false`, whereas it is `true` in the official SDK package. This property controls initialization behavior; read our [initialization guide](/_articles/extended-usage/advanced-initialization.md) to learn more.
 
 Simply create a `script` element like so:
 
@@ -112,7 +112,7 @@ APIs used:
 
 ## Loading from Package Managers
 
-The resources obtained from the package managers differ slightly from the ones found in the official SDK package, in that it has the property `Dynamsoft.DWT.AutoLoad = false`, whereas it is `true` in the official SDK package. This property controls initialization behavior; read our [initialization guide](/_articles/extended-usage/advanced-initialization.md) to learn more. Just like the CDNs, the package managers require the users to supply a license key. See our [licensing page](/_articles/general-usage/license.md) for more details, and request a trial license [here](https://www.dynamsoft.com/customer/license/trialLicense/?product=dwt).
+The resources obtained from the package managers differ slightly from the ones found in the official SDK package, in that they have the property `Dynamsoft.DWT.AutoLoad = false`, whereas it is `true` in the official SDK package. This property controls initialization behavior; read our [initialization guide](/_articles/extended-usage/advanced-initialization.md) to learn more. Just like the CDNs, the package managers require the users to supply a license key. See our [licensing page](/_articles/general-usage/license.md) for more details, and request a trial license [here](https://www.dynamsoft.com/customer/license/trialLicense/?product=dwt).
 
 The DWT package is hosted on both `npm` and `yarn` (both packages are identical), and the installation commands are as follows:
 
@@ -140,7 +140,7 @@ APIs used:
 - [`Dynamsoft.DWT.ProductKey`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#productkey)
 
 ### Official Sample
-Check out the following sample project:
+Check out the following sample projects:
 
 * [dwt-angular-advanced](https://github.com/dynamsoft-dwt/dwt-angular-advanced)
 * [dwt-react-advanced](https://github.com/Dynamsoft/web-twain-react-advanced)

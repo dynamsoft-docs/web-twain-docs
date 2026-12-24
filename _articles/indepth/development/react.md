@@ -43,7 +43,7 @@ npm install
 npm install dwt@19.5.2 ncp
 ```
 
-> `ncp` is used to copy static resources files.
+> `ncp` is used to copy static resource files.
 
 ## Configure the Project
 
@@ -122,7 +122,7 @@ export default DWT;
 ```
 
 > Note:
-> * `containerId` specifies the DIV to create `DWT` viewer in which is defined in the `template`.
+> * `containerId` specifies the DIV to create `DWT` viewer in, which is defined in the `template`.
 > * `OnWebTwainReady` is the callback triggered when the initialization succeeds.
 > * `ProductKey` must be set to a valid trial or full key.
 > * `ResourcesPath` points to the location of the static files mentioned in [Configure the project](#configure-the-project).
@@ -141,7 +141,7 @@ function App() {
 export default App;
 ```
 
-### remove default styles
+### Remove default styles
 Clear the contents of the src/App.css and src/index.css files.
 
 ### Run the Application

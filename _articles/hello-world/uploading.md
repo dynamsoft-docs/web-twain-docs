@@ -26,7 +26,7 @@ Insert this line in the `<body>` element of `HelloWorld.html` to create a button
 
 ## Define the Upload Function
 
-Here we define an upload function, as well as its helpers. Insert the following javascript in the existing `<script>` in `HelloWorld.html`:
+Here we define an upload function, as well as its helpers. Insert the following JavaScript in the existing `<script>` in `HelloWorld.html`:
 
 ```javascript
 function upload() {
@@ -140,7 +140,7 @@ Following this guide, your `HelloWorld.html` should look similar to this:
 
 ### Open the Page in Your Browser
 
-Open `HelloWorld.html` in your browser, for example by selecting the `HelloWorld.html` file to open with your browser. On the web page, you should see  a scan button, an upload button, and an empty preview box:
+Open `HelloWorld.html` in your browser, for example by selecting the `HelloWorld.html` file to open with your browser. On the web page, you should see a scan button, an upload button, and an empty preview box:
 
 ![Screenshot of web app with no scanned images](../../assets/imgs/HelloWorldUpload0.png)
 
@@ -152,7 +152,7 @@ Initiate a scan by clicking the Scan button in the same way that you did in the 
 
 ### Upload the image
 
-Once an image has been acquired, click the upload button.You should receive the successful upload message upon completion:
+Once an image has been acquired, click the upload button. You should receive the successful upload message upon completion:
 
 ![Screenshot of web app after successful file upload alert](../../assets/imgs/HelloWorldUpload2.png)
 

@@ -11,7 +11,7 @@ description: Dynamic Web TWAIN SDK General Usage Guide - Acquiring Images from S
 
 > Prerequisite: [DWT Initialization](/_articles/general-usage/initialization.md)
 
-DWT can import images in a few different ways, the most common which is to acquire images from image sources, which are scanners and other imaging hardware. (We can also load image files, both from the local file system and over the network, as explained [here](/_articles/extended-usage/file-import.md))
+DWT can import images in a few different ways, the most common of which is to acquire images from image sources, which are scanners and other imaging hardware. (We can also load image files, both from the local file system and over the network, as explained [here](/_articles/extended-usage/file-import.md))
 
 After the web application has initialized DWT and instantiated a `WebTwain` object, the `WebTwain` object can perform image acquisition, which is a term that includes scanning and file input. We will first go over scanning in this section. Note that we also provide an add-on for webcam-based scanning, which you can learn more about [here](/_articles/info/api/Addon_Webcam.md).
 
@@ -76,7 +76,7 @@ Upon calling the `AcquireImage()` function through the button click, `SelectSour
 
 #### Acquiring the Image
 
-Next up, calling `SelectSourceAsync()` on the `WebTwain` instance initiates image acquisition from the previously opened data source. This step opens up the data source UI, which is specific to the selected data source. Once the user selects scan options and confirms the scan, the data source UI closes, and DWT sends the scan command. Once the `WebTwain` instance acquires the image, the instance's `Viewer` component displays the image on the web page.
+Next up, calling `AcquireImageAsync()` on the `WebTwain` instance initiates image acquisition from the previously opened data source. This step opens up the data source UI, which is specific to the selected data source. Once the user selects scan options and confirms the scan, the data source UI closes, and DWT sends the scan command. Once the `WebTwain` instance acquires the image, the instance's `Viewer` component displays the image on the web page.
 
 Finally, `AcquireImageAsync()` closes the data source after completing the scan, because we passed it a [`DeviceConfiguration`](/_articles/info/api/interfaces.md#DeviceConfiguration) argument, where we set `IfCloseSourceAfterAcquire` to `true`.
 
@@ -102,7 +102,7 @@ function AcquireImage() {
 
 ## Specifying Scanning Options
 
-Many use cases require a pre-specified set of scanning options (such as, but not limited to color mode and resolution) to be applied on the scan. We can pass these arguments to the image source using the [`DeviceConfiguration`](/_articles/info/api/interfaces.md#DeviceConfiguration) passed to `AcquireImageAsync()`. For example, these object properties specify the following:
+Many use cases require a pre-specified set of scanning options (such as, but not limited to, color mode and resolution) to be applied on the scan. We can pass these arguments to the image source using the [`DeviceConfiguration`](/_articles/info/api/interfaces.md#DeviceConfiguration) passed to `AcquireImageAsync()`. For example, these object properties specify the following:
 
 -   `IfShowUI: false` turns off the **image source UI** (the second menu) to prevent the user from overriding the scan configuration.
 -   `PixelType: Dynamsoft.DWT.EnumDWT_PixelType.TWPT_BW` sets the color mode to binary (black and white) using the [`Dynamsoft.DWT.EnumDWT_PixelType`](/_articles/info/api//Dynamsoft_Enum.md#dynamsoftdwtenumdwt_pixeltype) enum.

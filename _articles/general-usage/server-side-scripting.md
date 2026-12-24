@@ -590,7 +590,7 @@ hmac.Initialize();
 byte[] buffer = Encoding.UTF8.GetBytes(strSign);
 byte[] arrMAC = hmac.ComputeHash(buffer);
 String strSig = System.Convert.ToBase64String(arrMAC);
-// (3) generate SAS the query 
+// (3) generate the SAS query 
 start = Server.UrlEncode(start);
 expires = Server.UrlEncode(expires);
 strSig = Server.UrlEncode(strSig);
@@ -601,7 +601,7 @@ Response.Write(url);
 
 ### Resend the uploaded file by email
 
-The following code uses ASP. NET (CSharp)
+The following code uses ASP.NET (CSharp)
 
 * Configure the server (Gmail as an example)
 
@@ -671,7 +671,7 @@ Response.WriteFile(fileInfo.FullName);
 
 ``` csharp
 // ...Code to connect to MS SQL
-// `strImageID` specify the file to download
+// `strImageID` specifies the file to download
 String sql_getData = "SELECT * FROM " + tableName + " WHERE id = " + strImageID;
 using (System.Data.SqlClient.SqlCommand sqlcmd_getData = new System.Data.SqlClient.SqlCommand(sql_getData, Connection))
 {
@@ -721,7 +721,7 @@ using (System.Data.SqlClient.SqlCommand sqlcmd_getData = new System.Data.SqlClie
 
 ``` php
 // ...Code to connect to MySQL
-// `$strImageID` specify the file to download
+// `$strImageID` specifies the file to download
 $sql_getData = "SELECT * FROM ".$tablename." WHERE id = ".$strImageID;
 $result = $conn->query($sql_getData);
 if ($result->num_rows > 0) {
@@ -762,7 +762,7 @@ echo $documentData;
 
 ``` java
 // ...Code to connect to Oracle
-// `strImageID` specify the file to download
+// `strImageID` specifies the file to download
 Statement sql_getData = conn.createStatement(); 
 ResultSet res_getData = sql_getData.executeQuery("select * from dwtsample where id =" + strImageID);
 
