@@ -28,7 +28,8 @@ HttpFileCollection files = HttpContext.Current.Request.Files;
  * Writes the file to the disk
  */
 HttpPostedFile uploadfile = files["RemoteFile"];
-strImageName = uploadfile.FileName;
+// Drop any folder part that the client sends
+strImageName = System.IO.Path.GetFileName(uploadfile.FileName);
 string strImageSavePath = Server.MapPath(".") + "\\Dynamsoft_Upload\\";
 if (!System.IO.Directory.Exists(strImageSavePath))
 {
@@ -83,6 +84,8 @@ if (range != null)
             Directory.CreateDirectory(Server.MapPath(".") + "\\Images");
     if (filename == null || filename == "")
         filename = uploadfile.FileName;
+    // Drop any folder part that the client sends
+    filename = Path.GetFileName(filename);
     if (uploadfile != null)
     {
         if (!Directory.Exists(Server.MapPath(".") + "\\Images"))
@@ -123,7 +126,7 @@ else
     {
         filename = uploadfile.FileName;
     }
-    uploadfile.SaveAs(Server.MapPath(".") + "\\Images\\" + filename);
+    uploadfile.SaveAs(Server.MapPath(".") + "\\Images\\" + Path.GetFileName(filename));
 }
 ```
 
@@ -137,11 +140,12 @@ String password = "Aa000000";
 String dbName = "dwtsample";
 String tableName = "uploadedimages";
 System.Data.SqlClient.SqlConnection tmpConn = new System.Data.SqlClient.SqlConnection("Data Source = " + serverName + ";User ID = " + userName + ";Pwd = " + password + ";");
-String sqlCreateDBQuery = string.Format("SELECT database_id FROM sys.databases WHERE Name = '{0}'", dbName);
+String sqlCreateDBQuery = "SELECT database_id FROM sys.databases WHERE Name = @db_name";
 using (tmpConn)
 {
     using (System.Data.SqlClient.SqlCommand sqlCmd = new System.Data.SqlClient.SqlCommand(sqlCreateDBQuery, tmpConn))
     {
+        sqlCmd.Parameters.Add("@db_name", System.Data.SqlDbType.NVarChar, 128).Value = dbName;
         tmpConn.Open();
         object resultObj = sqlCmd.ExecuteScalar();
         int databaseID = 0;
@@ -150,6 +154,7 @@ using (tmpConn)
             int.TryParse(resultObj.ToString(), out databaseID);
         }
         // Database doesn't exist, create one
+        // Parameters cannot stand for database or table names. Never build these names from user input.
         if (databaseID == 0)
         {
             String sql_newdb = "CREATE DATABASE " + dbName;
@@ -165,9 +170,10 @@ System.Data.SqlClient.SqlConnection Connection = new System.Data.SqlClient.SqlCo
 using (Connection)
 {
     Connection.Open();
-    String sql_checkTable = @"IF EXISTS(SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME='" + tableName + "') SELECT 1 ELSE SELECT 0";
+    String sql_checkTable = @"IF EXISTS(SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME=@table_name) SELECT 1 ELSE SELECT 0";
     using (System.Data.SqlClient.SqlCommand sqlcmd_checkTable = new System.Data.SqlClient.SqlCommand(sql_checkTable, Connection))
     {
+        sqlcmd_checkTable.Parameters.Add("@table_name", System.Data.SqlDbType.NVarChar, 128).Value = tableName;
         object result_obj = sqlcmd_checkTable.ExecuteScalar();
         int table_exists = 0;
         if (result_obj != null)
@@ -218,7 +224,11 @@ using (Connection)
 ``` php
 $fileTempName = $_FILES['RemoteFile']['tmp_name'];
 $fileSize = $_FILES['RemoteFile']['size'];
-$fileName = "Dynamsoft_Upload\\" . $_FILES['RemoteFile']['name'];
+if (!is_dir("Dynamsoft_Upload")) {
+    mkdir("Dynamsoft_Upload");
+}
+// Drop any folder part that the client sends
+$fileName = "Dynamsoft_Upload/" . basename($_FILES['RemoteFile']['name']);
 $fileName = iconv("UTF-8", "gb2312", $fileName);
 $count = count($_POST);
 if ($count > 0) {
@@ -257,16 +267,10 @@ $conn = new mysqli($servername, $username, $password);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 } else {
-    // Check Database Existence
-    $db_selected = mysqli_select_db($conn, $dbname);
-    if(!$db_selected) {
-        // Create database
-        $sql_newDB = "CREATE DATABASE ".$dbname;
-        if ($conn->query($sql_newDB) === TRUE) {
-            // echo "Database created successfully";
-        } else {
-            die("Error creating database: " . $conn->error);
-        }			
+    // Create the database if it does not exist
+    // Placeholders cannot stand for database or table names. Never build these names from user input.
+    if ($conn->query("CREATE DATABASE IF NOT EXISTS ".$dbname) !== TRUE) {
+        die("Error creating database: " . $conn->error);
     }
     mysqli_select_db($conn, $dbname);
     // Check Table Existence
@@ -278,7 +282,7 @@ if ($conn->connect_error) {
         // sql to create table
         $sql_newtable = "CREATE TABLE ".$tablename." (
         id INT(6) UNSIGNED AUTO_INCREMENT PRIMARY KEY, 
-        document_name VARCHAR(30) NOT NULL,
+        document_name VARCHAR(255) NOT NULL,
         document_data longblob NOT NULL,
         reg_date TIMESTAMP
         )";
@@ -294,11 +298,13 @@ if ($conn->connect_error) {
     $fReadHandle = fopen($fileTempName, 'rb');
     $fileContent = fread($fReadHandle, $fileSize);
     fclose($fReadHandle);
-    $sql_insertdata = "INSERT INTO ".$tablename." (document_name,document_data) VALUES ('".$fileName."','".addslashes($fileContent)."')";
-    if ($conn->query($sql_insertdata) === TRUE) {
+    // A prepared statement keeps the file name and the file content out of the SQL text
+    $stmt = $conn->prepare("INSERT INTO ".$tablename." (document_name,document_data) VALUES (?, ?)");
+    $stmt->bind_param("ss", $fileName, $fileContent);
+    if ($stmt->execute()) {
         // echo "File saved in db successfully.";
     } else {
-        die("Error saving file: " . $conn->error);
+        die("Error saving file: " . $stmt->error);
     }
     $conn->close();
 }
@@ -334,69 +340,33 @@ upload.setSizeMax(-1);
 List<FileItem> items = upload.parseRequest(request);
 // Process the uploaded items
 Iterator<FileItem> iter = items.iterator();
-String _fields = "";
+String uploadDir = application.getRealPath("/Dynamsoft_Upload");
+new File(uploadDir).mkdirs();
+StringBuilder _fields = new StringBuilder();
 String fileName = "";
-long sizeInBytes = 0;
-String _temp_Name = application.getRealPath("/Dynamsoft_Upload");
-File _fieldsTXT = new File(_temp_Name);
-if(!_fieldsTXT.exists())
-{
-    boolean result = _fieldsTXT.createNewFile();
-    System.out.println("File create result:"+result);
-}
-Writer objWriter = new BufferedWriter(new FileWriter(_fieldsTXT));
 while (iter.hasNext()) {
     FileItem item = iter.next();
     // Process a regular form field
     if (item.isFormField()) {
-        _fields = "FieldsTrue:";			
-        String fieldName = item.getFieldName();
-        String value = item.getString();			
+        _fields.append(item.getFieldName() + " :  " + item.getString() + System.getProperty("line.separator"));
+    }
+    // Process a file upload
+    else if (item.getName() != null && item.getSize() != 0) {
+        // Drop any folder part that the client sends
+        fileName = new File(item.getName()).getName();
         try {
-            //File appending
-            objWriter.write(fieldName + " :  " + value);
-            objWriter.write(System.getProperty( "line.separator" ));
-        } 
+            item.write(new File(uploadDir, fileName));
+        }
         catch (Exception e) {
             e.printStackTrace();
-        }			
-    } 
-    // Process a file upload
-    else {
-        if(_fields.equals("FieldsTrue:")){
-            objWriter.flush();
-            objWriter.close();	
         }
-        else{
-            objWriter.flush();
-            objWriter.close();
-            _fieldsTXT.delete();
-        }
-        String fieldName = item.getFieldName();
-        fileName = item.getName();
-        String contentType = item.getContentType();
-        boolean isInMemory = item.isInMemory();
-        sizeInBytes = item.getSize();
-        if(fileName!=null && sizeInBytes!=0){
-            String _temp_Name2 = application.getRealPath("/Dynamsoft_Upload/" + fileName);
-            File uploadedFile = new File(_temp_Name2);
-            if(!uploadedFile.exists())
-            {
-                boolean result = uploadedFile.createNewFile();
-                System.out.println("File create result:"+result);
-            }			
-            try {
-                item.write(uploadedFile);
-            } 
-            catch (Exception e) {
-                e.printStackTrace();
-            }
-            if(_fieldsTXT.exists())
-            {
-                String _temp_Name3 = application.getRealPath("/action/Dynamsoft_Upload/" + fileName.substring(0,fileName.length()-4) + "_1.txt");
-                _fieldsTXT.renameTo(new File(_temp_Name3));
-            }
-        }
+    }
+}
+// Write the form fields to a text file next to the uploaded file
+if (_fields.length() > 0 && !fileName.isEmpty()) {
+    String baseName = fileName.lastIndexOf('.') > 0 ? fileName.substring(0, fileName.lastIndexOf('.')) : fileName;
+    try (Writer objWriter = new BufferedWriter(new FileWriter(new File(uploadDir, baseName + "_1.txt")))) {
+        objWriter.write(_fields.toString());
     }
 }
 ```
@@ -504,6 +474,7 @@ var formidable = require('formidable');
 var util = require('util');
 var express = require('express');
 var fs = require('fs');
+var path = require('path');
 var app = express();
 app.use(express.static(__dirname));
 app.use(function(req, res, next) {
@@ -516,9 +487,17 @@ app.use(function(req, res, next) {
 app.post('/upload', function(req, res) {
     var form = new formidable.IncomingForm();
     form.parse(req, function(err, fields, files) {
-        fs.readFile(files.RemoteFile.path, function(err, data) {
+        if (err || !files.RemoteFile) {
+            // Refuse a bad request instead of stopping the server
+            res.status(400).end();
+            return;
+        }
+        var file = files.RemoteFile[0];
+        fs.readFile(file.filepath, function(err, data) {
             // save file from temp dir to new dir
-            var newPath = __dirname + "/uploaded/" + files.RemoteFile.name;
+            var uploadDir = __dirname + "/uploaded/";
+            fs.mkdirSync(uploadDir, { recursive: true });
+            var newPath = uploadDir + path.basename(file.originalFilename);
             fs.writeFile(newPath, data, function(err) {
                 if (err) throw err;
                 console.log('file saved');
@@ -553,7 +532,8 @@ public Boolean Upload()
         var file = files[i];
         if (file.ContentLength > 0)
         {
-            var filePath = Path.Combine(uploads, file.FileName);
+            // Drop any folder part that the client sends
+            var filePath = Path.Combine(uploads, Path.GetFileName(file.FileName));
             file.SaveAs(filePath);
             fileUploaded = true;
         }
@@ -672,9 +652,11 @@ Response.WriteFile(fileInfo.FullName);
 ``` csharp
 // ...Code to connect to MS SQL
 // `strImageID` specifies the file to download
-String sql_getData = "SELECT * FROM " + tableName + " WHERE id = " + strImageID;
+// Pass it as a parameter. Never concatenate request values into SQL.
+String sql_getData = "SELECT * FROM " + tableName + " WHERE id = @id";
 using (System.Data.SqlClient.SqlCommand sqlcmd_getData = new System.Data.SqlClient.SqlCommand(sql_getData, Connection))
 {
+    sqlcmd_getData.Parameters.Add("@id", System.Data.SqlDbType.Int).Value = Convert.ToInt32(strImageID);
     System.Data.SqlClient.SqlDataReader sdrRecordset = sqlcmd_getData.ExecuteReader();
     sdrRecordset.Read();
     String imgName = sdrRecordset["document_name"].ToString();
@@ -722,8 +704,10 @@ using (System.Data.SqlClient.SqlCommand sqlcmd_getData = new System.Data.SqlClie
 ``` php
 // ...Code to connect to MySQL
 // `$strImageID` specifies the file to download
-$sql_getData = "SELECT * FROM ".$tablename." WHERE id = ".$strImageID;
-$result = $conn->query($sql_getData);
+$stmt = $conn->prepare("SELECT * FROM ".$tablename." WHERE id = ?");
+$stmt->bind_param("i", $strImageID);
+$stmt->execute();
+$result = $stmt->get_result();
 if ($result->num_rows > 0) {
     // output data of each row
     while($row = $result->fetch_assoc()) {
@@ -735,7 +719,7 @@ if ($result->num_rows > 0) {
 $conn->close();
 //Begin writing headers
 header("Content-Description: File Transfer");
-$header="Content-Disposition: attachment; filename=".$documentName.";";
+$header="Content-Disposition: attachment; filename=\"".$documentName."\";";
 header($header);
 header("Content-Transfer-Encoding: binary");
 // Sets the correct content type
@@ -758,13 +742,14 @@ echo $documentData;
 
 #### Get a file out of Oracle
 
-> Check out [Save to Oracle](#save-to-oracle) for code on making the connection to MySQL.
+> Check out [Save to Oracle](#save-to-oracle) for code on making the connection to Oracle.
 
 ``` java
 // ...Code to connect to Oracle
 // `strImageID` specifies the file to download
-Statement sql_getData = conn.createStatement(); 
-ResultSet res_getData = sql_getData.executeQuery("select * from dwtsample where id =" + strImageID);
+PreparedStatement sql_getData = conn.prepareStatement("select * from dwtsample where id = ?");
+sql_getData.setInt(1, Integer.parseInt(strImageID));
+ResultSet res_getData = sql_getData.executeQuery();
 
 String documentName = "";
 String strImageExtName = "";
@@ -786,15 +771,15 @@ if (res_getData.next()){
         response.setHeader("Content-disposition", "attachment; filename=\"" + documentName + "\"");
         response.setHeader("Content-Length", String.valueOf(byte_buf.length));
         // Sets the correct content type
-        if(strImageExtName == "bmp"){
+        if("bmp".equals(strImageExtName)){
             response.setContentType("image/bmp");
-        }else if(strImageExtName == "jpg"){
+        }else if("jpg".equals(strImageExtName)){
             response.setContentType("image/jpg");
-        }else if(strImageExtName == "tif"){
+        }else if("tif".equals(strImageExtName)){
             response.setContentType("image/tiff");
-        }else if(strImageExtName == "png"){
+        }else if("png".equals(strImageExtName)){
             response.setContentType("image/png");
-        }else if(strImageExtName == "pdf"){
+        }else if("pdf".equals(strImageExtName)){
             response.setContentType("application/pdf");
         }
         // Write the file back
