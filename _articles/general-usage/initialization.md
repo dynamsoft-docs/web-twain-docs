@@ -11,7 +11,7 @@ description: Dynamic Web TWAIN SDK General Usage Guide - Initializing DWT
 
 > Prerequisite: [Loading Library Resources](/_articles/general-usage/resource-loading.md)
 
-This article explores how to initialize the **DWT SDK** (**DWT**) for use in a web application. The main goal is to instantiate the **`WebTwain`** object, which is the entrypoint to most DWT functionalities, such as image scanning, image viewing, file uploading, and more. To load resources using other methods (via CDN or package manager), read our [resource loading guide](/_articles/extended-usage/advanced-initialization.md).
+This article explores how to initialize the **DWT SDK** (**DWT**) for use in a web application. The main goal is to instantiate the **`WebTwain`** object, which is the entrypoint to most DWT functionalities, such as image scanning, image viewing, file uploading, and more. To load resources using other methods (via CDN or package manager), read our [resource loading guide](/_articles/general-usage/resource-loading.md).
 
 ## Sample Code
 

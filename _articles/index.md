@@ -28,7 +28,7 @@ description: Dynamic Web TWAIN SDK Documentation Homepage
 - [Specifying Scan Settings]({{site.hello-world}}scan-settings.html)
 - [Editing Images]({{site.hello-world}}editing.html)
 
-### [General Usage Guide]({{site.genera-usage}}index.html)
+### [General Usage Guide]({{site.general-usage}}index.html)
 
 - [Loading Library Resources]({{site.general-usage}}resource-loading.html)
 - [Configuring License Keys]({{site.general-usage}}license.html)

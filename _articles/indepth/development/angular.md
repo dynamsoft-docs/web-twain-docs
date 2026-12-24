@@ -238,7 +238,7 @@ export class AppComponent {
 ng serve -o
 ```
 
-> If you have installed `Dynamic Web TWAIN` and have configured a valid `ProductKey`, you will have a working page to scan documents from your scanner now. Otherwise, you should see instructions on the page that guide you to install the library. [More info>>](/_articles/general-usage/initialization.md#installation-of-the-dynamsoft-service).
+> If you have installed `Dynamic Web TWAIN` and have configured a valid `ProductKey`, you will have a working page to scan documents from your scanner now. Otherwise, you should see instructions on the page that guide you to install the library. [More info>>](/_articles/extended-usage/dynamsoft-service-configuration.md#installation-of-dynamic-web-twain-service).
 
 ## Official Sample
 

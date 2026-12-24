@@ -38,7 +38,7 @@ The image buffer can export images as Blobs or Base64 strings, which are useful 
 
 ### Exporting to Blob
 
-[`ConvertToBlob()`](/_articles/info/api/WebTwain_IO.md#ConvertToBlob) converts selected images to a Blob, as demonstrated here:
+[`ConvertToBlob()`](/_articles/info/api/WebTwain_IO.md#converttoblob) converts selected images to a Blob, as demonstrated here:
 
 ``` javascript
 DWTObject.ConvertToBlob(
@@ -55,7 +55,7 @@ DWTObject.ConvertToBlob(
 
 APIs used:
 
-- [`ConvertToBlob()`](/_articles/info/api/WebTwain_IO.md#ConvertToBlob)
+- [`ConvertToBlob()`](/_articles/info/api/WebTwain_IO.md#converttoblob)
 - [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype)
 
 Here, `ConvertToBlob()` takes a zero-indexed array of image indices (of the image buffer) which indicates the images it exports, and uses the [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype) enum to specify the file format (in this case, single-page PDF). Just as when saving to files locally, use the dedicated multi-page enums when saving multi-page `PDF`s and `TIF`s.

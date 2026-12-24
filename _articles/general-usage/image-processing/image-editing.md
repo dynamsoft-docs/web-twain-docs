@@ -152,11 +152,11 @@ APIs used:
 - [`OnWebTwainReady`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#onwebtwainready)
 - [`RotateEx()`](/_articles/info/api/WebTwain_Edit.md#rotateex)
 - [`CurrentImageIndexInBuffer`](/_articles/info/api/WebTwain_Buffer.md#currentimageindexinbuffer)
-- [`Dynamsoft.DWT.EnumDWT_InterpolationMethod`](/_articles/info/api/WebTwain_Buffer.md#currentimageindexinbuffer)
+- [`Dynamsoft.DWT.EnumDWT_InterpolationMethod`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_interpolationmethod)
 
 ### Explanation
 
-The function call is similar to the sample with the regular `Rotate()` API, just with an added parameter for the interpolation method. The interpolation method is defined by the [`Dynamsoft.DWT.EnumDWT_InterpolationMethod`](/_articles/info/api/WebTwain_Buffer.md#currentimageindexinbuffer) enumeration. Though [`RotateEx()`](/_articles/info/api/WebTwain_Edit.md#rotateex) can use the numeric directly, we recommend using the enumeration for legibility.
+The function call is similar to the sample with the regular `Rotate()` API, just with an added parameter for the interpolation method. The interpolation method is defined by the [`Dynamsoft.DWT.EnumDWT_InterpolationMethod`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_interpolationmethod) enumeration. Though [`RotateEx()`](/_articles/info/api/WebTwain_Edit.md#rotateex) can use the numeric directly, we recommend using the enumeration for legibility.
 
 ## Common Editing APIs
 

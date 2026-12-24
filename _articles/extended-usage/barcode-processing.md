@@ -35,7 +35,7 @@ To include this add-on is to reference the necessary JavaScript file which is in
 
 ### Step two - Start the reading
 
-Now that the add-on has been referenced, we can call [`decode()`](/_articles/info/api/Addon_BarcodeReader.md#initruntimesettingswithstring) to start reading barcode(s).
+Now that the add-on has been referenced, we can call [`decode()`](/_articles/info/api/Addon_BarcodeReader.md#decode) to start reading barcode(s).
 
 ``` javascript
 function readBarcodes(imageIndex) {

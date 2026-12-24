@@ -60,7 +60,7 @@ To avoid this potential issue, you can apply one of the following solutions:
 
    In version 17.2.1, we have made changes to handle preflight requests on our end to resolve the issue. You can test the latest version with our <a href="https://www.dynamsoft.com/web-twain/downloads/" target="_blank">free trial</a> and when you are ready to upgrade, please contact <a href="mailto:sales@dynamsoft.com" target="_blank">sales@dynamsoft.com</a> to request the upgrade.
 
-   Please note that once upgraded, the Dynamic Web TWAIN Service on all client machines also needs to be updated. You may consider [installing Dynamic Web TWAIN Service silently](/_articles/faq/can-i-install-dynamsoft-service-silently.md#can-i-install-dynamsoft-service-silently){:target="_blank"}.
+   Please note that once upgraded, the Dynamic Web TWAIN Service on all client machines also needs to be updated. You may consider [installing Dynamic Web TWAIN Service silently](/_articles/faq/can-i-install-dynamsoft-service-silently.md#can-i-install-dynamic-web-twain-service-silently){:target="_blank"}.
 
 2. Disable Private Network Access checks using enterprise policies
 

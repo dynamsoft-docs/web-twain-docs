@@ -19,4 +19,4 @@ You can pass those indices as a parameter to [HTTPUpload](/_articles/info/api/We
 
 To upload all images in the buffer with HTTPUpload, you can use the API [SelectAllImages](/_articles/info/api/WebTwain_Buffer.md#selectallimages){:target="_blank"} which returns the indices of all images.
 
-There are other HTTP upload APIs that can achieve the same. Please refer to this link: [Dynamic Web TWAIN API Reference - IO APIs](/_articles/info/api/WebTwain_IO.md#output){:target="_blank"}
+There are other HTTP upload APIs that can achieve the same. Please refer to this link: [Dynamic Web TWAIN API Reference - IO APIs](/_articles/info/api/WebTwain_IO.md){:target="_blank"}

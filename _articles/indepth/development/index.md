@@ -19,7 +19,5 @@ Popular frameworks and frequently asked development questions are covered in the
 
 * [Upload or download images with Server-side scripts](/_articles/general-usage/server-side-scripting.md)
 
-* [Enable mobile web capture](/_articles/indepth/development/mobile-web-capture.md)
-
 * [How to perform upgrade](/_articles/indepth/development/upgrade.md)
 

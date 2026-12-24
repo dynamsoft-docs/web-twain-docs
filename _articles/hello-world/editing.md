@@ -36,7 +36,7 @@ function binarizeImage() {
 
 APIs used:
 
-- [`ConvertToBW()`](/_articles/info/api/WebTwain_Edit.md#convertToBW){:target="\_blank" rel="noreferrer noopener"}
+- [`ConvertToBW()`](/_articles/info/api/WebTwain_Edit.md#converttobw){:target="\_blank" rel="noreferrer noopener"}
 - [`CurrentImageIndexInBuffer`](/_articles/info/api/WebTwain_Buffer.md#currentimageindexinbuffer){:target="\_blank" rel="noreferrer noopener"}
 
 ## Add Image Rotation

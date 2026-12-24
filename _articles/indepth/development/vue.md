@@ -197,7 +197,7 @@ yarn serve
 
 #### On desktop
 
-If you have installed `DWT` and have configured a valid `ProductKey`, you will have a working page to scan documents from your scanner now. Otherwise, you should see instructions on [this page](/_articles/general-usage/initialization.md#installation-of-the-dynamsoft-service) that guide you on installing the library.
+If you have installed `DWT` and have configured a valid `ProductKey`, you will have a working page to scan documents from your scanner now. Otherwise, you should see instructions on [this page](/_articles/extended-usage/dynamsoft-service-configuration.md#installation-of-dynamic-web-twain-service) that guide you on installing the library.
 
 #### On mobile
 
@@ -389,7 +389,7 @@ npm run dev
 
 #### On desktop
 
-If you have installed `DWT` and have configured a valid `ProductKey`, you will have a working page to scan documents from your scanner now. Otherwise, you should see instructions on [this page](/_articles/general-usage/initialization.md#installation-of-the-dynamsoft-service) that guide you on installing the library.
+If you have installed `DWT` and have configured a valid `ProductKey`, you will have a working page to scan documents from your scanner now. Otherwise, you should see instructions on [this page](/_articles/extended-usage/dynamsoft-service-configuration.md#installation-of-dynamic-web-twain-service) that guide you on installing the library.
 
 
 ## Official Samples

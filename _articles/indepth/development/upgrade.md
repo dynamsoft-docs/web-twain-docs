@@ -46,7 +46,7 @@ You can follow the steps below to upgrade Dynamic Web TWAIN:
 Beginning with Dynamic Web TWAIN v16.0, the Dynamic Web TWAIN Service (formerly known as Dynamsoft Service) is backward compatible within _the same major version_. Once you upgrade Dynamic Web TWAIN for your application on the server side, for **end-users' side**
 
 - If the end-users have installed the same version or newer minor versions of Dynamic Web TWAIN Service, they don't need to do anything;
-- If the end-users have never installed Dynamic Web TWAIN Service, or have an older version or a different newer major version of it, they will be required to do a reinstallation of Dynamic Web TWAIN Service. The process is described <a href="/web-twain/docs/extended-usage/dynamsoft-service-configuration.html#installation-of-dynamsoft-service">here</a>.  
+- If the end-users have never installed Dynamic Web TWAIN Service, or have an older version or a different newer major version of it, they will be required to do a reinstallation of Dynamic Web TWAIN Service. The process is described <a href="/web-twain/docs/extended-usage/dynamsoft-service-configuration.html#installation-of-dynamic-web-twain-service">here</a>.  
 
 ## Update `dwt` package
 
