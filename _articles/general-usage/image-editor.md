@@ -103,7 +103,7 @@ The thumbnail viewer is a part of the `Viewer`, so you must bind the `Viewer` to
 
 ### Showing Each Viewer
 
-The thumbnail viewer, the `Viewer`, and the image editor each have their own `show()` method. Call `show()` for all three.
+The thumbnail viewer, the `Viewer`, and the image editor each have their own `show()` method. `createImageEditor()` only creates the image editor, which stays hidden until you call its `show()` method. Call `show()` for all three.
 
 ## Customizing the Image Editor
 
