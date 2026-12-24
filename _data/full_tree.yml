@@ -47,6 +47,8 @@ tree_list:
         path: /general-usage/scanner-image-acquisition.html
       - name: Configuring the Viewer
         path: /general-usage/viewer-configuration.html
+      - name: Showing the Image Editor
+        path: /general-usage/image-editor.html
       - name: Processing Images
         path: /general-usage/image-processing/index.html
         childList:

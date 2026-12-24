@@ -35,6 +35,7 @@ description: Dynamic Web TWAIN SDK Documentation Homepage
 - [Initializing DWT]({{site.general-usage}}initialization.html)
 - [Acquiring Images from Scanners]({{site.general-usage}}scanner-image-acquisition.html)
 - [Configuring the Viewer]({{site.general-usage}}viewer-configuration.html)
+- [Showing the Image Editor]({{site.general-usage}}image-editor.html)
 - [Processing Images]({{site.general-usage}}image-processing/index.html)
   - [Managing the Image Buffer]({{site.general-usage}}image-processing/buffer-management.html)
   - [Editing Images]({{site.general-usage}}image-processing/image-editing.html)

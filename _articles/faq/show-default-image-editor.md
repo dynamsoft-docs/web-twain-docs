@@ -7,7 +7,7 @@ keywords: Dynamic Web TWAIN, Image Editing, show default image editor
 breadcrumbText: How can I show the default image editor tool?
 description: How can I show the default image editor tool?
 date: 2021-12-09 09:25:33 +0000
-last_modified: 2024-09-19 08:47:35 +0000
+last_modified: 2026-12-22 00:00:00 +0000
 ---
 
 # Image Editing
@@ -21,5 +21,7 @@ Image editor can be easily integrated by using the code sample provided below.
 var imageEditor = DWTObject.Viewer.createImageEditor();
 imageEditor.show();
 ```
+
+To show the image editor beside the thumbnail viewer instead, see [Showing the Image Editor](/_articles/general-usage/image-editor.md).
 
 If you are looking to customize the settings of the image editor before integrating it, you can change the properties mentioned on [this link](/_articles/info/api/WebTwain_Viewer.md#createimageeditor){:target="_blank"}.

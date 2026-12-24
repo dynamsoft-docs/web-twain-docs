@@ -24,6 +24,7 @@ Here we present a comprehensive guide on how to develop a web application with s
 - [Initializing DWT](/_articles/general-usage/initialization.md)
 - [Acquiring Images from Scanners](/_articles/general-usage/scanner-image-acquisition.md)
 - [Configuring the Viewer](/_articles/general-usage/viewer-configuration.md)
+- [Showing the Image Editor](/_articles/general-usage/image-editor.md)
 - [Processing Images](/_articles/general-usage/image-processing/index.md)
 - [Exporting Images](/_articles/general-usage/image-export/index.md)
 - [Server-Side Scripting](/_articles/general-usage/server-side-scripting.md)
