@@ -55,6 +55,9 @@ We can get these resource files in a few different ways. See our [resource loadi
 ng generate component dwt
 ```
 
+> [!NOTE]
+> This article uses the file names of Angular CLI 19. Newer versions, such as Angular CLI 22, create `dwt.ts`, `dwt.html`, and `dwt.css` with a class named `Dwt`, and the root files are `app.ts` and `app.html` with a class named `App`. With these versions, make the changes below in those files, and import `{ Dwt }` from `"./dwt/dwt"`.
+
 ### Edit the component
 
 * In `dwt.component.html` add a button and a `HTMLDIVElement` .
