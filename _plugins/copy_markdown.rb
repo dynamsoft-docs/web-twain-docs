@@ -14,7 +14,10 @@
 #   - in :pre_render we run the content through Liquid once more, so {{site.*}}
 #     links are expanded too;
 #   - we then rewrite canonical .../foo.html links into their full .md URLs so
-#     the published Markdown stays self-contained.
+#     the published Markdown stays self-contained;
+#   - we add the web address of the page or section under each # and ## heading
+#     ("Page: https://.../foo.html#section"), because AI tools split pages into
+#     passages and would otherwise not know where a passage came from.
 # The original YAML front matter is preserved as-is. Links inside inline HTML
 # (<a href="...">) and image/asset links are intentionally left untouched.
 #
@@ -35,6 +38,8 @@
 #
 # The plugin is inert unless the copy_markdown_advanced block is present and enabled.
 require 'fileutils'
+require 'kramdown'
+require 'kramdown-parser-gfm'
 
 module CopyMarkdownForLlm
   KEY = 'copy_markdown_advanced'
@@ -144,6 +149,41 @@ module CopyMarkdownForLlm
     fragment ? "#{output}##{fragment}" : output
   end
 
+  # Every heading of a parsed kramdown tree, in document order.
+  def headings(element)
+    element.children.flat_map do |child|
+      child.type == :header ? [child] : headings(child)
+    end
+  end
+
+  # Add "Page: <web address>" under each # and ## heading. kramdown finds the
+  # headings and builds their ids, exactly as for the HTML page, so "#" lines in
+  # code samples are ignored and the #fragments match the published page.
+  def add_section_links(site, content, page_url)
+    options = Jekyll::Utils.symbolize_hash_keys(site.config['kramdown'] || {})
+    document = Kramdown::Document.new(content, options)
+    converter = Kramdown::Converter::Html.send(:new, document.root, document.options)
+    lines = content.lines
+    links = {}
+
+    headings(document.root).each_with_index do |heading, position|
+      # Ids are numbered when they repeat, so build them for every level.
+      id = heading.attr['id'] || converter.generate_id(heading.options[:raw_text])
+      level = heading.options[:level]
+      row = heading.options[:location].to_i - 1
+      next if level > 2 || row.negative? || lines[row] !~ /\A {0,3}\#{1,2}(?!#)/
+
+      links[row] = position.zero? && level == 1 ? page_url : "#{page_url}##{id}"
+    end
+
+    lines.each_with_index.map do |line, row|
+      next line unless links[row]
+
+      newline = line.end_with?("\r\n") ? "\r\n" : "\n"
+      "#{line.chomp}#{newline}#{newline}Page: #{links[row]}#{newline}"
+    end.join
+  end
+
   # @return [String, nil] final Markdown (original front matter + body), or nil.
   def snapshot(site, item, payload)
     source_path = File.join(site.source, item.relative_path)
@@ -172,7 +212,8 @@ module CopyMarkdownForLlm
       "#{head}#{to_full_md(dest, full_base, root_base, index_urls)}"
     end
 
-    front_matter + content
+    page_url = "#{full_base.empty? ? root_base : full_base}#{item.url}"
+    front_matter + add_section_links(site, content, page_url)
   end
 
   # Filesystem path of the .md copy inside site.dest (mirrors the .html page URL).
