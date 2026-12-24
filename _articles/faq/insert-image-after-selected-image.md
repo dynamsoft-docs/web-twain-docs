@@ -22,12 +22,17 @@ By default, when you scan or load images, they are appended to the end of the im
 function acquireToIndex(index) {
   DWTObject.IfAppendImage = false;
   DWTObject.CurrentImageIndexInBuffer = index;
-  DWTObject.RegisterEvent("OnPostTransfer", function () {
+  function onPostTransfer() {
     DWTObject.CurrentImageIndexInBuffer++;
-  });
-  DWTObject.RegisterEvent("OnPostAllTransfers", function () {
+  }
+  function onPostAllTransfers() {
     DWTObject.IfAppendImage = true;
-  });
+    // Remove the handlers, so that they do not run again at the next scan
+    DWTObject.UnregisterEvent("OnPostTransfer", onPostTransfer);
+    DWTObject.UnregisterEvent("OnPostAllTransfers", onPostAllTransfers);
+  }
+  DWTObject.RegisterEvent("OnPostTransfer", onPostTransfer);
+  DWTObject.RegisterEvent("OnPostAllTransfers", onPostAllTransfers);
   DWTObject.AcquireImage();
 }
 ```
@@ -37,11 +42,13 @@ function acquireToIndex(index) {
 ```javascript
 function loadToIndex(index) {
   var oldCount = DWTObject.HowManyImagesInBuffer;
-  DWTObject.RegisterEvent("OnPostLoad", function () {
+  function onPostLoad() {
+    DWTObject.UnregisterEvent("OnPostLoad", onPostLoad);
     var newCount = DWTObject.HowManyImagesInBuffer;
     for (var j = 0; j < newCount - oldCount; j++)
       DWTObject.MoveImage(oldCount + j, index + j);
-  });
+  }
+  DWTObject.RegisterEvent("OnPostLoad", onPostLoad);
   DWTObject.LoadImageEx("", 5);
 }
 ```
