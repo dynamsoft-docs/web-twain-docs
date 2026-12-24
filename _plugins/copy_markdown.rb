@@ -149,31 +149,28 @@ module CopyMarkdownForLlm
     fragment ? "#{output}##{fragment}" : output
   end
 
-  # Every heading of a parsed kramdown tree, in document order.
-  def headings(element)
-    element.children.flat_map do |child|
-      child.type == :header ? [child] : headings(child)
-    end
+  # Every entry of a kramdown table of contents, in document order.
+  def toc_entries(toc)
+    toc.children.flat_map { |entry| [entry, *toc_entries(entry)] }
   end
 
-  # Add "Page: <web address>" under each # and ## heading. kramdown finds the
-  # headings and builds their ids, exactly as for the HTML page, so "#" lines in
-  # code samples are ignored and the #fragments match the published page.
+  # Add "Page: <web address>" under each # and ## heading. The headings and their
+  # ids come from kramdown's table of contents, which builds them as for the HTML
+  # page, so "#" lines in code samples are ignored and the #fragments match.
   def add_section_links(site, content, page_url)
     options = Jekyll::Utils.symbolize_hash_keys(site.config['kramdown'] || {})
     document = Kramdown::Document.new(content, options)
-    converter = Kramdown::Converter::Html.send(:new, document.root, document.options)
+    toc, = Kramdown::Converter::Toc.convert(document.root, document.options)
     lines = content.lines
     links = {}
 
-    headings(document.root).each_with_index do |heading, position|
-      # Ids are numbered when they repeat, so build them for every level.
-      id = heading.attr['id'] || converter.generate_id(heading.options[:raw_text])
+    toc_entries(toc).each_with_index do |entry, position|
+      heading = entry.value
       level = heading.options[:level]
       row = heading.options[:location].to_i - 1
       next if level > 2 || row.negative? || lines[row] !~ /\A {0,3}\#{1,2}(?!#)/
 
-      links[row] = position.zero? && level == 1 ? page_url : "#{page_url}##{id}"
+      links[row] = position.zero? && level == 1 ? page_url : "#{page_url}##{entry.attr[:id]}"
     end
 
     lines.each_with_index.map do |line, row|
