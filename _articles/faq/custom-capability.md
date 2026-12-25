@@ -37,7 +37,7 @@ DWTObject.getCapabilities(
 );
 ```
 
-- Alternatively, you can install the [TWAIN Sample App](http://www.dynamsoft.com/download/support/twainapp.win32.installer.msi) to check the capabilities available and their values.
+- Alternatively, you can install the [TWAIN Sample App](https://www.dynamsoft.com/download/support/twainapp.win32.installer.msi) to check the capabilities available and their values.
 
 2. Use [setCapabilities](/_articles/info/api/WebTwain_Acquire.md#setcapabilities){:target="_blank"} to set the capability.
 
