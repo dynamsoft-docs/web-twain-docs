@@ -94,7 +94,9 @@ DWTObject.RegisterEvent("OnPostLoad", function (path, name, type) {
         return;
     }
 
-    var fullPath = path + "\\" + name;
+    // Windows paths use a backslash, macOS and Linux paths use a slash
+    var separator = path.includes("/") ? "/" : "\\";
+    var fullPath = path + separator + name;
     loadProtectedPdf(fullPath, userPassword);
 });
 ```

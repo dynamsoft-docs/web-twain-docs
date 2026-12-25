@@ -268,7 +268,9 @@ Check out how to use the Uploader in the following code snippets
                         };
                         // Run the Job
                         dsUploadManager.Run(job);
-                    }, function () { });
+                    }, function (errorCode, errorString) {
+                        console.error(errorString);
+                    });
                 }
             }
             </script>
