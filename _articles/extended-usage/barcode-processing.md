@@ -80,6 +80,7 @@ function readBarcodes(imageIndex) {
 Check the structure of the resulting object [here](/_articles/info/api/Addon_BarcodeReader.md#decode). The following code prints out the text contained in the barcode(s)
 
 ``` javascript
+var imageIndex = DWTObject.CurrentImageIndexInBuffer;
 Dynamsoft.DWT.OnWebTwainPreExecute();
 DWTObject.Addon.BarcodeReader.decode(imageIndex)
     .then(function(textResults) {
@@ -108,6 +109,7 @@ By default, the add-on will read all the supported barcode types from the image.
 If your license only covers a subset of the full list or you want to read specific barcode types, you can use `barcodeFormatIds` and `barcodeFormatIds_2` to specify the barcode format(s). For example, to enable only 1D barcode reading, you can use the following code snippet:
 
 ``` javascript
+var imageIndex = DWTObject.CurrentImageIndexInBuffer;
 DWTObject.Addon.BarcodeReader.getRuntimeSettings()
     .then(function(runtimeSettings) {
         runtimeSettings.barcodeFormatIds = Dynamsoft.DBR.EnumBarcodeFormat.BF_ONED;
@@ -142,9 +144,12 @@ See also [`EnumBarcodeFormat`](https://www.dynamsoft.com/barcode-reader/docs/v9/
 By default, the add-on will read as many barcodes as it can. To increase the recognition efficiency, you can use `expectedBarcodesCount` to specify the maximum number of barcodes to recognize according to your scenario.
 
 ``` javascript
-// No matter how many barcodes are on the image, stop reading as soon as one barcode is found
-runtimeSettings.expectedBarcodesCount = 1;
-DWTObject.Addon.BarcodeReader.updateRuntimeSettings(runtimeSettings);
+DWTObject.Addon.BarcodeReader.getRuntimeSettings()
+    .then(function(runtimeSettings) {
+        // No matter how many barcodes are on the image, stop reading as soon as one barcode is found
+        runtimeSettings.expectedBarcodesCount = 1;
+        return DWTObject.Addon.BarcodeReader.updateRuntimeSettings(runtimeSettings);
+    });
 ```
 
 ### Specify a scan Region
@@ -152,13 +157,16 @@ DWTObject.Addon.BarcodeReader.updateRuntimeSettings(runtimeSettings);
 By default, the add-on will search the whole image for barcodes. This can lead to poor performance especially when dealing with high-resolution images. You can speed up the recognition process by restricting the scanning region. To specify a region, you will need to define an area. The following code shows how to define the region.
 
 ``` javascript
-// The following reads the center of the image (50% vertically and horizontally)
-runtimeSettings.region.regionTop = 25;
-runtimeSettings.region.regionBottom = 75;
-runtimeSettings.region.regionLeft = 25;
-runtimeSettings.region.regionRight = 75;
-runtimeSettings.region.regionMeasuredByPercentage = 1;
-DWTObject.Addon.BarcodeReader.updateRuntimeSettings(runtimeSettings);
+DWTObject.Addon.BarcodeReader.getRuntimeSettings()
+    .then(function(runtimeSettings) {
+        // The following reads the center of the image (50% vertically and horizontally)
+        runtimeSettings.region.regionTop = 25;
+        runtimeSettings.region.regionBottom = 75;
+        runtimeSettings.region.regionLeft = 25;
+        runtimeSettings.region.regionRight = 75;
+        runtimeSettings.region.regionMeasuredByPercentage = 1;
+        return DWTObject.Addon.BarcodeReader.updateRuntimeSettings(runtimeSettings);
+    });
 ```
 
 ### Set the runtime settings using JSON
@@ -233,6 +241,7 @@ var settings = {
 For a JSON object like `settings` above, you should make it a string first as shown in the code below
 
 ``` javascript
+var imageIndex = DWTObject.CurrentImageIndexInBuffer;
 var JSONString = JSON.stringify(settings);
 DWTObject.Addon.BarcodeReader.initRuntimeSettingsWithString(JSONString)
 .then(function(){
@@ -337,6 +346,7 @@ function ReadBarcode(index) {
                     // Print out the index arrays, each array represents a document
                     console.log(aryIndices);
                     aryIndices = [];
+                    ProcssedImagesCount = 0;
                 } else
                     /*
                      * Read the next image
