@@ -60,11 +60,11 @@ If you need limited transition time before migrating to HTTPS, you may try one o
    Step 3: relaunch Chrome  
    > Note: This is a temporary workaround for testing or controlled environments, and this flag may also be deprecated and removed in future Chrome versions. For policy background on insecure origins and powerful features, see Chromium's proposal: [Deprecating Powerful Features on Insecure Origins](https://www.chromium.org/Home/chromium-security/deprecating-powerful-features-on-insecure-origins/).
 
-2. [Archived: Chrome 92-136] If you have administrative control over your end users, older Chrome versions supported re-enabling the deprecated behavior through the following enterprise policies:  
+2. [Archived: Chrome 92-137] If you have administrative control over your end users, older Chrome versions supported re-enabling the deprecated behavior through the following enterprise policies:  
    [InsecurePrivateNetworkRequestsAllowed](https://chromeenterprise.google/policies/#InsecurePrivateNetworkRequestsAllowed)  
    [InsecurePrivateNetworkRequestsAllowedForUrls](https://chromeenterprise.google/policies/#InsecurePrivateNetworkRequestsAllowedForUrls)  
    For more details about managing policies for your users, see Google's [help center article](https://support.google.com/chrome/a/answer/9037717).  
-   > Note: These policy-based workarounds are archived for older Chrome versions only. They were removed beginning with Chrome 137.
+   > Note: These policy-based workarounds are archived for older Chrome versions only. They do not work in Chrome 138 and later.
 
 3. [Archived: Prior to Chrome 117] In older Chrome versions, end users could disable this block through a browser flag.
    Step 1: visit chrome://flags/#block-insecure-private-network-requests  

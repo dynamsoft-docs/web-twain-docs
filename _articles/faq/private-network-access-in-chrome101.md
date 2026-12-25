@@ -15,6 +15,9 @@ https://www.dynamsoft.com/web-twain/docs/faq/#project-deployment-and-end-user-in
 
 # Dynamic Web TWAIN issue in Chrome 101
 
+> [!IMPORTANT]
+> This article applies to Private Network Access, which Google put on hold. [Local Network Access](https://developer.chrome.com/blog/local-network-access) replaced it in Chrome 142, and it needs the permission of the user. For Chrome 142 and later, see [Local network access permission denied](/_articles/faq/chromium-142-local-network-access-issue.md).
+
 **Latest Update from Google:**
 
 (REF: <a href="https://developer.chrome.com/blog/private-network-access-preflight/" target="_blank">https://developer.chrome.com/blog/private-network-access-preflight/</a>)
@@ -64,7 +67,7 @@ To avoid this potential issue, you can apply one of the following solutions:
 
 2. Disable Private Network Access checks using enterprise policies
 
-   If you have administrative control over your users, you can disable Private Network Access checks using either of the following policies:
+   If you have administrative control over your users, you can disable Private Network Access checks using either of the following policies (Chrome 92 to 137 only):
 
    <a href="https://chromeenterprise.google/policies/#InsecurePrivateNetworkRequestsAllowed" target="_blank">InsecurePrivateNetworkRequestsAllowed</a> 
    <a href="https://chromeenterprise.google/policies/#InsecurePrivateNetworkRequestsAllowedForUrls" target="_blank">InsecurePrivateNetworkRequestsAllowedForUrls</a> 
