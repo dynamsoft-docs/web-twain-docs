@@ -7,8 +7,8 @@ sitemap: false
 
 ## Docs
 
-{% for article in site.articles %}- [{{article.title}}](https://www.dynamsoft.com{{ article.url | relative_url | replace: '.html', '.md' }}): {{ article.description }}
-{% endfor %}
+{% for article in site.articles %}{% unless article.redirect_to %}- [{{article.title}}](https://www.dynamsoft.com{{ article.url | relative_url | replace: '.html', '.md' }}): {{ article.description }}
+{% endunless %}{% endfor %}
 
 ## Samples
 

@@ -2,7 +2,7 @@
 layout: null
 sitemap: false
 ---
-{% for article in site.articles %}<page>
+{% for article in site.articles %}{% unless article.redirect_to %}<page>
 ---
 title: {{article.title}}
 description: {{article.description}}
@@ -13,5 +13,5 @@ source_url:
 {{ article.raw_content }}
 </page>
 
-{% endfor %}
+{% endunless %}{% endfor %}
 
