@@ -1,8 +1,8 @@
 ---
 layout: default-layout
 needAutoGenerateSidebar: true
-description: "TOADD"
-title: "TOADD"
+description: "How Dynamsoft makes sure that the product is secure."
+title: "Governance"
 ---
 
 # Governance
