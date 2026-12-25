@@ -47,7 +47,7 @@ Please ensure your web server has the Java Development Kit (JDK) installed and s
 ### Steps:
 
 <ol>
-<li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-JSP.zip">server-side JSP code</a>, unzip it and copy the aforementioned &quot;Upload&quot; directory to the &quot;Sample&quot; directory. Under the &quot;Upload&quot; root folder, there is a file &quot;SaveToFile.jsp&quot;. This is the backend page that accepts the uploaded data. </p>
+<li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-JSP.zip">server-side JSP code</a>, unzip it and copy the aforementioned &quot;Upload&quot; directory to the &quot;Sample&quot; directory. Under the &quot;Upload&quot; root folder, there is a file &quot;SaveToFile.jsp&quot;. This is the backend page that accepts the uploaded data. Then move the &quot;WEB-INF&quot; directory from &quot;Upload&quot; to the &quot;Sample&quot; directory. Tomcat loads the libraries of the page only from the &quot;WEB-INF&quot; directory at the root of the web application.</p>
 </li>
 <li><p>Set the upload URL. In <code>{path}\Sample\index.html</code>, change the <code>strUploadFileActionPage</code> variable to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
@@ -86,7 +86,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 ### Steps:
 
 <ol>
-<li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-JSP.zip">server-side JSP code</a>, unzip it and copy the &quot;Upload&quot; directory to the &quot;Sample\src\public&quot; directory. Under the &quot;Upload&quot; folder, there is a file &quot;SaveToFile.jsp&quot;. This is the backend page that accepts the uploaded data. </p>
+<li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-JSP.zip">server-side JSP code</a>, unzip it and copy the &quot;Upload&quot; directory to the &quot;Sample\src\public&quot; directory. Under the &quot;Upload&quot; folder, there is a file &quot;SaveToFile.jsp&quot;. This is the backend page that accepts the uploaded data. Then move the &quot;WEB-INF&quot; directory from &quot;Upload&quot; to the &quot;Sample\src\public&quot; directory. Tomcat loads the libraries of the page only from the &quot;WEB-INF&quot; directory at the root of the web application.</p>
 </li>
 <li><p>Set the upload URL. In <code>{path}\Sample\src\app\environments\environment.ts</code>, change the <code>uploadTargetURL</code> value to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
@@ -138,7 +138,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 ### Steps:
 
 <ol>
-<li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-JSP.zip">server-side JSP code</a>, unzip it and copy the &quot;Upload&quot; directory to the &quot;Sample\public&quot; directory. Under the &quot;Upload&quot; folder, there is a file &quot;SaveToFile.jsp&quot;. This is the backend page that accepts the uploaded data. </p>
+<li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-JSP.zip">server-side JSP code</a>, unzip it and copy the &quot;Upload&quot; directory to the &quot;Sample\public&quot; directory. Under the &quot;Upload&quot; folder, there is a file &quot;SaveToFile.jsp&quot;. This is the backend page that accepts the uploaded data. Then move the &quot;WEB-INF&quot; directory from &quot;Upload&quot; to the &quot;Sample\public&quot; directory. Tomcat loads the libraries of the page only from the &quot;WEB-INF&quot; directory at the root of the web application.</p>
 </li>
 <li><p>Set the upload URL. In <code>{path}\Sample\src\environments\environment.js</code>, change the <code>uploadTargetURL</code> value to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
@@ -190,7 +190,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 ### Steps:
 
 <ol>
-<li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-JSP.zip">server-side JSP code</a>, unzip it and copy the &quot;Upload&quot; directory to the &quot;Sample\public&quot; directory. Under the &quot;Upload&quot; folder, there is a file &quot;SaveToFile.jsp&quot;. This is the backend page that accepts the uploaded data. </p>
+<li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-JSP.zip">server-side JSP code</a>, unzip it and copy the &quot;Upload&quot; directory to the &quot;Sample\public&quot; directory. Under the &quot;Upload&quot; folder, there is a file &quot;SaveToFile.jsp&quot;. This is the backend page that accepts the uploaded data. Then move the &quot;WEB-INF&quot; directory from &quot;Upload&quot; to the &quot;Sample\public&quot; directory. Tomcat loads the libraries of the page only from the &quot;WEB-INF&quot; directory at the root of the web application.</p>
 </li>
 <li><p>Set the upload URL. In <code>{path}\Sample\src\environments\environment.tsx</code>, change the <code>uploadTargetURL</code> value to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
@@ -242,7 +242,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 ### Steps:
 
 <ol>
-<li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-JSP.zip">server-side JSP code</a>, unzip it and copy the &quot;Upload&quot; directory to the &quot;Sample\public&quot; directory. Under the &quot;Upload&quot; folder, there is a file &quot;SaveToFile.jsp&quot;. This is the backend page that accepts the uploaded data. </p>
+<li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-JSP.zip">server-side JSP code</a>, unzip it and copy the &quot;Upload&quot; directory to the &quot;Sample\public&quot; directory. Under the &quot;Upload&quot; folder, there is a file &quot;SaveToFile.jsp&quot;. This is the backend page that accepts the uploaded data. Then move the &quot;WEB-INF&quot; directory from &quot;Upload&quot; to the &quot;Sample\public&quot; directory. Tomcat loads the libraries of the page only from the &quot;WEB-INF&quot; directory at the root of the web application.</p>
 </li>
 <li><p>Set the upload URL. In <code>{path}\Sample\src\environments\environment.js</code>, change the <code>uploadTargetURL</code> value to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
@@ -294,7 +294,7 @@ This article assumes that you have downloaded and unzipped this sample: <a href=
 ### Steps:
 
 <ol>
-<li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-JSP.zip">server-side JSP code</a>, unzip it and copy the &quot;Upload&quot; directory to the &quot;Sample\public&quot; directory. Under the &quot;Upload&quot; folder, there is a file &quot;SaveToFile.jsp&quot;. This is the backend page that accepts the uploaded data. </p>
+<li><p>Download the <a href="https://download2.dynamsoft.com/Samples/DWT_onlineDemo/DynamicWebTWAIN-JSP.zip">server-side JSP code</a>, unzip it and copy the &quot;Upload&quot; directory to the &quot;Sample\public&quot; directory. Under the &quot;Upload&quot; folder, there is a file &quot;SaveToFile.jsp&quot;. This is the backend page that accepts the uploaded data. Then move the &quot;WEB-INF&quot; directory from &quot;Upload&quot; to the &quot;Sample\public&quot; directory. Tomcat loads the libraries of the page only from the &quot;WEB-INF&quot; directory at the root of the web application.</p>
 </li>
 <li><p>Set the upload URL. In <code>{path}\Sample\src\environments\environment.ts</code>, change the <code>uploadTargetURL</code> value to match the actual path of the upload server you deployed. The sample passes this URL to <a href="https://www.dynamsoft.com/web-twain/docs/info/api/WebTwain_IO.html#httpupload">HTTPUpload()</a>, which accepts both absolute and relative paths.</p>
 <p> Refer to the following code snippet:</p>
