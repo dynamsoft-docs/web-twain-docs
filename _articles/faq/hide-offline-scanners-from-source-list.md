@@ -26,3 +26,5 @@ for (var i = sources.length - 1; i >= 0; i--) {
   }
 }
 ```
+
+This code only changes the `sources` array. The dialog of `SelectSource()` still shows all sources, so show the names from `sources` in your own list. To select a source with [`SelectSourceByIndex()`](/_articles/info/api/WebTwain_Acquire.md#selectsourcebyindex){:target="_blank"}, use its index in the original `GetSourceNames()` result.

@@ -54,7 +54,7 @@ Visit the GitHub site: [https://github.com/Dynamsoft/Dynamic-Web-TWAIN/releases]
 Scroll down to the **Assets** section.
 
 - For Windows, download the **.msi** installer.
-- For macOS, download the **.pkg** installer.
+- For macOS, download **DynamicWebTWAINServiceSetup.pkg**. The separate `-intel.pkg` installer is only for Intel-only TWAIN drivers. See [macOS Rosetta Discontinuation](/_articles/faq/mac-rosetta-discontinuation.md){:target="_blank"}.
 - For Linux, download either the **.rpm** or **.deb** installer, depending on your distribution.
 
 ![download_installer](/assets/imgs/download_installer_from_github.png)

@@ -14,7 +14,7 @@ last_modified: 2024-05-14 09:50:13 +0000
 
 ## How can I change the display language of all messages from English to another language?
 
-You can customize the display language in <strong>dynamsoft.webtwain.config.js</strong> by changing the values of the properties of the <strong>Dynamsoft.DWT.CustomizableDisplayInfo</strong> object.
+You can customize the display language in <strong>dynamsoft.webtwain.config.js</strong> by changing the values of the properties of the <strong>Dynamsoft.DWT.CustomizableDisplayInfo</strong> object. In this file, the object is inside a comment by default. Remove the `/*` before it and the `*/` after it, or your changes have no effect.
 
 ```javascript
 Dynamsoft.DWT.CustomizableDisplayInfo = {

@@ -20,7 +20,7 @@ When uploading images, the request fails with this CORS error.
 
 ### Cause
 
-`dwt-md5` is a built-in header Dynamic Web TWAIN uses to validate upload integrity. Because it’s non-standard, browsers send a preflight OPTIONS request to confirm the header is allowed. If your server doesn’t allow it, the upload fails.
+`dwt-md5` is a built-in header Dynamic Web TWAIN uses to validate upload integrity. It is only sent when [`IfAddMD5InUploadHeader`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#ifaddmd5inuploadheader) is `true`. The default is `false`. Because it’s non-standard, browsers send a preflight OPTIONS request to confirm the header is allowed. If your server doesn’t allow it, the upload fails.
 
 ### Solution
 
