@@ -168,10 +168,10 @@ OCR Basic and OCR Pro client-side are deprecated.
 | [ `Viewer.fitWindow()` ](/_articles/info/api/WebTwain_Viewer.md#fitwindow) | `FitWindowType` , `IfFitWindow` |
 | [ `Viewer.height` ](/_articles/info/api/WebTwain_Viewer.md#height) | `Height` |
 | [ `Viewer.ifAutoScroll` ](/_articles/info/api/WebTwain_Viewer.md#ifautoscroll) | `IfAutoScroll` |
-| [ `Viewer.on("click", callback)` ](/_articles/info/api/WebTwain_Viewer.md#click) | `RegisterEvent("OnMouseClick", callback)` |
-| [ `Viewer.on("contextmenu", callback)` ](/_articles/info/api/WebTwain_Viewer.md#contextmenu) | `RegisterEvent("OnMouseRightClick", callback)` |
-| [ `Viewer.on("dblclick", callback)` ](/_articles/info/api/WebTwain_Viewer.md#dblclick) | `RegisterEvent("OnMouseDoubleClick", callback)` |
-| [ `Viewer.on("mousemove", callback)` ](/_articles/info/api/WebTwain_Viewer.md#mousemove) | `RegisterEvent("OnMouseMove", callback)` |
+| [ `Viewer.on("click", callback)` ](/_articles/info/api/WebTwain_Viewer.md#on) | `RegisterEvent("OnMouseClick", callback)` |
+| [ `Viewer.on("contextmenu", callback)` ](/_articles/info/api/WebTwain_Viewer.md#on) | `RegisterEvent("OnMouseRightClick", callback)` |
+| [ `Viewer.on("dblclick", callback)` ](/_articles/info/api/WebTwain_Viewer.md#on) | `RegisterEvent("OnMouseDoubleClick", callback)` |
+| [ `Viewer.on("mousemove", callback)` ](/_articles/info/api/WebTwain_Viewer.md#on) | `RegisterEvent("OnMouseMove", callback)` |
 | [ `Viewer.on("pageAreaSelected", callback)` ](/_articles/info/api/WebTwain_Viewer.md#pageareaselected) | `RegisterEvent("OnImageAreaSelected", callback)` |
 | [ `Viewer.on("pageAreaUnselected", callback)` ](/_articles/info/api/WebTwain_Viewer.md#pageareaunselected) | `RegisterEvent("OnImageAreaDeSelected", callback)` |
 | [ `Viewer.pageMargin` ](/_articles/info/api/WebTwain_Viewer.md#pagemargin) | `ImageMargin` |
