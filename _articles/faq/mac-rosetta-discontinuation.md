@@ -92,4 +92,4 @@ We recommend upgrading to a Universal TWAIN driver whenever available. For scann
 
 Because this fallback installer is Intel-only, it requires Rosetta — see "Is Rosetta installed by default on macOS 27?" above for how to get it installed on macOS 27.
 
-![Intel-based-installer](/assets/imgs/intel-service-installer.png)
+![DynamicWebTWAINServiceSetup-intel.pkg in the assets of a GitHub release](/assets/imgs/intel-service-installer.png)

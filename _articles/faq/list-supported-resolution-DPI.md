@@ -34,7 +34,7 @@ DWTObject.getCapabilities(
 
 and then find the capability corresponding to the resolution. Normally, it is called ICAP_XRESOLUTION.
 
-![Capability Resolution](/assets/imgs/capability-resolution.png)
+![Console output with the details of the capability ICAP_XRESOLUTION](/assets/imgs/capability-resolution.png)
 
 - Step-2: Call the following code to get all the resolutions supported by the scanner.
 

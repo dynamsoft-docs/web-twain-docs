@@ -18,7 +18,7 @@ last_modified: 2022-06-02 15:30:49 +0000
 
 When you upload images in Dynamic Web TWAIN's buffer, you may receive the following error messages returned by the ErrorString property:
 
-![Requested-Operation](/assets/imgs/Requested-Operation.png)
+![Message box with the text "The handle is in the wrong state for the requested operation"](/assets/imgs/Requested-Operation.png)
 
 ### Cause
 
@@ -61,4 +61,4 @@ When you upload images in Dynamic Web TWAIN's buffer, you may receive the follow
 
 3. The problem may occur when you use "localhost" as the server name in the HTTP Upload method, when actually, you specified the address of your server using an IP address. In this case, please modify the server name to an available IP address in your code and then try again.
 
-    ![Default-Web-Site-Properties](/assets/imgs/Default-Web-Site-Properties.png)
+    ![Web Site tab of the IIS site properties, with the IP address and TCP port of the site](/assets/imgs/Default-Web-Site-Properties.png)

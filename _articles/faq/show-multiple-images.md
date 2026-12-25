@@ -23,4 +23,4 @@ Example:
 DWTObject.Viewer.setViewMode(2, 3);
 ```
 
-![Show multiple images](/assets/imgs/show-multiple-Images.png)
+![Viewer with six images in two columns and three rows](/assets/imgs/show-multiple-Images.png)

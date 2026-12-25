@@ -18,4 +18,4 @@ last_modified: 2022-06-10 04:40:03 +0000
 
 Example:
 
-![default sourcename](/assets/imgs/default-sourcename.png)
+![Console output of DefaultSourceName with the name of the last selected scanner](/assets/imgs/default-sourcename.png)
