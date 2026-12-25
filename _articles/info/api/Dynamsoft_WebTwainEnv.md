@@ -551,6 +551,8 @@ Dynamsoft.DWT.RegisterEvent(
     Dynamsoft_OnReady, //The typical function for initializing the environment once the resources have loaded
 );
 
+var DWTObject;
+
 function Dynamsoft_OnReady() {
     DWTObject = Dynamsoft.DWT.GetWebTwain("dwtcontrolContainer"); // Get the Dynamic Web TWAIN object that is embedded in the div with id 'dwtcontrolContainer'
 }

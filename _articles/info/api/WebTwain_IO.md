@@ -2399,7 +2399,7 @@ Convert all the images in the buffer to a `base64` PDF, and print the `base64` s
 
 ```javascript
 // Index array of all images in buffer in ascending order
-bufferIndices = Array.from({ length: DWTObject.HowManyImagesInBuffer },
+var bufferIndices = Array.from({ length: DWTObject.HowManyImagesInBuffer },
     (value, index) => index);
 
 DWTObject.ConvertToBase64(
