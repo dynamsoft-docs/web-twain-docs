@@ -66,7 +66,7 @@ If the initial LNA prompt is dismissed or blocked, you may experience one or mor
 #### **1) Browser repeatedly prompts to download the service**
 The browser asks the user to download/install the Dynamic Web TWAIN Service even though it is already installed.
 
-![DWT_installer.png](/assets/imgs/DWT_installer.png)
+![Dialog that asks the user to download and install the Dynamic Web TWAIN service](/assets/imgs/DWT_installer.png)
 
 #### **2) Initialization succeeds, but scanning / loading returns blank**
 Initialization appears successful, but scanned or loaded images are blank.
@@ -109,7 +109,7 @@ Observed behavior depends on Chromium version and Dynamic Web TWAIN (DWT) versio
   - **Apps on device** (`loopback-network`) is `Allow` (required for `localhost` / `127.0.0.1`)
   - **Local Network** (`local-network`) is `Allow` only if your app also needs private-network device access
 
-![local-network.png](/assets/imgs/local-network-access/local-network.png)
+![Site settings in the address bar with the Local network and Apps on device permissions turned on](/assets/imgs/local-network-access/local-network.png)
 
 ***2. (For Admins) Apply this setting across an enterprise***
 

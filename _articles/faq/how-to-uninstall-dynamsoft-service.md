@@ -76,7 +76,7 @@ Windows 11 versions 24H2 and 25H2 [no longer include `wmic`](https://learn.micro
 Get-CimInstance -ClassName Win32_Product -Filter "Name='Dynamsoft Service'" | Invoke-CimMethod -MethodName Uninstall
 ```
 
-![How-to-uninstall-the-Dynamsoft-Service-without MSI-installer.png](/assets/imgs/How-to-uninstall-the-Dynamsoft-Service-without MSI-installer.png)
+![Command Prompt after the wmic command removed the service with the return value 0](/assets/imgs/How-to-uninstall-the-Dynamsoft-Service-without MSI-installer.png)
 
 ### On macOS
 

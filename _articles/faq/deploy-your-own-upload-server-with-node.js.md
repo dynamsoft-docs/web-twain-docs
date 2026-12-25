@@ -36,7 +36,7 @@ Please select your frontend language:
 
 This article assumes that you have downloaded and unzipped this sample: <a href="https://download2.dynamsoft.com/Samples/DWT_OnlineDemo/DynamicWebTWAIN-JavaScript.zip">DynamicWebTWAIN-JavaScript.zip</a>. After unzipping it, the directory structure is shown in the image below.
 
-![javascript.png](/assets/imgs/javascript.png)
+![Files and folders of the DynamicWebTWAIN-JavaScript sample](/assets/imgs/javascript.png)
 
 <p>Note: The &quot;Sample&quot; directory mentioned in the steps below refers to the &quot;Sample&quot; directory shown in the image.</p>
 
@@ -79,7 +79,7 @@ Please ensure that Node.js is installed. The recommended version is v20.13.1.
 
 This article assumes that you have downloaded and unzipped this sample: <a href="https://download2.dynamsoft.com/Samples/DWT_OnlineDemo/DynamicWebTWAIN-Angular.zip">DynamicWebTWAIN-Angular.zip</a>. After unzipping it, the directory structure is shown in the image below.
 
-![angular.png](/assets/imgs/angular.png)
+![Files and folders of the DynamicWebTWAIN-Angular sample](/assets/imgs/angular.png)
 
 <p>Note: The &quot;Sample&quot; directory mentioned in the steps below refers to the &quot;Sample&quot; directory shown in the image.</p>
 
@@ -133,7 +133,7 @@ Please ensure that Node.js v22.12.0 or later is installed.
 
 This article assumes that you have downloaded and unzipped this sample: <a href="https://download2.dynamsoft.com/Samples/DWT_OnlineDemo/DynamicWebTWAIN-React-JavaScript.zip">DynamicWebTWAIN-React-JavaScript.zip</a>. After unzipping it, the directory structure is shown in the image below.
 
-![react.png](/assets/imgs/react.png)
+![Files and folders of the DynamicWebTWAIN-React-JavaScript sample](/assets/imgs/react.png)
 
 <p>Note: The &quot;Sample&quot; directory mentioned in the steps below refers to the &quot;Sample&quot; directory shown in the image.</p>
 
@@ -187,7 +187,7 @@ Please ensure that Node.js v22.12.0 or later is installed.
 
 This article assumes that you have downloaded and unzipped this sample: <a href="https://download2.dynamsoft.com/Samples/DWT_OnlineDemo/DynamicWebTWAIN-React-TypeScript.zip">DynamicWebTWAIN-React-TypeScript.zip</a>. After unzipping it, the directory structure is shown in the image below.
 
-![react-typescript.png](/assets/imgs/react-typescript.png)
+![Files and folders of the DynamicWebTWAIN-React-TypeScript sample](/assets/imgs/react-typescript.png)
 
 <p>Note: The &quot;Sample&quot; directory mentioned in the steps below refers to the &quot;Sample&quot; directory shown in the image.</p>
 
@@ -241,7 +241,7 @@ Please ensure that Node.js is installed. The recommended version is v20.13.1.
 
 This article assumes that you have downloaded and unzipped this sample: <a href="https://download2.dynamsoft.com/Samples/DWT_OnlineDemo/DynamicWebTWAIN-Vue-JavaScript.zip">DynamicWebTWAIN-Vue-JavaScript.zip</a>. After unzipping it, the directory structure is shown in the image below.
 
-![vue.png](/assets/imgs/vue.png)
+![Files and folders of the DynamicWebTWAIN-Vue-JavaScript sample](/assets/imgs/vue.png)
 
 <p>Note: The &quot;Sample&quot; directory mentioned in the steps below refers to the &quot;Sample&quot; directory shown in the image.</p>
 
@@ -295,7 +295,7 @@ Please ensure that Node.js is installed. The recommended version is v20.13.1.
 
 This article assumes that you have downloaded and unzipped this sample: <a href="https://download2.dynamsoft.com/Samples/DWT_OnlineDemo/DynamicWebTWAIN-Vue-TypeScript.zip">DynamicWebTWAIN-Vue-TypeScript.zip</a>. After unzipping it, the directory structure is shown in the image below.
 
-![vue-typescript.png](/assets/imgs/vue-typescript.png)
+![Files and folders of the DynamicWebTWAIN-Vue-TypeScript sample](/assets/imgs/vue-typescript.png)
 
 <p>Note: The &quot;Sample&quot; directory mentioned in the steps below refers to the &quot;Sample&quot; directory shown in the image.</p>
 

@@ -57,7 +57,7 @@ buttons: {
 
 You can see the print icon is hidden in the image below.
 
-![image](/assets/imgs/hideicon.png)
+![Image editor without the print icon in the toolbar](/assets/imgs/hideicon.png)
 
 ### Can I specify where and how big the Editor is?
 
@@ -80,7 +80,7 @@ innerBorder: '',
 background: "rgb(255, 255, 255)",
 ```
 
-![image](/assets/imgs/colorchange.png)
+![Image editor with a green border and a white background](/assets/imgs/colorchange.png)
 
 Complete code is as below.
 
