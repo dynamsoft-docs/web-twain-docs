@@ -193,7 +193,7 @@ Using the Rotate clockwise and Rotate counter-clockwise buttons, rotate the imag
 
 - Rotating the converted image once using the Rotate clockwise button:
 
-![HelloWorldEditCW button](/assets/imgs/HelloWorldEditRotateCW.png)
+![Hello World Edit sample with previously binarized image rotated clockwise](/assets/imgs/HelloWorldEditRotateCW.png)
 
 - Rotating the converted image once using the Rotate counter-clockwise button:
 

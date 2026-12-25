@@ -124,7 +124,7 @@ Links to API Reference:
 
 ### Open the Application in Your Browser
 
-![HelloWorld-Scan-1](/assets/imgs/HelloWorldScanSetting1.png)
+![Hello World page with the scan and upload buttons and an empty viewer](/assets/imgs/HelloWorldScanSetting1.png)
 
 ### Press the Scan button
 
@@ -134,7 +134,7 @@ The scan should proceed directly after you select your scanner, without displayi
 
 You should receive a grayscale image at 150 ppi:
 
-![HelloWorld-Scan-2](/assets/imgs/HelloWorldScanSetting2.png)
+![Hello World page with a scanned grayscale image in the viewer](/assets/imgs/HelloWorldScanSetting2.png)
 
 # Previous Articles
 
