@@ -34,7 +34,8 @@ Try uploading to the same domain or update the server-side configuration to allo
 <system.webServer>
     <httpProtocol>
             <customHeaders>
-            <add name="Access-Control-Allow-Origin" value="*" />
+            <!-- The origin of the page that uploads or downloads. Browsers reject "*" for requests with credentials. -->
+            <add name="Access-Control-Allow-Origin" value="https://app.example.com" />
             <add name="Access-Control-Allow-Methods" value="OPTIONS, POST, GET, PUT" />
             <add name="Access-Control-Allow-Headers" value="x-requested-with" />
             <add name="Access-Control-Allow-Credentials" value="true" />

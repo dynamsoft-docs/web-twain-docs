@@ -30,7 +30,8 @@ Allow the `dwt-md5` header in your server’s CORS configuration. For IIS, add:
 <system.webServer>
     <httpProtocol>
         <customHeaders>
-            <add name="Access-Control-Allow-Origin" value="*" />
+            <!-- The origin of the page that uploads. Browsers reject "*" for requests with credentials. -->
+            <add name="Access-Control-Allow-Origin" value="https://app.example.com" />
             <add name="Access-Control-Allow-Methods" value="OPTIONS, POST, GET, PUT" />
             <add name="Access-Control-Allow-Headers" value="x-requested-with, dwt-md5" />
             <add name="Access-Control-Allow-Credentials" value="true" />
