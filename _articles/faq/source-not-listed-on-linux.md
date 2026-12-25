@@ -38,7 +38,8 @@ Please follow the steps below to reinstall Dynamic Web TWAIN Service:
 1. Run the following commands
 ``` shell
 su
-usermod -aG wheel XXX # XXX is the current username
+# XXX is the current username. On Debian and Ubuntu, use the group sudo in place of wheel
+usermod -aG wheel XXX
 ```
 
 2. Restart the terminal under current user
@@ -46,7 +47,7 @@ usermod -aG wheel XXX # XXX is the current username
 3. Run the following command
 ``` shell
 sudo rpm -i DynamicWebTWAINServiceSetup.rpm
-OR
+# or
 sudo dpkg -i DynamicWebTWAINServiceSetup.deb
 ```
 
@@ -58,7 +59,7 @@ ps aux | grep dynamsoft
 ```
 2. Does the below command list out the source?
 ``` shell
-bash /opt/dynamsoft/DynamicWebTWAINService/DynamsoftScanning list
+"/opt/dynamsoft/Dynamic Web TWAIN Service 19/DynamsoftScanning" list
 ```
 3. Please check the logs here: /var/log/syslog
 
@@ -71,7 +72,8 @@ Please follow the steps below to reinstall Dynamsoft Service:
 1. Run the following commands
 ``` shell
 su
-usermod -aG wheel XXX # XXX is the current username
+# XXX is the current username. On Debian and Ubuntu, use the group sudo in place of wheel
+usermod -aG wheel XXX
 ```
 
 2. Restart the terminal under current user
@@ -79,7 +81,7 @@ usermod -aG wheel XXX # XXX is the current username
 3. Run the following command
 ``` shell
 sudo rpm -i DynamsoftServiceSetup.rpm
-OR
+# or
 sudo dpkg -i DynamsoftServiceSetup.deb
 ```
 
@@ -91,7 +93,7 @@ ps aux | grep dynamsoft
 ```
 2. Does the below command list out the source?
 ``` shell
-bash /opt/dynamsoft/DynamsoftService/DynamsoftScanning list
+/opt/dynamsoft/DynamsoftService/DynamsoftScanning list
 ```
 3. Please check the logs here: /var/log/syslog
 

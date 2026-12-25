@@ -40,10 +40,11 @@ msiexec /i "/path/to/DynamicWebTWAINServiceSetup.msi" /qn
 ```shell
 # Install
 sudo installer -pkg /path/to/DynamicWebTWAINServiceSetup.pkg -target /Applications
+# For v19.0 and v19.1, use /Library/LaunchAgents in place of ~/Library/LaunchAgents
 # Stop service
-sudo launchctl unload /Library/LaunchAgents/com.dynamsoft.dynamicwebtwainservicex64.plist
+launchctl unload ~/Library/LaunchAgents/com.dynamsoft.dynamicwebtwainservicex64.plist
 # Start service
-launchctl load /Library/LaunchAgents/com.dynamsoft.dynamicwebtwainservicex64.plist
+launchctl load ~/Library/LaunchAgents/com.dynamsoft.dynamicwebtwainservicex64.plist
 
 ```
 
@@ -74,7 +75,7 @@ msiexec /i "/path/to/DynamsoftServiceSetup.msi" /qn
 # Install
 sudo installer -pkg /path/to/DynamsoftServiceSetup.pkg -target /Applications
 # Stop service
-sudo launchctl unload /Library/LaunchAgents/com.dynamsoft.dynamsoftservicex64.plist
+launchctl unload /Library/LaunchAgents/com.dynamsoft.dynamsoftservicex64.plist
 # Start service
 launchctl load /Library/LaunchAgents/com.dynamsoft.dynamsoftservicex64.plist
 

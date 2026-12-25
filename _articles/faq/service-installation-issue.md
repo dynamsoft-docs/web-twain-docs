@@ -35,7 +35,7 @@ C:\Users\owen_thinkpad_t480s\AppData\Local\Temp, because this path can't be foun
 
 ### Resolution
 
-Run 'Command Prompt' as administrator, go to C:\WINDOWS\system32, then execute the following line to uninstall it:
+Run 'Command Prompt' as administrator, go to C:\WINDOWS\system32, then execute the line for your version to uninstall it:
 
 ``` shell
 wmic product where name="Dynamsoft Service" call uninstall /nointeractive
@@ -45,6 +45,13 @@ wmic product where name="Dynamic Web TWAIN Service" call uninstall /nointeractiv
 ```
 
 ![Command Prompt after the wmic command removed the service with the return value 0](/assets/imgs/How-to-uninstall-the-Dynamsoft-Service-without MSI-installer.png)
+
+> [!NOTE]
+> Windows 11 versions 24H2 and 25H2 [no longer include `wmic`](https://learn.microsoft.com/en-us/windows/win32/wmisdk/wmic). On these versions, run PowerShell as administrator and execute the following command. For versions below 19.0, use the name `Dynamsoft Service`.
+>
+> ```powershell
+> Get-CimInstance Win32_Product -Filter "Name='Dynamic Web TWAIN Service'" | Invoke-CimMethod -MethodName Uninstall
+> ```
 
 and then run the following command to install Dynamic Web TWAIN Service.
 
