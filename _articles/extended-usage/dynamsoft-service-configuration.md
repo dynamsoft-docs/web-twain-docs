@@ -37,7 +37,7 @@ On **Linux**, instead of double clicking, the downloaded installer needs to be r
   sudo rpm -ivh DynamicWebTWAINServiceSetup.rpm
   ```
 
-Once the installation is done, the users can click the orange sentence 'click here to verify completion' or refresh the page to start using Dynamic Web TWAIN.
+Once the installation is done, the users can click the **Verify** button or refresh the page to start using Dynamic Web TWAIN. On Linux, the dialog asks the users to restart the browser.
 
 ![Prompt after the download, with the link to verify completion of the installation](/assets/imgs/Initialization-2.png)
 
