@@ -129,10 +129,20 @@ To keep the settings in your own database or in the browser instead of a local f
 
 ```javascript
 // Save, after the scanner's UI is closed
-localStorage.setItem("scanProfile", DWTObject.GetCustomDSDataEx());
+const data = DWTObject.GetCustomDSDataEx();
+if (!data) {
+    throw new Error("Failed to get the settings: " + DWTObject.ErrorString);
+}
+localStorage.setItem("scanProfile", data);
 
 // Load, before calling AcquireImageAsync()
-DWTObject.SetCustomDSDataEx(localStorage.getItem("scanProfile"));
+const savedData = localStorage.getItem("scanProfile");
+if (!savedData) {
+    throw new Error("No saved settings were found. Set up the scanner first.");
+}
+if (!DWTObject.SetCustomDSDataEx(savedData)) {
+    throw new Error("Failed to load the settings: " + DWTObject.ErrorString);
+}
 ```
 
 To try this approach on Windows, see the [Setting Custom Scanning Data demo](https://demo.dynamsoft.com/web-twain/custom-data){:target="_blank"}.
