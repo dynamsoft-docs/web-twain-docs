@@ -19,7 +19,7 @@ On a desktop, when new users access a web page using Dynamic Web TWAIN SDK for t
 
 The prompt comes up when you try to [create a WebTwain instance](/_articles/extended-usage/advanced-initialization.md#instantiating-webtwain-without-onwebtwainready).
 
-![Initialization](/assets/imgs/Initialization-1.png)
+![Prompt to download and install the Dynamic Web TWAIN Service, with a Download button](/assets/imgs/Initialization-1.png)
 
 On **Windows and macOS**, double click the downloaded installer to install the service. 
 
@@ -39,7 +39,7 @@ On **Linux**, instead of double clicking, the downloaded installer needs to be r
 
 Once the installation is done, the users can click the orange sentence 'click here to verify completion' or refresh the page to start using Dynamic Web TWAIN.
 
-![Initialization](/assets/imgs/Initialization-2.png)
+![Prompt after the download, with the link to verify completion of the installation](/assets/imgs/Initialization-2.png)
 
 ### Download Links for the Service Installers
 
@@ -87,7 +87,7 @@ For security purposes, you may want the Dynamic Web TWAIN Service to only respon
 
 By default, the `Access-Control-Allow-Origin` setting is not configured in the ini file. This means that the Dynamic Web TWAIN Service can respond to requests from any origin.
 
-You can set multiple origins by using commas as the separator, and `http://` or `https://` needs to be specified before each origin. If there is a port for the origin, please remember to specify it. If not specified, the default port is 80.
+You can set multiple origins by using commas as the separator, and `http://` or `https://` needs to be specified before each origin. If there is a port for the origin, please remember to specify it. If not specified, the default port is 80 for `http://` and 443 for `https://`.
 
 Any origin:
 
@@ -107,15 +107,15 @@ Multiple origins:
 Access-Control-Allow-Origin=http://192.168.8.212, http://192.168.8.126:8033, https://www.dynamsoft.com
 ```
 
-![Access-Control-Allow-Origin](/assets/imgs/Access-Control-Allow-Origin.png)
+![DSConfiguration.ini file with an Access-Control-Allow-Origin line that lists three origins](/assets/imgs/Access-Control-Allow-Origin.png)
 
 After configuring the origins in the `DSConfiguration.ini` file, please set [`IfCheckCORS`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#ifcheckcors) to `true` in `dynamsoft.webtwain.config.js`. 
 
 When a request comes from a different origin, a CORS error message will be displayed, both in a pop-up and in the console.
 
-  ![CORS-error-popup](/assets/imgs/CORS-error-popup.png)
+  ![Pop-up with the CORS error message](/assets/imgs/CORS-error-popup.png)
 
-  ![CORS-error-console](/assets/imgs/CORS-error-console.png)
+  ![CORS error message in the browser console](/assets/imgs/CORS-error-console.png)
 
 
 ## Web Setup
@@ -133,11 +133,11 @@ Screenshots:
 
 * Default:
 
-   ![home](/assets/imgs/service-web-setup/home.jpg)
+   ![Web setup page with the service status on the left and the Local Access tab on the right](/assets/imgs/service-web-setup/home.jpg)
 
 * External Access Tab:
 
-   ![external access setup](/assets/imgs/service-web-setup/external-access-setup.jpg)
+   ![External Access tab of the web setup page](/assets/imgs/service-web-setup/external-access-setup.jpg)
 
 On the left of the page, you can check the service's status and update the [`LogLevel`](/_articles/info/api/WebTwain_Util.md#loglevel).
 
