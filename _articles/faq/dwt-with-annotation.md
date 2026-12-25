@@ -72,6 +72,8 @@ Define the following elements:
 
 ### 3.1 Initialize Dynamsoft Document Viewer
 
+This code uses `await`, so run the code of sections 3.1 to 3.3 inside an `async` function. Move the `let` declarations of `editViewer`, `ddvDoc`, and `DWObject` out of that function, because the functions in section 4 use them. See the [complete code](#review-the-complete-code).
+
 ```javascript
 // Dynamsoft Document Viewer
 // Public trial license which is valid for 24 hours
