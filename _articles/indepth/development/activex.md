@@ -9,6 +9,8 @@ description: Dynamic Web TWAIN SDK Documentation About ActiveX Page
 
 # About ActiveX
 
+> ActiveX support was removed starting in Dynamic Web TWAIN v19. This article is archived for customers running versions earlier than 19. For supported browsers in v19 and later, please migrate to the HTML5 edition.
+
 <span style="background-color:#f9f2f4; color:#c7254e">April 21, 2022: Microsoft is retiring Internet Explorer 11 on June 15, 2022. To support Dynamic Web TWAIN ActiveX, please refer to [this article](/_articles/faq/activeX-in-Edge-IE-mode.md){:target="_blank"} to configure IE mode in Edge.</span>
 
 **ActiveX** is a software framework created by Microsoft and widely used in Internet Explorer (IE). However, Microsoft has announced plans to end support for older browsers completely and has now deprecated this technology.
