@@ -11,7 +11,7 @@ description: Dynamic Web TWAIN SDK Documentation API Reference RESTful API
 
 # RESTful API
 
-This is the comprehensive reference for the Dynamic Web TWAIN RESTful API. By default, all APIs use the root URL [`https://127.0.0.1:18623/api`](https://127.0.0.1:18623/api) set by the Dynamic Web TWAIN Service. (You can also use [`http://127.0.0.1:18622/api`](http://127.0.0.1:18622/api).) Read about how to alter the address along with a developer walkthrough in our [user guide](/_articles/extended-usage/restful-api.md).
+This is the comprehensive reference for the Dynamic Web TWAIN RESTful API. By default, all APIs use the root URL [`https://127.0.0.1:18623/api`](https://127.0.0.1:18623/api) set by the Dynamic Web TWAIN Service. (You can also use [`http://127.0.0.1:18622/api`](http://127.0.0.1:18622/api).) To change the address, see [Configuring the Dynamic Web TWAIN Service](/_articles/extended-usage/dynamsoft-service-configuration.md#ip-and-ports). For tutorials, see our [user guide](/_articles/extended-usage/restful-api.md).
 
 [**Authentication**](#authentication)
 
@@ -1760,7 +1760,7 @@ Get pages of a document stored in the working directory of the Dynamic Web TWAIN
 |---|---|---|---|---|---|
 |`documentuid`|path|`string`| yes |none|The UID of the document.|
 |`type`|query|`string`| no | - `image/jpeg`: JPEG<br/> - `image/png`: PNG<br/> - `image/tiff`: TIFF<br/> - `application/pdf`: PDF |Default value `application/pdf` - output mime type.|
-|`quality`|query|`integer(int32)`| no | - 0 <= `quality` <= 100 if `compression` is `6`<br/> - Empty if `compression` is not `6` |Default value `80` - compression from 0 to 100, higher is more compression. This is only valid for the PDF `jpeg/jpeg2000` compression method.|
+|`quality`|query|`integer(int32)`| no | - 1 <= `quality` <= 100 if `compression` is `6`<br/> - Empty if `compression` is not `6` |Default value `80` - compression from 1 to 100, higher is more compression. This is only valid for the PDF `jpeg/jpeg2000` compression method.|
 |`pages`|query|`string`| no | - Comma-separated integers: page indices<br/> - Comma-separated UIDs: page UIDs |Default value `''` - comma-separated page identifiers - either indices or `uid`, e.g. `pages=5,2,1` if using indices. If no pages are specified and the output `type` is either `image/png` or `image/jpeg`, only return the first page; if `type` is `image/tiff` or `application/pdf`, return all pages in the document.|
 |`author`|query|`string`| no | none |Default value `''` - author name.|
 |`compression`|query|`integer(int32)`| no | - `0`: `PDF_AUTO`<br/> - `2`: `PDF_FAX4`<br/> - `3`: `PDF_LZW`<br/> - `5`: `PDF_JPEG`<br/> - `6`: `PDF_JP2000`<br/> - `7`: `PDF_JBIG2`<br/> - `0`: `TIFF_AUTO`<br/> - `1`: `TIFF_NONE`<br/> - `2`: `TIFF_RLE`<br/> - `3`: `TIFF_FAX3`<br/> - `3`: `TIFF_T4`<br/> - `4`: `TIFF_FAX4`<br/> - `4`: `TIFF_T6`<br/> - `5`: `TIFF_LZW`<br/> - `7`: `TIFF_JPEG`<br/> - `32773`: `TIFF_PACKBITS` |Default value `0` - compression type for `PDF` and `TIFF`. The default value `0` corresponds to auto-compression. See the enumerations for [`TIFF`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_tiffcompressiontype) and [`PDF`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_pdfcompressiontype) for valid compression methods.|
