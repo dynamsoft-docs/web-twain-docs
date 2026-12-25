@@ -259,7 +259,7 @@ function Upload(){
     editViewer.currentDocument.saveToPdf(pdfSettings).then(function(blob){
         let fileName = "WebTWAINImage.pdf";
         DWObject.httpUploadBlob(
-            "https://demo.dynamsoft.com/sample-uploads/",
+            "https://demo.dynamsoft.com/sample-uploads/", // Dynamsoft demo server. Replace the URL with yours.
             blob,
             fileName
         ).then(function () {
@@ -390,7 +390,7 @@ function Upload(){
     editViewer.currentDocument.saveToPdf(pdfSettings).then(function(blob){
         let fileName = "WebTWAINImage.pdf";
         DWObject.httpUploadBlob(
-            "https://demo.dynamsoft.com/sample-uploads/",
+            "https://demo.dynamsoft.com/sample-uploads/", // Dynamsoft demo server. Replace the URL with yours.
             blob,
             fileName
         ).then(function () {
