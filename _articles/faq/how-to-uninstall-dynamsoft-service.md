@@ -35,14 +35,22 @@ Run 'Command Prompt' as **administrator**, go to C:\WINDOWS\system32, then execu
 wmic product where name="Dynamic Web TWAIN Service" call uninstall /nointeractive
 ```
 
+Windows 11 versions 24H2 and 25H2 [no longer include `wmic`](https://learn.microsoft.com/en-us/windows/win32/wmisdk/wmic). On these versions, run the following line in Windows PowerShell as **administrator** instead:
+
+``` powershell
+Get-CimInstance -ClassName Win32_Product -Filter "Name='Dynamic Web TWAIN Service'" | Invoke-CimMethod -MethodName Uninstall
+```
+
 ### On macOS
 
-* Run the file `Uninstall.pkg` . The file can be found in `Go > Applications > Dynamsoft > Dynamic Web TWAIN Service {version number}`
-* Remove the folder `Go > Applications > Dynamsoft > Dynamic Web TWAIN Service {version number}`
+* Run the file `Uninstall.pkg` . The file can be found in the following folder:
+  * v19.2 and later: `/Users/{username}/Applications/Dynamsoft/Dynamic Web TWAIN Service {version number}`
+  * v19.0-19.1: `/Applications/Dynamsoft/Dynamic Web TWAIN Service {version number}`
+* Remove that folder
 
 ### On Linux
 
-* Run the file `uninstall.sh` . The file can be found in `/opt/dynamsoft/Dynamic Web TWAIN Service {version number}`
+* Run the file `uninstall` as root. The file can be found in `/opt/dynamsoft/Dynamic Web TWAIN Service {version number}`
 * Remove the folder `/opt/dynamsoft/Dynamic Web TWAIN Service {version number}`
 
 <div class="multi-panel-end"></div>
@@ -62,6 +70,12 @@ Run 'Command Prompt' as **administrator**, go to C:\WINDOWS\system32, then execu
 wmic product where name="Dynamsoft Service" call uninstall /nointeractive
 ```
 
+Windows 11 versions 24H2 and 25H2 [no longer include `wmic`](https://learn.microsoft.com/en-us/windows/win32/wmisdk/wmic). On these versions, run the following line in Windows PowerShell as **administrator** instead:
+
+``` powershell
+Get-CimInstance -ClassName Win32_Product -Filter "Name='Dynamsoft Service'" | Invoke-CimMethod -MethodName Uninstall
+```
+
 ![How-to-uninstall-the-Dynamsoft-Service-without MSI-installer.png](/assets/imgs/How-to-uninstall-the-Dynamsoft-Service-without MSI-installer.png)
 
 ### On macOS
@@ -71,7 +85,7 @@ wmic product where name="Dynamsoft Service" call uninstall /nointeractive
 
 ### On Linux
 
-* Run the file `uninstall.sh` . The file can be found in `/opt/dynamsoft/DynamsoftService`
+* Run the file `uninstall` as root. The file can be found in `/opt/dynamsoft/DynamsoftService`
 * Remove the folder `/opt/dynamsoft/DynamsoftService`
 
 <div class="multi-panel-end"></div>
