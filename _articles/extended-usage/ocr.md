@@ -223,11 +223,13 @@ After recognition, we can save the OCR results and images as a PDF file. It will
 > The PDF/A configuration uses the PDF add-on. Include `Resources/addon/dynamsoft.webtwain.addon.pdf.js` (not needed if you use the npm package), or skip the `Write.Setup()` call if you do not need PDF/A.
 
 ```js
-let indicesOfAll = DWTObject.SelectAllImages();
-DWTObject.Addon.PDF.Write.Setup({
-  pdfaVersion: "pdf/a-3b"
-});
-await DWTObject.Addon.OCRConnector.SaveToPath(indicesOfAll,Dynamsoft.DWT.EnumDWT_OCRConnectorOutputFormat.PDF_WITH_EXTRA_TEXTLAYER,"output.pdf");
+async function SaveAsPDF(){
+  let indicesOfAll = DWTObject.SelectAllImages();
+  DWTObject.Addon.PDF.Write.Setup({
+    pdfaVersion: "pdf/a-3b"
+  });
+  await DWTObject.Addon.OCRConnector.SaveToPath(indicesOfAll,Dynamsoft.DWT.EnumDWT_OCRConnectorOutputFormat.PDF_WITH_EXTRA_TEXTLAYER,"output.pdf");
+}
 ```
 
 APIs used:
