@@ -23,6 +23,8 @@ You are scanning in multiple documents with a blank page separating them and wou
 In order to do this we will scan in all the sheets, then use [IsBlankImageAsync](/_articles/info/api/WebTwain_Buffer.md#isblankimageasync){:target="_blank"} (available since v18.4 on Windows, v19.2 on macOS/Linux) to detect whether or not it is blank. If the sheet is blank we will then remove it from the buffer and save the previous set of sheets. In order to accomplish this task we are going to use the event OnPostAllTransfers, which fires after all scans are complete in order to check whether or not any pages are blank.
 
 ```javascript
+var DWTObject;
+
 function Dynamsoft_OnReady() { 
     DWTObject = Dynamsoft.DWT.GetWebTwain('dwtcontrolContainer'); // Get the Dynamic Web TWAIN object that is embedded in the div with id 'dwtcontrolContainer' 
     if (DWTObject) { 
@@ -105,7 +107,7 @@ async function CheckBlankPage() { //Function for checking a blank page, called w
 }
 ```
 
-If your application is having a hard time detecting blank pages accurately (e.g. non-blank spots around the edges, or coloured pages), you can tune `IsBlankImageAsync()`'s sensitivity via its `minBlockHeight`/`maxBlockHeight` options (the expected pixel height of a block of text/content — default 20/30):
+If your application is having a hard time detecting blank pages accurately (e.g. non-blank spots around the edges, or colored pages), you can tune `IsBlankImageAsync()`'s sensitivity via its `minBlockHeight`/`maxBlockHeight` options (the expected pixel height of a block of text/content — default 20/30):
 
 ```javascript
 var isBlank = await DWTObject.IsBlankImageAsync(i, { minBlockHeight: 10, maxBlockHeight: 40 });

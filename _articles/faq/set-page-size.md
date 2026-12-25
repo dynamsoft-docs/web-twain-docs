@@ -19,14 +19,16 @@ Or you can leverage the negotiation capabilities functionality by following the 
 
 1. Ask for the supported sizes of your device.
 ```javascript
+DWTObject.OpenSource();
 DWTObject.getCapabilities(
   function (result) {
+    var sizes;
     for (var i = 0; i < result.length; i++) {
       if (
         result[i].capability.value ===
         Dynamsoft.DWT.EnumDWT_Cap.ICAP_SUPPORTEDSIZES
       )
-        sizes = result[i].values;
+        sizes = result[i].enums || result[i].values; // Read "enums", or "values" if "enums" is not there
     }
     console.log(sizes);
   },
