@@ -1688,7 +1688,7 @@ var CurrentPath = CurrentPathName.substring(0, CurrentPathName.lastIndexOf("/") 
 var strActionPage = CurrentPath + "SaveToFile.aspx";
 
 DWTObject.IfSSL = false; // Set whether SSL is used
-DWTObject.HTTPPort = location.port == "" ? 100 : location.port;
+DWTObject.HTTPPort = location.port == "" ? 80 : location.port;
 
 var Digital = new Date();
 var uploadfilename = Digital.getMilliseconds();

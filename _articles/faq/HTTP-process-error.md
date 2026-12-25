@@ -33,7 +33,8 @@ When attempting to upload images using any of the HTTPUpload\*\*\* methods the u
 
     ```javascript
     var strHTTPServer = location.hostname;
-    DWTObject.HTTPPort = location.port == "" ? 80 : location.port;
+    DWTObject.IfSSL = location.protocol == "https:";
+    DWTObject.HTTPPort = location.port == "" ? (DWTObject.IfSSL ? 443 : 80) : Number(location.port);
     ```
 
     - If you have set [IfSSL](/_articles/info/api/WebTwain_IO.md#ifssl) to true, you must set a secure port for the HTTPPort property. For example,

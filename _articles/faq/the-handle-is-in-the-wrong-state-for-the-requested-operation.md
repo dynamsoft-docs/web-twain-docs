@@ -36,14 +36,14 @@ When you upload images in Dynamic Web TWAIN's buffer, you may receive the follow
     2. Go to "C:\Inetpub\AdminScripts" by typing: cd C:\Inetpub\AdminScripts
     3. To view the max request entity allowed:
    cscript adsutil.vbs get w3svc/AspMaxRequestEntityAllowed
+    4. To set the max request entity allowed property:
+    cscript adsutil.vbs set w3svc/AspMaxRequestEntityAllowed 1000000 (You can change the value by yourself.)
 
-    If you are using IIS:
+    If you are using IIS 7:
 
     1. Start -> Run , type "InetMgr" to open IIS 7 Manager
     2. {Your WebSite}->Feature View->ASP->Limit Properties
     3. Set "Maximum Requesting Entity Body Limit" to a bigger value like "1000000"
-    To set the max request entity allowed property:
-    cscript adsutil.vbs set w3svc/AspMaxRequestEntityAllowed 1000000 (You can change the value by yourself.)
 
     If you are using ASP.NET, you can change the value at the following line in the "Web.Config" file.
 
@@ -52,9 +52,10 @@ When you upload images in Dynamic Web TWAIN's buffer, you may receive the follow
     <!-- You can change the value by yourself. -->
     ```
 
-    If you are using PHP, you can change the value at the following line in the php.ini file.
+    If you are using PHP, you can change the values at the following lines in the php.ini file. `post_max_size` must be larger than `upload_max_filesize`.
     ```ini
-    upload_max_filesize = 2M ; You can change the value by yourself.
+    upload_max_filesize = 50M ; You can change the value by yourself.
+    post_max_size = 60M
     ```
     
 2. Please set the port number of the HTTP server in your code. You can use the [HTTPPort](/_articles/info/api/WebTwain_IO.md#httpport) property to set the port number.
