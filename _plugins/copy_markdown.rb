@@ -18,7 +18,7 @@
 # The original YAML front matter is preserved, plus one "url:" field with the
 # address of the web page the copy comes from. Links inside inline HTML
 # (<a href="...">) and image/asset links are intentionally left untouched.
-# The copies are also listed in sitemap-md.xml, next to sitemap.xml.
+# The template sitemap-md.xml at the site root lists the copies.
 #
 # The snapshot is taken in :pre_render (where the resolved Markdown still
 # exists) and written to disk only in :site :post_write, after Jekyll has
@@ -186,34 +186,21 @@ module CopyMarkdownForLlm
     "#{front_matter[0...closing]}url: #{page_url(site, item)}#{newline}#{front_matter[closing..]}#{content}"
   end
 
-  # Root-relative path of the .md copy (mirrors the .html page URL), or nil.
-  def md_path(item)
+  # Filesystem path of the .md copy inside site.dest (mirrors the .html page URL).
+  def dest_path(site, item)
     url = item.url.to_s
-    if url =~ /\.html\z/i
-      url.sub(/\.html\z/i, '') + '.md'
-    elsif url.end_with?('/')
-      # A page whose basename is "index" is served from its directory
-      # ("/parameters/" rather than "/parameters/index.html"), so its copy is
-      # that directory's index.md — matching the rewrite in to_full_md.
-      "#{url}index.md"
-    end
-  end
+    relative =
+      if url =~ /\.html\z/i
+        url.sub(/\.html\z/i, '') + '.md'
+      elsif url.end_with?('/')
+        # A page whose basename is "index" is served from its directory
+        # ("/parameters/" rather than "/parameters/index.html"), so its copy is
+        # that directory's index.md — matching the rewrite in to_full_md.
+        "#{url}index.md"
+      end
+    return nil unless relative
 
-  # sitemap-md.xml is the built sitemap.xml with each page address replaced by
-  # the address of its .md copy, so both always follow the same exclusion rules
-  # (sitemap.xml comes from Docs-Template-Repo). Pages without a copy are dropped.
-  def write_sitemap(site, md_urls)
-    source = File.join(site.dest, 'sitemap.xml')
-    unless File.exist?(source)
-      Jekyll.logger.warn('CopyMarkdown:', 'no sitemap.xml, so sitemap-md.xml was not written')
-      return
-    end
-
-    xml = File.binread(source).force_encoding('UTF-8').gsub(%r{<url>.*?</url>\s*}m) do |entry|
-      md_url = md_urls[entry[%r{<loc>(.*?)</loc>}m, 1]]
-      md_url ? entry.sub(%r{<loc>.*?</loc>}m) { "<loc>#{md_url}</loc>" } : ''
-    end
-    File.binwrite(File.join(site.dest, 'sitemap-md.xml'), xml)
+    File.join(site.dest, relative.sub(%r{\A/+}, ''))
   end
 
   def buffer_key(item)
@@ -247,25 +234,16 @@ Jekyll::Hooks.register :site, :post_write do |site|
   items = site.pages.dup
   site.collections.each_value { |collection| items.concat(collection.docs) }
 
-  full_base, = CopyMarkdownForLlm.link_bases(site)
-  md_urls = {} # sitemap.xml <loc> => address of the .md copy
-
   items.each do |item|
     next unless CopyMarkdownForLlm.process?(site, item)
 
     content = CopyMarkdownForLlm::BUFFER.delete(CopyMarkdownForLlm.buffer_key(item))
     next unless content
 
-    md_path = CopyMarkdownForLlm.md_path(item)
-    next unless md_path
+    path = CopyMarkdownForLlm.dest_path(site, item)
+    next unless path
 
-    path = File.join(site.dest, md_path.sub(%r{\A/+}, ''))
     FileUtils.mkdir_p(File.dirname(path))
     File.binwrite(path, content)
-
-    loc = CopyMarkdownForLlm.page_url(site, item).encode(xml: :text)
-    md_urls[loc] = "#{full_base}#{md_path}".encode(xml: :text)
   end
-
-  CopyMarkdownForLlm.write_sitemap(site, md_urls)
 end
