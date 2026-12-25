@@ -55,15 +55,17 @@ Dynamsoft.DWT.CustomizableDisplayInfo = {
 
   customProgressText: {
     // html5 event
-    upload: "uploading...",
+    upload: "Uploading...",
     download: "Downloading...",
     load: "Loading...",
-    decode: "Decoding...",
-    decodeTIFF: "Decoding tiff...",
-    decodePDF: "Decoding pdf...",
-    encode: "Encoding...",
-    encodeTIFF: "Encoding tiff...",
-    encodePDF: "Encoding pdf...",
+    decode: "Processing...",
+    decodeTIFF: "Processing tiff...",
+    decodePDF: "Processing pdf...",
+    encode: "Processing...",
+    encodeTIFF: "Processing tiff...",
+    encodePDF: "Processing pdf...",
+
+    transfer: "Transferring...",
 
     // image control
     canvasLoading: "Loading ...",
@@ -115,7 +117,7 @@ Dynamsoft.DWT.CustomizableDisplayInfo = {
     dlgChangeImageSize: [
       "New Height :",
       "New Width :",
-      "Interpolation method:",
+      "Interpolation:",
       "  OK  ",
       "Cancel",
     ],
@@ -137,6 +139,7 @@ Dynamsoft.DWT.CustomizableDisplayInfo = {
 The messages are grouped into categories:
 
 - `errorMessages` mainly contains loading/instantiation error messages.
+- `generalMessages` are the messages that appear while Dynamic Web TWAIN loads.
 - `customProgressText` are loading messages that appear during processes such as data IO and image encoding/decoding.
 - `buttons` contains the tooltip labels of the `Viewer` editor buttons.
 - `dialogText` provides confirmation messages and the source selection message to the user. 

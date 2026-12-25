@@ -53,15 +53,17 @@ Dynamsoft.DWT.CustomizableDisplayInfo = {
 
   customProgressText: {
     // html5 event
-    upload: "uploading...",
+    upload: "Uploading...",
     download: "Downloading...",
     load: "Loading...",
-    decode: "Decoding...",
-    decodeTIFF: "Decoding tiff...",
-    decodePDF: "Decoding pdf...",
-    encode: "Encoding...",
-    encodeTIFF: "Encoding tiff...",
-    encodePDF: "Encoding pdf...",
+    decode: "Processing...",
+    decodeTIFF: "Processing tiff...",
+    decodePDF: "Processing pdf...",
+    encode: "Processing...",
+    encodeTIFF: "Processing tiff...",
+    encodePDF: "Processing pdf...",
+
+    transfer: "Transferring...",
 
     // image control
     canvasLoading: "Loading ...",
@@ -113,7 +115,7 @@ Dynamsoft.DWT.CustomizableDisplayInfo = {
     dlgChangeImageSize: [
       "New Height :",
       "New Width :",
-      "Interpolation method:",
+      "Interpolation:",
       "  OK  ",
       "Cancel",
     ],
