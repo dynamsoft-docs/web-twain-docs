@@ -21,6 +21,6 @@ Under the `\addon` folder, you do not need the files for add-ons which are not u
 
 Under the `\dist` folder, you can include the installers required per your OS requirements.
 
-Under the `\src` folder, you do not need the wasm files if you are not using camera functionalities.
+Under the `\src` folder, you do not need the wasm files if you are not using camera functionalities. This applies to v18.0 and earlier only, because later versions do not have these files.
 
 For more information, please check [Loading Library Resources](/_articles/general-usage/resource-loading.md#loading-from-official-sdk-package){:target="_blank"}.

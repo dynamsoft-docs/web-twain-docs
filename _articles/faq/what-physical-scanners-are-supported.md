@@ -17,8 +17,9 @@ last_modified: 2022-12-23 06:51:36 +0000
 Dynamic Web TWAIN's main feature is interacting with imaging devices like scanners and cameras. Here is the list of supported document scanners.
 
 1. TWAIN Scanners (for Windows)
-2. ICA Scanners (for macOS)
-3. SANE Scanners (for Linux)
+2. WIA Scanners (for Windows, v18.2+)
+3. ICA Scanners (for macOS)
+4. SANE Scanners (for Linux)
 
 You can learn more details about each type of device on <a href="{{site.getstarted}}Hardware.html" target="_blank">this page</a>.
 

@@ -17,6 +17,7 @@ last_modified: 2022-10-21 14:05:54 +0800
 Dynamsoft supports the following types of scanners:
 
 - TWAIN Scanners (for Windows)
+- WIA Scanners (for Windows, v18.2+)
 - ICA Scanners (for macOS)
 - SANE Scanners (for Linux)
 
