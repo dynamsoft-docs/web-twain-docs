@@ -58,7 +58,7 @@ APIs used:
 - [`ConvertToBlob()`](/_articles/info/api/WebTwain_IO.md#converttoblob)
 - [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype)
 
-Here, `ConvertToBlob()` takes a zero-indexed array of image indices (of the image buffer) which indicates the images it exports, and uses the [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype) enum to specify the file format (in this case, single-page PDF). Just as when saving to files locally, use the dedicated multi-page enums when saving multi-page `PDF`s and `TIF`s.
+Here, `ConvertToBlob()` takes a zero-indexed array of image indices (of the image buffer) which indicates the images it exports, and uses the [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype) enum to specify the file format (in this case, one PDF file that contains all three images). `IT_PDF` and `IT_TIF` accept more than one image. For `IT_BMP`, `IT_JPG`, and `IT_PNG`, specify only one image.
 
 The Blob is accessible through the `result` argument of the success callback. 
 
@@ -87,4 +87,4 @@ The Base64 string is accessible through the `result` argument of the success cal
 
 ## Print
 
-Finally, DWT can also print directly to a printer through the [ `Print()` ](/_articles/info/api/WebTwain_IO.md#print) API. This API brings all images from the image buffer into the browser's print dialog. Alternatively, while running on Windows, the API can also take an argument to use the Windows OS print dialog instead.
+Finally, DWT can also print through the [`PrintEx()`](/_articles/info/api/WebTwain_IO.md#printex) API. This API brings the images that you specify by index into the browser's print dialog. Alternatively, while running on Windows, the API can also take a [`PrintSettings`](/_articles/info/api/interfaces.md#printsettings) argument to use the Windows OS print dialog instead.
