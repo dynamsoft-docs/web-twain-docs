@@ -45,6 +45,8 @@ var folderSettings = {
 var storageItemUid = await DWTObject.createLocalStorage(folderSettings);
 ```
 
+Keep the value of `storageItemUid`, for example in the `localStorage` of the browser. You need this value and the password to load the images after the page closes.
+
 Please ensure to set a strong password to enhance data security, especially in multi-user login scenarios.
 
 The local directory of the created storage folder is under the service's [installation folder](/_articles/extended-usage/dynamsoft-service-configuration.md#installation-folder).

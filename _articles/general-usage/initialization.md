@@ -56,7 +56,7 @@ APIs used:
 
 ### Running the Sample Code
 
-For demonstration purposes, save the sample in an HTML file (e.g. `helloWorld.html`) in a new directory. Then, open the HTML file in a browser, and the DWT UI should display a loading animation. To **verify** that the `WebTwain` object has been instantiated, you can uncomment the verification code block.
+For demonstration purposes, save the sample in an HTML file (e.g. `helloWorld.html`) in a new directory, and copy the [`Resources` folder](/_articles/general-usage/resource-loading.md#loading-from-official-sdk-package) of the SDK to the same directory. Then, open the HTML file in a browser, and the DWT UI should display a loading animation. To **verify** that the `WebTwain` object has been instantiated, you can uncomment the verification code block.
 
 Otherwise, click [here](/_articles/general-usage/server-deployment.md) to learn how to deploy DWT on your web server.
 

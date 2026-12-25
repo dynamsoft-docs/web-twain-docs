@@ -21,7 +21,7 @@ The official SDK installers store the installers under the `/dist` directory, an
 
 The official [DWT installer](https://www.dynamsoft.com/web-twain/downloads) installs the SDK with a 30-day free trial (license key included), and contains the resource scripts, along with SDK documentation, and samples. This method is useful for developers to quickly evaluate the SDK. The resource files may be obtained from the following locations after installation:
 
-- On Windows: `C:\Program Files (x86)\Dynamsoft\Dynamic WebTWAIN SDK {version number}\Resources`
+- On Windows: `C:\Program Files (x86)\Dynamsoft\Dynamic Web TWAIN SDK {version number}\Resources`
 - On Linux: Where you extracted the SDK archive file to - `{extracted directory}/Dynamic Web TWAIN SDK {version number}/Resources`
 - On macOS: `/Applications/Dynamsoft/Dynamic Web TWAIN SDK {version number}/Resources`
 
@@ -53,7 +53,7 @@ Though these core resource files do not contain add-ons, we may load add-on reso
 
 The most straightforward method of loading resources is to fetch them from CDNs. (Both CDNs provide identical files) DWT resource files are hosted on [jsDelivr](https://jsdelivr.com/) and [UNPKG](https://unpkg.com/). Unlike our official SDK package, the CDNs require the user to supply a license key. See our [licensing page](/_articles/general-usage/license.md) for more details, and request a trial license [here](https://www.dynamsoft.com/customer/license/trialLicense/?product=dwt).
 
-The resources obtained from the package managers differ slightly from the ones found in the official SDK package, in that they have the property `Dynamsoft.DWT.AutoLoad = false`, whereas it is `true` in the official SDK package. This property controls initialization behavior; read our [initialization guide](/_articles/extended-usage/advanced-initialization.md) to learn more.
+The resources obtained from the CDNs differ slightly from the ones found in the official SDK package, in that they have the property `Dynamsoft.DWT.AutoLoad = false`, whereas it is `true` in the official SDK package. This property controls initialization behavior; read our [initialization guide](/_articles/extended-usage/advanced-initialization.md) to learn more.
 
 Simply create a `script` element like so:
 
@@ -133,6 +133,8 @@ import Dynamsoft from 'dwt';
 Dynamsoft.DWT.ResourcesPath = "your-resources-path"; // Load supporting resources from here
 Dynamsoft.DWT.ProductKey = "your-product-key";
 ```
+
+Copy the content of the `node_modules/dwt/dist` directory to a directory that your web server serves as static files. Then set `Dynamsoft.DWT.ResourcesPath` to the URL path of that directory.
 
 APIs used:
 
