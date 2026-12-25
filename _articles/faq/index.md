@@ -53,6 +53,7 @@ description: Dynamic Web TWAIN SDK Documentation FAQ
 31.  [Is the AcquireImage() method synchronous or asynchronous?](/_articles/faq/acquireimage-sync-or-async.md)
 32.  [How can I support WIA scanner drivers in my application?](/_articles/faq/support-wia-scanner-drivers.md)
 33.  [Why are my images coming out distorted in MacOS Sonoma?](/_articles/faq/macos-sonoma-distorted-scans.md)
+34.  [How can I save the settings from the scanner's UI and reuse them without opening the UI again?](/_articles/faq/save-and-reuse-scanner-settings.md)
 
 ## Image Viewer
 
