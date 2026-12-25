@@ -59,7 +59,7 @@ Dynamsoft has released a Universal Binary version of Dynamic Web TWAIN Service w
 
 ### I'm on Dynamic Web TWAIN v18.x. Do I need to upgrade my SDK to v19.4+?
 
-Not necessarily. The v19.4 service installer includes the **DWT 18.5.5 service module**, which is **backward compatible with DWT 18.x**. This means you can install the v19.4 Dynamic Web TWAIN Service on end-user machines to get Apple Silicon native support while continuing to use your existing v18.x SDK integration.
+Not necessarily. The v19.4 service installer includes the **DWT 18.6 service module**, which is **backward compatible with DWT 18.x**. This means you can install the v19.4 Dynamic Web TWAIN Service on end-user machines to get Apple Silicon native support while continuing to use your existing v18.x SDK integration.
 
 You do not need to change your application code or upgrade your JavaScript SDK to v19 just to resolve the Rosetta notification.
 
