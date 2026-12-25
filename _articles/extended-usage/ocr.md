@@ -99,6 +99,8 @@ Reference the add-on's JavaScript with the following code.
 <script src="Resources/addon/dynamsoft.webtwain.addon.ocrconnector.js"></script>
 ```
 
+The `Resources` folder of the hello world download does not include this file. You can copy it from the `Resources/addon` folder in the [source code](https://download2.dynamsoft.com/Samples/DWT/Scan-Documents-and-Do-OCR.zip) of the online demo.
+
 Then, you can get information about the installed OCR engines and list them in `select` elements with the following code:
 
 ```html

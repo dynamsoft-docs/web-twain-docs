@@ -65,6 +65,10 @@ You can typically find the `Resources` folder inside the following locations dep
 
   > This file contains the functionalities of the Barcode addon. 
 
+  + dynamsoft.webtwain.addon.ocrconnector.js
+
+  > This file contains the functionalities of the OCR Connector addon (v19.5+).
+
 * dist
 
   > Under this directory are the installers for the Dynamic Web TWAIN Service which needs to be manually installed on each client machine that uses the Dynamic Web TWAIN library as a service.

@@ -33,6 +33,8 @@ To include this add-on is to reference the necessary JavaScript file which is in
 <script src="Resources/addon/dynamsoft.webtwain.addon.barcodereader.js"> </script>
 ```
 
+The `Resources` folder of the hello world download does not include this file. You can [download the file](https://demo.dynamsoft.com/DWT/Resources/addon/dynamsoft.webtwain.addon.barcodereader.js) and save it in the `Resources/addon` folder.
+
 ### Step two - Start the reading
 
 Now that the add-on has been referenced, we can call [`decode()`](/_articles/info/api/Addon_BarcodeReader.md#decode) to start reading barcode(s).
