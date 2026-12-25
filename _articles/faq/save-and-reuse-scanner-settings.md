@@ -135,7 +135,7 @@ localStorage.setItem("scanProfile", DWTObject.GetCustomDSDataEx());
 DWTObject.SetCustomDSDataEx(localStorage.getItem("scanProfile"));
 ```
 
-> Note:
+> [!NOTE]
 >
 > - The format of the data is defined by the scanner vendor. Use a separate file for each scanner model, and do not edit the file. A profile may also stop working after the driver is updated, in which case save it again.
 > - Load the settings each time you select or reopen the scanner, before you start the scan.
