@@ -1360,8 +1360,8 @@ In this example, the URL points to a server-side script.
 The server-side script can be written in any language and in any logic as long as it returns a file. Please refer to [Download-Server-Script](/_articles/general-usage/server-side-scripting.md#download-a-file).
 
 ```javascript
-/* The sample file path is:
- * "http://localhost:300/files/sample.tif"
+/* The URL of the server-side script is:
+ * "http://localhost:300/getFile.aspx"
  */
 var onSuccess = function () {
     console.log("Downloaded a file successfully!");
