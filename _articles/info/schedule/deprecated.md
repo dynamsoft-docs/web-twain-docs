@@ -179,7 +179,7 @@ OCR Basic and OCR Pro client-side are deprecated.
 | [ `Viewer.selectionRectAspectRatio` ](/_articles/info/api/WebTwain_Viewer.md#selectionrectaspectratio) | `SelectionRectAspectRatio` |
 | [ `Viewer.setSelectedAreas()` ](/_articles/info/api/WebTwain_Viewer.md#setselectedareas) | `SetSelectedImageArea()` |
 | [ `Viewer.showPageNumber` ](/_articles/info/api/WebTwain_Viewer.md#showpagenumber) | `ShowPageNumber` |
-| [ `Viewer.unbind()` ](/_articles/info/api/WebTwain_Viewer.md#unbind) | `UnbindView()` |
+| [ `Viewer.unbind()` ](/_articles/info/api/WebTwain_Viewer.md#unbind) | `UnbindViewer()` |
 | [ `Viewer.width` ](/_articles/info/api/WebTwain_Viewer.md#width) | `Width` |
 | [ `Viewer.zoom` ](/_articles/info/api/WebTwain_Viewer.md#zoom) | `Zoom` |
 | `ViewerEvent.imageX` | `MouseX` |

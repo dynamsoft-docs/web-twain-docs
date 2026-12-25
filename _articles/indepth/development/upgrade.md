@@ -53,7 +53,7 @@ Beginning with Dynamic Web TWAIN v16.0, the Dynamic Web TWAIN Service (formerly 
 
 If your application uses a framework or library like Angular, React, Vue, etc. and uses the `dwt` package, you can just install the new version of Dynamic Web TWAIN to replace the old one. For example:
 
-> Note: the `@types/dwt` package is no longer used, and types are now included within the `dwt` package itself as of [version 17.0](/_articles/info/schedule/Stable.md#17004202021).
+> Note: the `@types/dwt` package is no longer used, and types are now included within the `dwt` package itself as of version 16.2, as the [version 17.0 release notes](/_articles/info/schedule/Stable.md#17004202021) state.
 
 For npm:
 
