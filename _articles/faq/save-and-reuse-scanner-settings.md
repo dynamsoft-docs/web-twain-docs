@@ -75,7 +75,7 @@ Before running the code, create the folder used in `PROFILE_PATH` (`C:\ScanProfi
             await new Promise((resolve, reject) => {
                 DWTObject.EnableSourceUI(
                     resolve,
-                    (errorCode, errorString) => reject(new Error(errorString))
+                    () => reject(new Error(DWTObject.ErrorString))
                 );
             });
 
