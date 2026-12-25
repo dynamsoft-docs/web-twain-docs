@@ -256,12 +256,17 @@ $tablename = "uploadedimages";
 $conn = new mysqli($servername, $username, $password);
 // Check connection
 if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+    // Log the details. Do not send them to the client.
+    error_log("Connection failed: " . $conn->connect_error);
+    http_response_code(500);
+    exit;
 } else {
     // Create the database if it does not exist
     // Placeholders cannot stand for database or table names. Never build these names from user input.
     if ($conn->query("CREATE DATABASE IF NOT EXISTS ".$dbname) !== TRUE) {
-        die("Error creating database: " . $conn->error);
+        error_log("Error creating database: " . $conn->error);
+        http_response_code(500);
+        exit;
     }
     mysqli_select_db($conn, $dbname);
     // Check Table Existence
@@ -280,7 +285,9 @@ if ($conn->connect_error) {
         if ($conn->query($sql_newtable) === TRUE) {
         // echo "Table ".$tablename." created successfully";
         } else {
-            die("Error creating table: " . $conn->error);
+            error_log("Error creating table: " . $conn->error);
+            http_response_code(500);
+            exit;
         }
     }
     $allowed = ["bmp", "jpg", "jpeg", "png", "tif", "tiff", "pdf"];
@@ -299,7 +306,9 @@ if ($conn->connect_error) {
     if ($stmt->execute()) {
         // echo "File saved in db successfully.";
     } else {
-        die("Error saving file: " . $stmt->error);
+        error_log("Error saving file: " . $stmt->error);
+        http_response_code(500);
+        exit;
     }
     $conn->close();
 }
