@@ -28,6 +28,10 @@ ng new dwt-angular
 ### **cd** to the root directory of the application and install the dependencies
 
 ``` cmd
+cd dwt-angular
+```
+
+``` cmd
 npm install dwt@19.5.2
 ```
 
@@ -44,6 +48,18 @@ Open `angular.json` and add the following lines to `"build"/"options"/"assets"` 
     "output": "assets/dwt-resources"
 }
 ```
+
+Also in `angular.json`, find the `"budgets"` entry of the type `"initial"` under `"build"/"configurations"/"production"`, and raise `maximumWarning` and `maximumError`.
+
+``` json
+{
+    "type": "initial",
+    "maximumWarning": "2MB",
+    "maximumError": "2MB"
+}
+```
+
+> The `dwt` library alone is larger than the default limit of 1 MB, so `ng build` fails if you do not raise the limit.
 
 We can get these resource files in a few different ways. See our [resource loading guide](/_articles/general-usage/resource-loading.md) to see how to load resource files from our official SDK, CDNs, or package managers.
 
@@ -136,6 +152,7 @@ Edit the file `app.component.html` to contain nothing but the following
 
 ``` html
 <app-dwt></app-dwt>
+<router-outlet />
 ```
 
 * Add the component to `app.component.ts` .
@@ -212,7 +229,6 @@ export class DwtComponent {
 *  `app.component.html` 
 
 ``` html
-<style></style>
 <app-dwt></app-dwt>
 <router-outlet />
 ```

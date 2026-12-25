@@ -26,6 +26,9 @@ npm create vite@latest dwt-react
 After running this, you will need to select the following options:
 - Select a framework: React
 - Select a variant: JavaScript
+- Which linter to use: Oxlint
+- Add Vite DevTools: No
+- Install with npm and start now: No
 
 ### Navigate to the project folder:
 
@@ -54,7 +57,7 @@ Open `package.json` and change `scripts` like this:
    "copy-resources": "ncp node_modules/dwt/dist public/dwt-resources",
     "dev": "npm run copy-resources && vite",
     "build": "npm run copy-resources && vite build",
-    "lint": "eslint .",
+    "lint": "oxlint",
     "preview": "vite preview"
 },
 ```
@@ -122,7 +125,7 @@ export default DWT;
 ```
 
 > Note:
-> * `containerId` specifies the DIV to create `DWT` viewer in, which is defined in the `template`.
+> * `containerId` is the `id` of the DIV to create the `DWT` viewer in. The component returns this DIV.
 > * `OnWebTwainReady` is the callback triggered when the initialization succeeds.
 > * `ProductKey` must be set to a valid trial or full key.
 > * `ResourcesPath` points to the location of the static files mentioned in [Configure the project](#configure-the-project).

@@ -20,7 +20,7 @@ description: Dynamic Web TWAIN SDK Documentation Vue Integration Page
 
 ## Preparation
 
-Make sure you have [node](https://nodejs.org/), [yarn](https://yarnpkg.com/cli/install), and [Vue CLI](https://cli.vuejs.org/) installed. `node 14.4.0` , `yarn 1.22.4`, and `@vue/cli 4.4.6` are used in the example below.
+Make sure you have [node](https://nodejs.org/), [yarn](https://yarnpkg.com/cli/install), and [Vue CLI](https://cli.vuejs.org/) installed. `node 24.22.3` , `yarn 1.22.22`, and `@vue/cli 5.0.9` are used in the example below.
 
 ## Create the sample project
 
@@ -31,6 +31,10 @@ vue create dwt-vue
 ```
 
 ### Navigate to the root directory of the application and install the `dwt` and `ncp` packages
+
+``` cmd
+cd dwt-vue
+```
 
 ``` cmd
 yarn add dwt@19.5.2
