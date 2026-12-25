@@ -253,10 +253,10 @@ OCR Basic and OCR Pro client-side are deprecated.
   //objThumbnailViewer.hide();
   //objThumbnailViewer.dispose();
   /* updateViewMode() is used to change only the view mode of the thumbnail viewer */
-  objThumbnailViewer.updateViewMode(viewMode: ViewMode);
+  objThumbnailViewer.updateViewMode({ columns: 1, rows: 3 });
   /* The following two are used to hook or unhook events to the thumbnail viewer */
-  objThumbnailViewer.on()
-  objThumbnailViewer.off()
+  objThumbnailViewer.on("click", function (event) { console.log(event.index); });
+  objThumbnailViewer.off("click");
 ```
 
   + `ShowImageEditor()`
