@@ -53,7 +53,7 @@ The global API [ `Dynamsoft.DWT.ResourcesPath` ](/_articles/info/api/Dynamsoft_W
 
 When you set `ResourcesPath` wrong, static files such as `dynamsoft.webtwain.install.js` , `dynamsoft.webtwain.viewer.css` will fail to load and you see 404 errors in the browser console.
 
-#### Change ResourcePath using an absolute path
+#### Change ResourcesPath using an absolute path
 
 If you wish to use an absolute path to include the library, this is supported.
 
@@ -62,7 +62,7 @@ If you wish to use an absolute path to include the library, this is supported.
 <script src="https://{your-server}/Resources/dynamsoft.webtwain.config.js"></script>
 ```
 
-#### Change ResourcePath using a relative path
+#### Change ResourcesPath using a relative path
 
 If you do not wish to use an absolute path, you can [change the reference path](/_articles/faq/change-reference-path.md) to a relative path.
 

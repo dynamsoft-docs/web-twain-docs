@@ -21,6 +21,7 @@ We first demonstrate the use of our image rotation API, which allows users to ro
 ### Sample Code
 
 ```html
+<html>
     <head>
         <script src="Resources/dynamsoft.webtwain.initiate.js"></script>
         <script src="Resources/dynamsoft.webtwain.config.js"></script>
@@ -87,6 +88,7 @@ Note that the two callbacks are optional arguments.
 Many DWT editing APIs can use different built-in image interpolation methods to suit different usage scenarios. To demonstrate these interpolation methods, we use the extended rotation API, which uses a specified interpolation method during the rotation. Use the following sample to see it in action:
 
 ```html
+<html>
     <head>
         <script src="Resources/dynamsoft.webtwain.initiate.js"></script>
         <script src="Resources/dynamsoft.webtwain.config.js"></script>
@@ -160,7 +162,7 @@ The function call is similar to the sample with the regular `Rotate()` API, just
 
 ## Common Editing APIs
 
-These four groups of commonly used editing features may be called in a similar fashion, as demonstrated above. They can all be optionally called with success and failure callbacks.
+These four groups of commonly used editing features may be called in a similar fashion, as demonstrated above. They can all be optionally called with success and failure callbacks, except for `ChangeBitDepth()` and the four clipboard APIs.
 
 ### Rotating Images
 

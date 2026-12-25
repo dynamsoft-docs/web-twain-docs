@@ -105,7 +105,7 @@ function AcquireImage() {
 Many use cases require a pre-specified set of scanning options (such as, but not limited to, color mode and resolution) to be applied on the scan. We can pass these arguments to the image source using the [`DeviceConfiguration`](/_articles/info/api/interfaces.md#deviceconfiguration) passed to `AcquireImageAsync()`. For example, these object properties specify the following:
 
 -   `IfShowUI: false` turns off the **image source UI** (the second menu) to prevent the user from overriding the scan configuration.
--   `PixelType: Dynamsoft.DWT.EnumDWT_PixelType.TWPT_BW` sets the color mode to binary (black and white) using the [`Dynamsoft.DWT.EnumDWT_PixelType`](/_articles/info/api//Dynamsoft_Enum.md#dynamsoftdwtenumdwt_pixeltype) enum.
+-   `PixelType: Dynamsoft.DWT.EnumDWT_PixelType.TWPT_BW` sets the color mode to binary (black and white) using the [`Dynamsoft.DWT.EnumDWT_PixelType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_pixeltype) enum.
 -   `Resolution: 200` sets the image resolution to 200 DPI.
 
 Modifying the previous `AcquireImage()` function results in this:

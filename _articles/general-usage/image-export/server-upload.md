@@ -16,7 +16,7 @@ DWT contains data upload APIs that allow uploading to web servers with just a fe
 
 ## Uploading over `HTTP`
 
-DWT provides a variety of built-in `HTTP ` upload APIs. Here, we demonstrate using [`HTTPUpload()`](/_articles/info/api/WebTwain_IO.md#httpupload)to upload all scanned images.
+DWT provides a variety of built-in `HTTP` upload APIs. Here, we demonstrate using [`HTTPUpload()`](/_articles/info/api/WebTwain_IO.md#httpupload) to upload all scanned images.
 ### Sample Code
 
 ```html
@@ -232,6 +232,7 @@ Check out how to use the Uploader in the following code snippets
         <button onclick="useUploader(DWTObject.SelectedImagesIndices, Dynamsoft.DWT.EnumDWT_ImageType.IT_PDF);">UseUploader</button>
         <div id="dwtcontrolContainer"></div>
         <script type="text/javascript">
+            var DWTObject;
             var dsUploadManager;
 
             Dynamsoft.DWT.RegisterEvent("OnWebTwainReady", function () {
