@@ -27,13 +27,13 @@ You can also pack the two files into a zip file and use the [configuration page]
 
 ### How to Generate the Certificate with acme.sh?
 
-Run the following command to apply for an SSL certificate.
+Run the following command to apply for an SSL certificate. A public certificate authority does not issue certificates for `127.0.0.1`, so use a domain of your own that points to `127.0.0.1`. The certificate authority cannot reach this address, so validate the domain through DNS. Replace `<dns-api>` with the [acme.sh name of your DNS provider](https://github.com/acmesh-official/acme.sh/wiki/dnsapi), for example `dns_cf` for Cloudflare.
 
 ```bash
-acme.sh --issue -d <your-domain> --keylength 2048
+acme.sh --issue --dns <dns-api> -d <your-domain> --keylength 2048
 ```
 
-Then, you can find the certificate named `fullchain.cer` and the private key named `your-domain.key` in the output folder.
+Then, you can find the certificate named `fullchain.cer` and the private key named `<your-domain>.key` in the output folder. To use the certificate, set [`Dynamsoft.DWT.Host`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#host) to your domain.
 
 ### What are the Files in the cert Folder
 
