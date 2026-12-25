@@ -16,6 +16,7 @@ Once you have finished integrating `Dynamic Web TWAIN` in your application, you 
 The Resources folder is typically found in the following location after the installation:
 
 - Windows: C:\Program Files (x86)\Dynamsoft\Dynamic Web TWAIN SDK {Version Number}\
+- Linux: Within the decompressed file `Dynamic Web TWAIN SDK {Version Number}/`
 - macOS: Applications > Dynamsoft > Dynamic Web TWAIN SDK {Version Number}
 
 The deployment of Dynamic Web TWAIN is easy. Simply copy the Resources folder to your web server. Learn more on [Set ResourcesPath](#set-resourcespath)

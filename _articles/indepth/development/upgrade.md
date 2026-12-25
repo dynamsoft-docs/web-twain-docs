@@ -25,6 +25,7 @@ You can follow the steps below to upgrade Dynamic Web TWAIN:
     Typical paths of Dynamic Web TWAIN folder:
 
    * **Windows**: `C:\Program Files (x86)\Dynamsoft\Dynamic Web TWAIN SDK {Version Number}\`
+   * **Linux**: Within the decompressed file `Dynamic Web TWAIN SDK {Version Number}/`
    * **macOS**: `Applications > Dynamsoft > Dynamic Web TWAIN SDK {Version Number}`
 
 4. Make necessary updates to the related code.
