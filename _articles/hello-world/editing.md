@@ -189,13 +189,13 @@ Click the Convert to binary image button and the image will change to black and 
 
 ### Rotate the image
 
-Using the Rotate CW and Rotate CCW buttons, rotate the image.
+Using the Rotate clockwise and Rotate counter-clockwise buttons, rotate the image.
 
-- Rotating the converted image once using the rotateCW button:
+- Rotating the converted image once using the Rotate clockwise button:
 
 ![HelloWorldEditCW button](/assets/imgs/HelloWorldEditRotateCW.png)
 
-- Rotating the converted image once using the rotateCCW button:
+- Rotating the converted image once using the Rotate counter-clockwise button:
 
 ![Hello World Edit sample with previously binarized image rotated counter-clockwise](/assets/imgs/HelloWorldEditRotateCCW.png)
 

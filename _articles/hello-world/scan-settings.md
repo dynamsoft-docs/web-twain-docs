@@ -128,7 +128,7 @@ Links to API Reference:
 
 ### Press the Scan button
 
-The scan should proceed directly after the button press, without displaying the scanner UI.
+The scan should proceed directly after you select your scanner, without displaying the scanner UI.
 
 ### View the scan
 
