@@ -15,8 +15,10 @@
 #     links are expanded too;
 #   - we then rewrite canonical .../foo.html links into their full .md URLs so
 #     the published Markdown stays self-contained.
-# The original YAML front matter is preserved as-is. Links inside inline HTML
+# The original YAML front matter is preserved, plus one "url:" field with the
+# address of the web page the copy comes from. Links inside inline HTML
 # (<a href="...">) and image/asset links are intentionally left untouched.
+# The template sitemap-md.xml at the site root lists the copies.
 #
 # The snapshot is taken in :pre_render (where the resolved Markdown still
 # exists) and written to disk only in :site :post_write, after Jekyll has
@@ -144,7 +146,12 @@ module CopyMarkdownForLlm
     fragment ? "#{output}##{fragment}" : output
   end
 
-  # @return [String, nil] final Markdown (original front matter + body), or nil.
+  # The address of the web page, written the way sitemap.xml writes it.
+  def page_url(site, item)
+    "#{link_bases(site).first}#{item.url.sub(%r{/index\.html\z}, '/')}"
+  end
+
+  # @return [String, nil] final Markdown (front matter + body), or nil.
   def snapshot(site, item, payload)
     source_path = File.join(site.source, item.relative_path)
     return nil unless File.exist?(source_path)
@@ -152,9 +159,10 @@ module CopyMarkdownForLlm
     full_base, root_base = link_bases(site)
     index_urls = index_url_map(site)
 
-    # Keep the original YAML front matter byte-for-byte.
+    # Keep the original YAML front matter byte-for-byte. The fallback is for an
+    # empty "---\n---" block, which the pattern does not match.
     raw = File.binread(source_path).force_encoding('UTF-8')
-    front_matter = raw[/\A---\s*\n.*?\n---\s*\n+/m] || ''
+    front_matter = raw[/\A---\s*\n.*?\n---\s*\n+/m] || "---\n---\n\n"
 
     # doc.content already has its .md/relative links resolved by
     # jekyll-relative-links; expand the remaining {{ }} / {% %} via Liquid.
@@ -172,7 +180,10 @@ module CopyMarkdownForLlm
       "#{head}#{to_full_md(dest, full_base, root_base, index_urls)}"
     end
 
-    front_matter + content
+    # Add "url:" as the last front matter field, with the file's line ending.
+    closing = front_matter.rindex(/^---/)
+    newline = front_matter[/\r?\n/]
+    "#{front_matter[0...closing]}url: #{page_url(site, item)}#{newline}#{front_matter[closing..]}#{content}"
   end
 
   # Filesystem path of the .md copy inside site.dest (mirrors the .html page URL).

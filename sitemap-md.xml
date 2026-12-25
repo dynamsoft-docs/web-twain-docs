@@ -1,0 +1,100 @@
+---
+layout: null
+regenerate: true
+---
+{%- comment -%}
+Lists the Markdown copies that _plugins/copy_markdown.rb publishes. It mirrors sitemap.xml
+in Docs-Template-Repo: keep the exclusion rules in step with that file.
+{%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign pages = site.html_pages | where_exp:'doc','doc.sitemap != false' | where_exp:'doc','doc.url != "/Hide_Tree_Page.html"' -%}
+{%- if site.docFullPath contains 'web-twain/docs' -%}
+	{%- assign pages = site.documents | where_exp:'doc','doc.sitemap != false' | where_exp:'doc','doc.url != "/Hide_Tree_Page.html"' -%}
+{%- endif -%}
+{%- assign mdConfig = site.copy_markdown_advanced -%}
+{%- for page in pages -%}
+{%- assign excludeFlag = false -%}
+{%- if page.url contains '-v' -%}
+	{%- assign candidateVersionStr = page.url |  split: '-v' -%}
+	{%- for tmpStr in candidateVersionStr offset:1 -%}
+		{%- assign tmpVer = tmpStr | split: '/' | first | replace: '.html', '' | strip -%}
+		{%- capture firstChar -%}
+			{{ tmpVer | truncate: 4 | replace:"...", "" }}
+		{%- endcapture -%}
+		{%- if firstChar >= "0" and firstChar <= "9" -%}
+			{%- assign excludeFlag = true -%}
+			{%- break -%}
+		{%- endif -%}
+	{%- endfor -%}
+{%- endif -%}
+
+{%- if page.ignore -%}
+	{%- assign excludeFlag = true -%}
+{%- endif -%}
+
+{%- if page.path contains 'programming-old/' -%}
+	{%- assign excludeFlag = true -%}
+{%- endif -%}
+
+{%- if site.docFullPath contains 'web-twain/docs' and page.url contains 'indepth/faqs/develop' -%}
+	{%- assign excludeFlag = true -%}
+{%- endif -%}
+{%- if page.url contains 'search.html' or page.url contains 'search-test.html' -%}
+	{%- assign excludeFlag = true -%}
+{%- endif -%}
+
+{%- comment -%} Only Markdown documents that copy_markdown.rb is configured to copy. {%- endcomment -%}
+{%- if mdConfig.enabled == false -%}
+	{%- assign excludeFlag = true -%}
+{%- endif -%}
+{%- if mdConfig.collections != true -%}
+	{%- unless mdConfig.collections contains page.collection -%}
+		{%- assign excludeFlag = true -%}
+	{%- endunless -%}
+{%- endif -%}
+{%- assign extName = page.path | split: '.' | last | downcase -%}
+{%- if extName != 'md' and extName != 'markdown' -%}
+	{%- assign excludeFlag = true -%}
+{%- endif -%}
+{%- for pattern in mdConfig.exclude -%}
+	{%- assign dirPrefix = pattern | append: '/' | replace: '//', '/' -%}
+	{%- assign prefixSize = dirPrefix | size -%}
+	{%- assign nameSize = prefixSize | minus: 1 -%}
+	{%- assign excludedName = dirPrefix | slice: 0, nameSize -%}
+	{%- assign pathStart = page.path | slice: 0, prefixSize -%}
+	{%- assign fileName = page.path | split: '/' | last -%}
+	{%- if page.path == excludedName or pathStart == dirPrefix or fileName == excludedName -%}
+		{%- assign excludeFlag = true -%}
+	{%- endif -%}
+{%- endfor -%}
+
+{%- comment -%}
+The copy's address, as copy_markdown.rb names the file: foo.html -> foo.md, dir/ -> dir/index.md.
+Anything else has no copy, including static files, which have no url.
+{%- endcomment -%}
+{%- assign mdUrl = "" -%}
+{%- assign urlLastChar = page.url | split:'' | last -%}
+{%- assign urlEnding = page.url | slice: -5, 5 | downcase -%}
+{%- if urlLastChar == '/' -%}
+	{%- assign mdUrl = page.url | append: 'index.md' -%}
+{%- elsif urlEnding == '.html' -%}
+	{%- assign stemSize = page.url | size | minus: 5 -%}
+	{%- assign mdUrl = page.url | slice: 0, stemSize | append: '.md' -%}
+{%- endif -%}
+
+{%- assign docFullPath = site.docFullPath -%}
+{%- assign docFullPathLastChar = docFullPath | split:'' | last -%}
+{%- if docFullPathLastChar contains '/' -%}
+	{%- assign truncateDocHomePageSize = docFullPath | size | minus:1 -%}
+	{%- assign docFullPath = docFullPath | slice: 0, truncateDocHomePageSize -%}
+{%- endif -%}
+
+{%- unless excludeFlag or mdUrl == "" or page.layout == "" or page.layout == "default" -%}
+		<url>
+			<loc>{{ docFullPath }}{{ mdUrl | xml_escape }}</loc>
+		</url>
+{%- endunless -%}
+
+{%- endfor -%}
+</urlset>

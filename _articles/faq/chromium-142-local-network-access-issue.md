@@ -8,7 +8,7 @@ keywords: Dynamic Web TWAIN, Error Troubleshooting, CORS, unknown address space,
 breadcrumbText: Error message - Local network access permission denied
 description: Local network access permission denied in Chromium and Firefox
 date: 2025-11-04 17:21:42 +0000
-last_modified: 2026-09-01 08:31:31 +0000
+last_modified: 2026-12-25 03:30:00 +0000
 ---
 
 # Error Troubleshooting
@@ -89,14 +89,14 @@ Observed behavior depends on Chromium version and Dynamic Web TWAIN (DWT) versio
 
 | Browser Version  | DWT Version | Resulting Symptom           |
 |------------------|-------------|-----------------------------|
-| Chromium 142+ | < 18.5.0    | Service Installation Prompt             |
-| Chromium 142+ | >= 18.5.0, < 19.3   | Blank Images after Scanning |
-| Chromium 142+ | >= 19.3   | Permission Prompt |
-| Chromium future version blocking WebSocket(*) | Any   | Service Installation Prompt |
+| Chromium 142-146 | < 18.5.0    | Service Installation Prompt             |
+| Chromium 142-146 | >= 18.5.0, < 19.3   | Blank Images after Scanning |
+| Chromium 142-146 | >= 19.3   | Permission Prompt |
+| **Chromium 147+** (*) | Any   | Service Installation Prompt |
 
 > [!NOTE]
-> (*) Blocking WebSocket requests is on Chromium's roadmap, and may be enforced in a future release.  
-> Firefox has already begun enforcing Local Network Access, including blocking WebSocket connections starting in Firefox 154 - see the Firefox tab above.
+> (*) Starting in **Chromium 147** (Chrome 147 stable: April 7, 2026), Local Network Access also covers **WebSocket** connections. If the permission is not granted, the browser blocks DWT's WebSocket connection to the service, so DWT reports the service as not installed. See the [Chrome 147 release notes](https://developer.chrome.com/release-notes/147) and [Microsoft Edge 147 release notes](https://learn.microsoft.com/en-us/microsoft-edge/web-platform/release-notes/147).  
+> Firefox also blocks WebSocket connections, starting in Firefox 154 - see the Firefox tab above.
 
 ### Resolution
 
@@ -119,11 +119,16 @@ Please refer to:
 - [Chrome Enterprise Policy List and Management Documentation](https://chromeenterprise.google/policies/#LocalNetworkAccessAllowedForUrls)
 - [Microsoft Edge Browser Policy Documentation](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-browser-policies/localnetworkaccessallowedforurls)
 
+These policies also apply to the WebSocket restrictions introduced in Chromium 147.
+
 ### Product Improvements Related to Local Network Access
 
 Starting from v19.3, Dynamic Web TWAIN now includes UX enhancements to better surface local-service connectivity and permission issues.
 
 These changes do not alter or bypass Chromium's security model. They make permission-related failures easier to identify and guide users to the correct browser settings.
+
+> [!NOTE]
+> Dialogs 1 and 2 below rely on detecting the service via WebSocket, so they appear on Chromium 142-146 only. On **Chromium 147+**, a dismissed or blocked permission also blocks that detection, and DWT shows Dialog 3 instead. If the service is already installed, follow the [Resolution](#resolution) steps above.
 
 The key improvements include:
 
@@ -182,14 +187,14 @@ Firefox groups this permission differently than Chromium:
 
 ### Symptoms
 
-Because Firefox blocks the WebSocket connection itself (rather than a subset of requests, as Chromium currently does), DWT cannot distinguish "service not installed" from "service installed but permission blocked." As a result, Firefox users who dismiss or block the LNA prompt will consistently see:
+Because Firefox 154+ blocks the WebSocket connection itself (as Chromium 147+ also does), DWT cannot distinguish "service not installed" from "service installed but permission blocked." As a result, Firefox users who dismiss or block the LNA prompt will consistently see:
 
 **Browser repeatedly prompts to download the service**, even though it is already installed - regardless of DWT version.
 
 ![Firefox LNA prompt](/assets/imgs/local-network-access/firefox-LNA-prompt.png)
 
 > [!NOTE]
-> As observed on Firefox 153+, DWT currently shows this generic service-installation dialog on Firefox rather than the enhanced guidance dialogs described under "Product Improvements Related to Local Network Access" in the Chromium tab - even though Firefox does support querying the underlying permission (see Developer Notes below). Until DWT's guided dialogs are extended to Firefox, use the manual steps below to resolve this.
+> As observed on Firefox 153+, DWT currently shows this generic service-installation dialog on Firefox rather than the enhanced guidance dialogs described under "Product Improvements Related to Local Network Access" in the Chromium tab (which appear on Chromium 142-146 only) - even though Firefox does support querying the underlying permission (see Developer Notes below). Until DWT's guided dialogs are extended to Firefox, use the manual steps below to resolve this.
 
 ### Resolution
 
