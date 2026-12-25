@@ -19,13 +19,19 @@ Yes. You can use [IfFeederLoaded](/_articles/info/api/WebTwain_Acquire.md#iffeed
 Code Example:
 
 ```javascript
-DWTObject.SelectSource();
-DWTObject.OpenSource();
-DWTObject.IfFeederEnabled = true;
-if(DWTObject.IfPaperDetectable)
-  if(DWTObject.IfFeederLoaded)
-    DWTObject.AcquireImage();
-  else
-    alert("There is no paper in the feeder.");
+DWTObject.SelectSource(
+  function () {
+    DWTObject.OpenSource();
+    DWTObject.IfFeederEnabled = true;
+    if(DWTObject.IfPaperDetectable)
+      if(DWTObject.IfFeederLoaded)
+        DWTObject.AcquireImage();
+      else
+        alert("There is no paper in the feeder.");
+  },
+  function (errorCode, errorString) {
+    console.log(errorString);
+  }
+);
 // ...
 ```

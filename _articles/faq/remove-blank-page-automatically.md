@@ -22,29 +22,35 @@ If the TWAIN driver of your device supports discarding blank pages, you can use 
 2. If you don't want to show the user interface of the source, you can set [ `IfAutoDiscardBlankpages` ](/_articles/info/api/WebTwain_Acquire.md#ifautodiscardblankpages) to true or negotiate the ICAP_AUTODISCARDBLANKPAGES capability using [ `setCapabilities()` ](/_articles/info/api/WebTwain_Acquire.md#setcapabilities) to discard blank pages automatically. Please NOTE that this property or capability only works if the scanner itself supports the feature (on the hardware level).
 
 ```javascript
-DWTObject.SelectSource();
-DWTObject.OpenSource();
-DWTObject.IfShowUI = false;
-//*Use the property
-DWTObject.IfAutoDiscardBlankpages = true;
-//*Use capability negotiation
-DWTObject.setCapabilities(
-  {
-    capabilities: [
+DWTObject.SelectSource(
+  function () {
+    DWTObject.OpenSource();
+    DWTObject.IfShowUI = false;
+    //*Use the property
+    DWTObject.IfAutoDiscardBlankpages = true;
+    //*Use capability negotiation
+    DWTObject.setCapabilities(
       {
-        capability: Dynamsoft.DWT.EnumDWT_Cap.ICAP_AUTODISCARDBLANKPAGES,
-        curValue: -1, //Auto
+        capabilities: [
+          {
+            capability: Dynamsoft.DWT.EnumDWT_Cap.ICAP_AUTODISCARDBLANKPAGES,
+            curValue: -1, //Auto
+          },
+        ],
       },
-    ],
+      function (successData) {
+        console.log("Capability was successfully applied.");
+      },
+      function (errorData) {
+        console.error(errorData);
+      }
+    );
+    DWTObject.AcquireImage();
   },
-  function (successData) {
-    console.log("Capability was successfully applied.");
-  },
-  function (errorData) {
-    console.error(errorData);
+  function (errorCode, errorString) {
+    console.log(errorString);
   }
 );
-DWTObject.AcquireImage();
 ```
 
 ### Method Two

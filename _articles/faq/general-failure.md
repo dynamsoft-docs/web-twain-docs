@@ -30,8 +30,14 @@ You can reset the existing connections of the source by calling [CloseSource](/_
 function AcquireImage() {
   DWTObject.CloseSource();
   DWTObject.CloseSourceManager();
-  DWTObject.SelectSource();
-  DWTObject.OpenSource();
-  DWTObject.AcquireImage();
+  DWTObject.SelectSource(
+    function () {
+      DWTObject.OpenSource();
+      DWTObject.AcquireImage();
+    },
+    function (errorCode, errorString) {
+      console.log(errorString);
+    }
+  );
 }
 ```

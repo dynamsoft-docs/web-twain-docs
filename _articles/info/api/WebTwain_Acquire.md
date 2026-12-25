@@ -1668,12 +1668,18 @@ The TWAIN Working Group has suggested the following behavior:
 **Example**
 
 ```javascript
-DWTObject.SelectSource();
-DWTObject.OpenSource();
-DWTObject.IfShowUI = false;
-DWTObject.Unit = Dynamsoft.DWT.EnumDWT_UnitType.TWUN_PIXELS;
-DWTObject.SetImageLayout(50, 50, 100, 100);
-DWTObject.AcquireImage(successCallback, failureCallback);
+DWTObject.SelectSource(
+  function () {
+    DWTObject.OpenSource();
+    DWTObject.IfShowUI = false;
+    DWTObject.Unit = Dynamsoft.DWT.EnumDWT_UnitType.TWUN_PIXELS;
+    DWTObject.SetImageLayout(50, 50, 100, 100);
+    DWTObject.AcquireImage(successCallback, failureCallback);
+  },
+  function (errorCode, errorString) {
+    console.log(errorString);
+  }
+);
 
 function successCallback() {
   DWTObject.CloseSource();
