@@ -308,6 +308,7 @@ Base64 strings handle similarly to Blobs, but with [`LoadImageFromBase64Binary()
                                 function (result) {
                                     DWTObject.LoadImageFromBase64Binary(
                                         result.getData(0, result.getLength()),
+                                        Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG, // The format of the Base64 string
                                         function () {
                                             console.log(
                                                 "Successfully loaded image from Base64 string"
@@ -350,7 +351,7 @@ APIs used:
 
 ### Explanation
 
-This sample code loads an image from a file, and then converts that image into a `Base64Result`. This step is done to get a Base64 string on hand. `LoadImageFromBase64Binary()` can then load that `Base64Result` back into the `WebTwain` instance, which results in a second copy of the image.
+This sample code loads an image from a file, and then converts that image into a `Base64Result`. This step is done to get a Base64 string on hand. `LoadImageFromBase64Binary()` can then load that Base64 string back into the `WebTwain` instance, which results in a second copy of the image.
 
 ## Downloading Files over HTTP(S)
 
@@ -469,6 +470,7 @@ APIs used:
 - [`OnWebTwainReady`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#onwebtwainready)
 - [`GetWebTwain()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#getwebtwain)
 - [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype)
+- [`HTTPPort`](/_articles/info/api/WebTwain_IO.md#httpport)
 - [`HTTPDownload()`](/_articles/info/api/WebTwain_IO.md#httpdownload)
 - [`HTTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#httpdownloadex)
 - [`Dynamsoft.DWT.EnumDWT_ConvertMode`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_convertmode)
@@ -545,8 +547,6 @@ APIs used:
 - [`RegisterEvent()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#registerevent)
 - [`OnWebTwainReady`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#onwebtwainready)
 - [`GetWebTwain()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#getwebtwain)
-- [`LoadImageEx()`](/_articles/info/api/WebTwain_IO.md#loadimageex)
-- [`IfShowFileDialog`](/_articles/info/api/WebTwain_IO.md#ifshowfiledialog)
 - [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype)
 - [`FTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#ftpdownloadex)
 - [`FTPPort`](/_articles/info/api/WebTwain_IO.md#ftpport)
@@ -585,7 +585,7 @@ The following sample loads the most recent file from the system clipboard with t
         />
         <input
             type="button"
-            value="Copy First Image to Clipboard"
+            value="Copy Current Image to Clipboard"
             onclick="CopyFileToClipboard();"
         />
         <input
