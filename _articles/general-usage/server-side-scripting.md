@@ -624,7 +624,7 @@ using (System.Data.SqlClient.SqlCommand sqlcmd_getData = new System.Data.SqlClie
     System.Data.SqlClient.SqlDataReader sdrRecordset = sqlcmd_getData.ExecuteReader();
     sdrRecordset.Read();
     String imgName = sdrRecordset["document_name"].ToString();
-    String imgNameExtension = imgName.Substring(imgName.LastIndexOf("."));
+    String imgNameExtension = System.IO.Path.GetExtension(imgName).TrimStart('.').ToLowerInvariant();
     // Reads the file data as byte array
     byte[] byFileData = (byte[])sdrRecordset["document_data"];
     sdrRecordset.Close();
@@ -636,8 +636,10 @@ using (System.Data.SqlClient.SqlCommand sqlcmd_getData = new System.Data.SqlClie
     {
         // Sets the correct content type
         case "bmp": Response.ContentType = "image/bmp"; break;
-        case "jpg": Response.ContentType = "image/jpg"; break;
-        case "tif": Response.ContentType = "image/tiff"; break;
+        case "jpg":
+        case "jpeg": Response.ContentType = "image/jpeg"; break;
+        case "tif":
+        case "tiff": Response.ContentType = "image/tiff"; break;
         case "png": Response.ContentType = "image/png"; break;
         case "pdf": Response.ContentType = "application/pdf"; break;
         default: break;
@@ -684,7 +686,7 @@ if ($result->num_rows > 0) {
     // output data of each row
     while($row = $result->fetch_assoc()) {
         $documentName = $row["document_name"];
-        $strImageExtName = substr($documentName, strlen($documentName) - 3);
+        $strImageExtName = strtolower(pathinfo($documentName, PATHINFO_EXTENSION));
         $documentData = $row["document_data"];
     }
 }
@@ -698,9 +700,9 @@ header("Content-Transfer-Encoding: binary");
 // Sets the correct content type
 if($strImageExtName == "bmp"){
     header('Content-Type: image/bmp');
-}else if($strImageExtName == "jpg"){
-    header('Content-Type: image/jpg');
-}else if($strImageExtName == "tif"){
+}else if($strImageExtName == "jpg" || $strImageExtName == "jpeg"){
+    header('Content-Type: image/jpeg');
+}else if($strImageExtName == "tif" || $strImageExtName == "tiff"){
     header('Content-Type: image/tiff');
 }else if($strImageExtName == "png"){
     header('Content-Type: image/png');
@@ -745,15 +747,15 @@ if (res_getData.next()){
         response.setHeader("Content-disposition", "attachment; filename=\"" + documentName + "\"");
         response.setHeader("Content-Length", String.valueOf(byte_buf.length));
         // Sets the correct content type
-        if(strImageExtName == "bmp"){
+        if(strImageExtName.equalsIgnoreCase("bmp")){
             response.setContentType("image/bmp");
-        }else if(strImageExtName == "jpg"){
-            response.setContentType("image/jpg");
-        }else if(strImageExtName == "tif"){
+        }else if(strImageExtName.equalsIgnoreCase("jpg") || strImageExtName.equalsIgnoreCase("jpeg")){
+            response.setContentType("image/jpeg");
+        }else if(strImageExtName.equalsIgnoreCase("tif") || strImageExtName.equalsIgnoreCase("tiff")){
             response.setContentType("image/tiff");
-        }else if(strImageExtName == "png"){
+        }else if(strImageExtName.equalsIgnoreCase("png")){
             response.setContentType("image/png");
-        }else if(strImageExtName == "pdf"){
+        }else if(strImageExtName.equalsIgnoreCase("pdf")){
             response.setContentType("application/pdf");
         }
         // Write the file back
