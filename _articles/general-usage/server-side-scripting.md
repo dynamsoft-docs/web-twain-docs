@@ -111,61 +111,24 @@ else
 
 #### Save to MS SQL
 
+Create the database and table during deployment. Configure the `DwtSample` connection string in `web.config` with an application account limited to the required database operations.
+
+For example, with SQL Server integrated authentication:
+
+``` xml
+<connectionStrings>
+    <add name="DwtSample" connectionString="Data Source=localhost;Initial Catalog=dwtsample;Integrated Security=SSPI;" providerName="System.Data.SqlClient" />
+</connectionStrings>
+```
+
+Grant the application pool identity only the required `INSERT` and `SELECT` permissions on `uploadedimages`.
+
 ``` csharp
-//Connect to SQL
-String serverName = "YOUR-SERVER-NAME";
-String userName = "test";
-String password = "Aa000000";
-String dbName = "dwtsample";
-String tableName = "uploadedimages";
-System.Data.SqlClient.SqlConnection tmpConn = new System.Data.SqlClient.SqlConnection("Data Source = " + serverName + ";User ID = " + userName + ";Pwd = " + password + ";");
-String sqlCreateDBQuery = string.Format("SELECT database_id FROM sys.databases WHERE Name = '{0}'", dbName);
-using (tmpConn)
-{
-    using (System.Data.SqlClient.SqlCommand sqlCmd = new System.Data.SqlClient.SqlCommand(sqlCreateDBQuery, tmpConn))
-    {
-        tmpConn.Open();
-        object resultObj = sqlCmd.ExecuteScalar();
-        int databaseID = 0;
-        if (resultObj != null)
-        {
-            int.TryParse(resultObj.ToString(), out databaseID);
-        }
-        // Database doesn't exist, create one
-        if (databaseID == 0)
-        {
-            String sql_newdb = "CREATE DATABASE " + dbName;
-            using (System.Data.SqlClient.SqlCommand sqlcmd_newdb = new System.Data.SqlClient.SqlCommand(sql_newdb, tmpConn))
-            {
-                sqlcmd_newdb.ExecuteScalar();
-            }
-        }
-    }
-    tmpConn.Close();
-}
-System.Data.SqlClient.SqlConnection Connection = new System.Data.SqlClient.SqlConnection("Data Source = " + serverName + ";User ID = " + userName + ";Pwd = " + password + ";Initial Catalog =" + dbName + ";");
+String connectionString = System.Configuration.ConfigurationManager.ConnectionStrings["DwtSample"].ConnectionString;
+System.Data.SqlClient.SqlConnection Connection = new System.Data.SqlClient.SqlConnection(connectionString);
 using (Connection)
 {
     Connection.Open();
-    String sql_checkTable = @"IF EXISTS(SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME='" + tableName + "') SELECT 1 ELSE SELECT 0";
-    using (System.Data.SqlClient.SqlCommand sqlcmd_checkTable = new System.Data.SqlClient.SqlCommand(sql_checkTable, Connection))
-    {
-        object result_obj = sqlcmd_checkTable.ExecuteScalar();
-        int table_exists = 0;
-        if (result_obj != null)
-        {
-            int.TryParse(result_obj.ToString(), out table_exists);
-        }
-        // Table doesn't exist, create one
-        if (table_exists == 0)
-        {
-            String sql_newTable = @"CREATE TABLE " + tableName + " (id int NOT NULL IDENTITY (1, 1), document_name varchar(255) NOT NULL, document_data image NOT NULL) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]";
-            using (System.Data.SqlClient.SqlCommand sqlcmd_newTable = new System.Data.SqlClient.SqlCommand(sql_newTable, Connection))
-            {
-                sqlcmd_newTable.ExecuteScalar();
-            }
-        }
-    }
     /**
      * Convert the uploaded file to a byte array
      */
@@ -182,7 +145,7 @@ using (Connection)
     /**
      * Save the byte array to the database
      */
-    String sql_insertData = "INSERT INTO " + tableName + " (document_name, document_data) VALUES (@document_name, @document_data)";
+    String sql_insertData = "INSERT INTO uploadedimages (document_name, document_data) VALUES (@document_name, @document_data)";
     using (System.Data.SqlClient.SqlCommand sqlcmd_insertData = new System.Data.SqlClient.SqlCommand(sql_insertData, Connection))
     {
         sqlcmd_insertData.Parameters.Add("@document_data", System.Data.SqlDbType.Binary, iFileLength).Value = inputBuffer;
@@ -224,50 +187,23 @@ if ($count > 0) {
 
 #### Save to MySQL
 
+Create the database and table during deployment. Set `DWT_DB_HOST`, `DWT_DB_USER`, and `DWT_DB_PASSWORD` in the PHP runtime environment. Use an application account with only the required `INSERT` permission.
+
 ``` php
-// Interacting with MySQL
-$servername = "127.0.0.1";
-$username = "root";
-$password = "awesome";
+// Set these environment variables for a database account with INSERT permission.
+$servername = getenv('DWT_DB_HOST') ?: "127.0.0.1";
+$username = getenv('DWT_DB_USER');
+$password = getenv('DWT_DB_PASSWORD');
+$password = $password === false ? '' : $password;
 $dbname = "dwtsample";
-$tablename = "uploadedimages";
-// Create connection
-$conn = new mysqli($servername, $username, $password);
-// Check connection
+if (!$username || $password === '') {
+    http_response_code(500);
+    exit;
+}
+$conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+    die("Database connection failed.");
 } else {
-    // Check Database Existence
-    $db_selected = mysqli_select_db($conn, $dbname);
-    if(!$db_selected) {
-        // Create database
-        $sql_newDB = "CREATE DATABASE ".$dbname;
-        if ($conn->query($sql_newDB) === TRUE) {
-            // echo "Database created successfully";
-        } else {
-            die("Error creating database: " . $conn->error);
-        }			
-    }
-    mysqli_select_db($conn, $dbname);
-    // Check Table Existence
-    $sql_showtable = "SHOW TABLES LIKE '".$tablename."'";
-    $rowcount = mysqli_num_rows($conn->query($sql_showtable));
-    if ($rowcount > 0) {
-        // echo "the table exists";
-    } else {
-        // sql to create table
-        $sql_newtable = "CREATE TABLE ".$tablename." (
-        id INT(6) UNSIGNED AUTO_INCREMENT PRIMARY KEY, 
-        document_name VARCHAR(30) NOT NULL,
-        document_data longblob NOT NULL,
-        reg_date TIMESTAMP
-        )";
-        if ($conn->query($sql_newtable) === TRUE) {
-        // echo "Table ".$tablename." created successfully";
-        } else {
-            die("Error creating table: " . $conn->error);
-        }
-    }
     $fileTempName = $_FILES['RemoteFile']['tmp_name'];	
     $fileSize = $_FILES['RemoteFile']['size'];
     $fileName = $_FILES['RemoteFile']['name'];
@@ -307,11 +243,12 @@ File repository = (File) servletContext.getAttribute("javax.servlet.context.temp
 // Set factory constraints
 factory.setRepository(repository);
 // Sets the threshold beyond which files are written to disk
-factory.setSizeThreshold(1000000000);
+factory.setSizeThreshold(1024 * 1024);
 // Create a new file upload handler
 ServletFileUpload upload = new ServletFileUpload(factory);
 // Set overall request size constraint
-upload.setSizeMax(-1);
+upload.setFileSizeMax(50L * 1024 * 1024);
+upload.setSizeMax(100L * 1024 * 1024);
 // Parse the request
 List<FileItem> items = upload.parseRequest(request);
 // Process the uploaded items
@@ -336,7 +273,9 @@ while (iter.hasNext()) {
             objWriter.write(System.getProperty( "line.separator" ));
         } 
         catch (Exception e) {
-            e.printStackTrace();
+            application.log("Failed to write upload form fields.", e);
+            response.sendError(500);
+            return;
         }			
     } 
     // Process a file upload
@@ -371,7 +310,9 @@ while (iter.hasNext()) {
                 item.write(uploadedFile);
             } 
             catch (Exception e) {
-                e.printStackTrace();
+                application.log("Failed to save uploaded file.", e);
+                response.sendError(500);
+                return;
             }
             if(_fieldsTXT.exists())
             {
@@ -395,8 +336,11 @@ The code to save the file to Oracle
 
 ``` java
 // Prepare credentials for connecting to Oracle, here we use Oracle express (XE)
-String strDBUser = "dwtDB"; //database,schema name as well
-String strDBPassword = "NotRealPWD";
+String strDBUser = System.getenv("DWT_DB_USER");
+String strDBPassword = System.getenv("DWT_DB_PASSWORD");
+if (strDBUser == null || strDBPassword == null) {
+    throw new IllegalStateException("Configure DWT_DB_USER and DWT_DB_PASSWORD.");
+}
 String strDriverName = "oracle.jdbc.driver.OracleDriver";
 String strConnString = "jdbc:oracle:thin:@127.0.0.1:1521:XE";
 Connection conn=null;
@@ -409,7 +353,9 @@ try
 }
 catch(Exception e)
 {
-    out.println("An exception occurred: " + e.getMessage());
+    application.log("Failed to connect to Oracle.", e);
+    response.sendError(500);
+    return;
 }
 String fileName = "";
 long sizeInBytes = 0;
@@ -421,11 +367,12 @@ File repository = (File) servletContext.getAttribute("javax.servlet.context.temp
 // Set factory constraints
 factory.setRepository(repository);
 // Sets the size threshold beyond which files are written directly to disk.
-factory.setSizeThreshold(1000000000);
+factory.setSizeThreshold(1024 * 1024);
 // Create a new file upload handler
 ServletFileUpload upload = new ServletFileUpload(factory);
 // Set overall request size constraint
-upload.setSizeMax(-1);
+upload.setFileSizeMax(50L * 1024 * 1024);
+upload.setSizeMax(100L * 1024 * 1024);
 // Parse the request
 List<FileItem> items = upload.parseRequest(request);
 // Process the uploaded items
@@ -466,7 +413,10 @@ while (iter.hasNext()) {
         }
     }
     catch(Exception e) 
-    { 	
+    {
+        application.log("Failed to save uploaded file to Oracle.", e);
+        response.sendError(500);
+        return;
     }
 }
 ```
@@ -476,7 +426,11 @@ while (iter.hasNext()) {
 ``` html
 <cfset uploadFolderPath=GetDirectoryFromPath(GetCurrentTemplatePath()) />
 <cfset newFolder=uploadFolderPath & "\Dynamsoft_Upload\" />
-<cffile action="upload" filefield="RemoteFile" destination="#newFolder#" nameconflict="OVERWRITE" />
+<cffile action="upload" filefield="RemoteFile" destination="#newFolder#" nameconflict="MAKEUNIQUE" accept="image/bmp,image/jpeg,image/png,image/tiff,application/pdf" result="uploadResult" />
+<cfif NOT ListFindNoCase("bmp,jpg,jpeg,png,tif,tiff,pdf", uploadResult.serverFileExt)>
+    <cffile action="delete" file="#newFolder#/#uploadResult.serverFile#" />
+    <cfthrow message="Unsupported file type." />
+</cfif>
 ```
 
 ### Upload to Node Express Server
@@ -495,7 +449,6 @@ app.use(function(req, res, next) {
     res.header("Access-Control-Allow-Origin", "*");
     res.header("Access-Control-Allow-Methods", "PUT, POST, GET, DELETE, OPTIONS");
     res.header("Access-Control-Allow-Headers", "*");
-    res.header("Access-Control-Allow-Credentials", true);
     next();
 });
 app.post('/upload', function(req, res) {
@@ -700,7 +653,10 @@ using (System.Data.SqlClient.SqlCommand sqlcmd_getData = new System.Data.SqlClie
         Response.OutputStream.Write(byFileData, 0, byFileData.Length);
     }
     catch (Exception exc)
-    {}
+    {
+        System.Diagnostics.Trace.TraceError("Failed to write downloaded file: {0}", exc);
+        throw;
+    }
     Response.Flush();
     Response.Close();
 }
