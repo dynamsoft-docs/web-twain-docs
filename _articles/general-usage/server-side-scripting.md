@@ -200,10 +200,8 @@ if (!$username || $password === '') {
     http_response_code(500);
     exit;
 }
-$conn = new mysqli($servername, $username, $password, $dbname);
-if ($conn->connect_error) {
-    die("Database connection failed.");
-} else {
+try {
+    $conn = new mysqli($servername, $username, $password, $dbname);
     $fileTempName = $_FILES['RemoteFile']['tmp_name'];	
     $fileSize = $_FILES['RemoteFile']['size'];
     $fileName = $_FILES['RemoteFile']['name'];
@@ -212,13 +210,13 @@ if ($conn->connect_error) {
     fclose($fReadHandle);
     $stmt = $conn->prepare("INSERT INTO uploadedimages (document_name, document_data) VALUES (?, ?)");
     $stmt->bind_param("ss", $fileName, $fileContent);
-    if ($stmt->execute()) {
-        // echo "File saved in db successfully.";
-    } else {
-        die("Error saving file: " . $conn->error);
-    }
-    $stmt->close();
-    $conn->close();
+    $stmt->execute();
+} catch (mysqli_sql_exception $error) {
+    error_log($error->getMessage());
+    http_response_code(500);
+} finally {
+    if (isset($stmt)) $stmt->close();
+    if (isset($conn)) $conn->close();
 }
 ```
 
