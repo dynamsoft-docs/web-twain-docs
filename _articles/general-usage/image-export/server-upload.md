@@ -16,7 +16,7 @@ DWT contains data upload APIs that allow uploading to web servers with just a fe
 
 ## Uploading over `HTTP`
 
-DWT provides a variety of built-in `HTTP ` upload APIs. Here, we demonstrate using [`HTTPUpload()`](/_articles/info/api/WebTwain_IO.md#httpupload)to upload all 
+DWT provides several built-in HTTP upload APIs. The following example uses [`HTTPUpload()`](/_articles/info/api/WebTwain_IO.md#httpupload) to upload all scanned images as a single PDF.
 
 ### Sample Code
 
@@ -60,14 +60,12 @@ DWT provides a variety of built-in `HTTP ` upload APIs. Here, we demonstrate usi
              * @param type Specify the file type
              */
             function upload() {
-                // Create path to server-side script
-                var url = "https://demo.dynamsoft.com/sample-uploads/"; // Path to demo script which has SSL certificate
-                DWTObject.HTTPPort = 433; // Using default HTTPS port, can be modified as needed
-                DWTObject.IfSSL = true; // Enable HTTPS
-                
+                if (!DWTObject) return;
+
+                // The URL's https scheme and 443 port determine HTTPS.
+                var url = "https://demo.dynamsoft.com:443/sample-uploads/";
                 var fileName = "SampleFile.pdf";
-                if (DWTObject) {
-                    DWTObject.SelectAllImages(); 
+                DWTObject.SelectAllImages(); 
                     DWTObject.HTTPUpload(
                         url,
                         DWTObject.SelectedImagesIndices,
@@ -78,10 +76,10 @@ DWT provides a variety of built-in `HTTP ` upload APIs. Here, we demonstrate usi
                             console.log('Successfully uploaded the file');
                         },
                         function(errCode, errString, responseStr) {
-                            console.log(errString);
+                            console.log('Upload failed:', errCode, errString);
+                            console.log('Server response:', responseStr);
                         }
                     );
-                }
             }
         </script>
     </body>
@@ -117,14 +115,15 @@ We use [`HTTPUpload()`](/_articles/info/api/WebTwain_IO.md#httpupload) to perfor
 - Encode the images in the image format specified by `type`. In this case, we call it with the `Dynamsoft.DWT.EnumDWT_ImageType.IT_PDF` enum to encode to PDF.
   - This API supports `BMP` , `JPG` , `TIF` , `PNG` and `PDF` formats. Learn more about supported file formats [here]({{site.getstarted}}filetype.html).
   - Only `TIF`s and `PDF`s support multi-page files, and they use the `Dynamsoft.DWT.EnumDWT_ImageType.IT_TIF` and `Dynamsoft.DWT.EnumDWT_ImageType.IT_PDF` values, respectively.
-- Convert the encoded images into a type specified by the `Dynamsoft.DWT.EnumDWT_UploadDataFormat.Binary` (either binary or Base64 strings). In this case we convert to binary.
+- Convert the encoded images into the format specified by `Dynamsoft.DWT.EnumDWT_UploadDataFormat.Binary` (either binary or Base64). In this case, convert to binary.
 - Create an HTTP Form and perform an asynchronous HTTP (Ajax) request to send the form to the server-side script at the location specified by `url`.
 - Wait for the confirmation from the server, then execute the callback.
+- An empty server response executes `onEmptyResponse`. Any non-empty response, including plain text or an error page, executes `onServerReturnedSomething`; read `responseStr` before deciding whether the upload succeeded. The HTTP status code alone is not used to select the callback.
 - Note that `HTTPUpload()` appends the correct file extension to the file name if it does not detect the correct ending in the `fileName` argument. For example, passing `example.jpg` for a `PDF` results in the file `example.jpg.pdf`, whereas passing the correct `example.pdf` in the first place will not result in changes to the file name.
 
 Before calling `HTTPUpload()`, we first select all images in the buffer using `SelectAllImages()`. `HTTPUpload()` receives the full list of image indices from `SelectedImagesIndices`.
 
-Also, note that `HTTPUpload()` supports `HTTPS` when there is an SSL certificate. In this case, the sample upload site supplies an SSL certificate, so we enable `HTTPS` with `Dynamsoft.DWT.IfSSL = true`. (the default value is `false`)
+With a complete URL such as `https://demo.dynamsoft.com:443/sample-uploads/`, the URL determines the protocol and port. `HTTPPort` and `IfSSL` do not override a full URL. `HTTPPort` and `IfSSL` are properties of the `DWTObject` instance; for relative or host-plus-path URLs, set `DWTObject.HTTPPort` and `DWTObject.IfSSL` before calling `HTTPUpload()`.
 
 DWT provides other `HTTP` uploading APIs as well, such as for specifically uploading multi-page PDFs, or for uploading via `HTTP` post requests, among others. Read more about them in detail in our [API reference](/_articles/info/api/WebTwain_IO.md).
 
@@ -142,8 +141,10 @@ function uploadThroughAJAX(imageBufferIndices, fileFormat) {
             var fileName = "SampleFile" + getExtension(fileFormat);
             var formData = new FormData();
             formData.append('RemoteFile', result, fileName);
-            var response = await fetch(url, {method: "POST", body: formData});
-            // Check response
+            fetch(url, {method: "POST", body: formData})
+                .then(function(response) { return response.text(); })
+                .then(function(text) { console.log('Server response:', text); })
+                .catch(function(error) { console.log(error); });
         },
         function(errorCode, errorString) {
             console.log(errorString);
@@ -175,13 +176,17 @@ APIs used:
 
 #### Explanation
 
-The only DWT API used in this example is [`ConvertToBlob()`](/_articles/info/api/WebTwain_IO.md#converttoblob), which takes care of file format encoding and binary conversion of the images, with a given array of image buffer indices and a file format enum.
+The only DWT API used in this example is [`ConvertToBlob()`](/_articles/info/api/WebTwain_IO.md#converttoblob), which encodes the images in the format specified by the given [`EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype) for the supplied image buffer indices.
 
 ## Uploading over FTP
 
 Aside from `HTTP`, DWT also supports `FTP`, which is much simpler to use. The [`FTPUpload()`](/_articles/info/api/WebTwain_IO.md#ftpupload) is used to upload a single image like so:
 
+> [!WARNING]
+> Do not embed FTP credentials in browser code for a public or shared application. Credentials sent or stored in the page can be read by users or tools. Obtain credentials from a trusted server-side workflow instead.
+
 ``` javascript
+var imageIndex = 0;
 DWTObject.FTPUserName = 'username';
 DWTObject.FTPPort = 21;
 DWTObject.FTPPassword = 'password';
@@ -229,9 +234,11 @@ Check out how to use the Uploader in the following code snippets
     </head>
 
     <body>
+        <div id="dwtcontrolContainer"></div>
         <div id="processbar" style="width:0%;height: 10px;background-color: blue;"></div>
         <button onclick="useUploader(DWTObject.SelectedImagesIndices, Dynamsoft.DWT.EnumDWT_ImageType.IT_PDF);">UseUploader</button>
         <script type="text/javascript">
+            var DWTObject;
             var dsUploadManager;
 
             Dynamsoft.DWT.RegisterEvent("OnWebTwainReady", function () {
@@ -268,6 +275,23 @@ Check out how to use the Uploader in the following code snippets
                         // Run the Job
                         dsUploadManager.Run(job);
                     }, function () { });
+                }
+            }
+
+            function getExtension(type) {
+                switch (type) {
+                    case Dynamsoft.DWT.EnumDWT_ImageType.IT_BMP:
+                        return '.bmp';
+                    case Dynamsoft.DWT.EnumDWT_ImageType.IT_JPG:
+                        return '.jpg';
+                    case Dynamsoft.DWT.EnumDWT_ImageType.IT_TIF:
+                        return '.tif';
+                    case Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG:
+                        return '.png';
+                    case Dynamsoft.DWT.EnumDWT_ImageType.IT_PDF:
+                        return '.pdf';
+                    default:
+                        return '.unknown';
                 }
             }
             </script>
