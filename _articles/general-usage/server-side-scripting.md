@@ -189,6 +189,16 @@ if ($count > 0) {
 
 Create the database and table during deployment. Set `DWT_DB_HOST`, `DWT_DB_USER`, and `DWT_DB_PASSWORD` in the PHP runtime environment. Use an application account with only the required `INSERT` permission.
 
+For example, create a filename column that can hold long client-supplied names:
+
+``` sql
+CREATE TABLE uploadedimages (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    document_name VARCHAR(255) NOT NULL,
+    document_data LONGBLOB NOT NULL
+);
+```
+
 ``` php
 // Set these environment variables for a database account with INSERT permission.
 $servername = getenv('DWT_DB_HOST') ?: "127.0.0.1";
@@ -554,7 +564,7 @@ The following code uses ASP. NET (CSharp)
 <system.net>
 <mailSettings>
     <smtp from="***@gmail.com">
-        <network host="smtp.gmail.com" port="25" userName="***@gmail.com" password="***" enableSsl="true"/>
+        <network host="smtp.gmail.com" port="587" userName="***@gmail.com" password="***" enableSsl="true"/>
     </smtp>
 </mailSettings>
 </system.net>
@@ -717,7 +727,7 @@ echo $documentData;
 
 #### Get a file out of Oracle
 
-> Check out [Save to Oracle](#save-to-oracle) for code on making the connection to MySQL.
+> Check out [Save to Oracle](#save-to-oracle) for code on making the connection to Oracle.
 
 ``` java
 // ...Code to connect to Oracle
