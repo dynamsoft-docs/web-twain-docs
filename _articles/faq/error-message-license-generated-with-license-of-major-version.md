@@ -24,4 +24,4 @@ You are trying to use a product key for a different major version.
 
 ### Resolution
 
-Make sure you have the correct license set in the proper configuration. If you have doubts or questions, you can contact <a href="mailto:support@dynamsoft.com" target="_blank">Dynamsoft Support</a>.
+Make sure you have the correct license set in the proper configuration. If you are moving to a new major version, [request a license upgrade](/_articles/faq/upgrade-to-latest-version.md). If you have doubts or questions, you can contact <a href="mailto:support@dynamsoft.com" target="_blank">Dynamsoft Support</a>.
