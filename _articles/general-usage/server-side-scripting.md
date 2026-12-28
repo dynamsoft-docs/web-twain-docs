@@ -294,12 +294,14 @@ if ($conn->connect_error) {
     $fReadHandle = fopen($fileTempName, 'rb');
     $fileContent = fread($fReadHandle, $fileSize);
     fclose($fReadHandle);
-    $sql_insertdata = "INSERT INTO ".$tablename." (document_name,document_data) VALUES ('".$fileName."','".addslashes($fileContent)."')";
-    if ($conn->query($sql_insertdata) === TRUE) {
+    $stmt = $conn->prepare("INSERT INTO uploadedimages (document_name, document_data) VALUES (?, ?)");
+    $stmt->bind_param("ss", $fileName, $fileContent);
+    if ($stmt->execute()) {
         // echo "File saved in db successfully.";
     } else {
         die("Error saving file: " . $conn->error);
     }
+    $stmt->close();
     $conn->close();
 }
 ```
@@ -672,9 +674,10 @@ Response.WriteFile(fileInfo.FullName);
 ``` csharp
 // ...Code to connect to MS SQL
 // `strImageID` specify the file to download
-String sql_getData = "SELECT * FROM " + tableName + " WHERE id = " + strImageID;
+String sql_getData = "SELECT * FROM " + tableName + " WHERE id = @id";
 using (System.Data.SqlClient.SqlCommand sqlcmd_getData = new System.Data.SqlClient.SqlCommand(sql_getData, Connection))
 {
+    sqlcmd_getData.Parameters.Add("@id", System.Data.SqlDbType.Int).Value = Convert.ToInt32(strImageID);
     System.Data.SqlClient.SqlDataReader sdrRecordset = sqlcmd_getData.ExecuteReader();
     sdrRecordset.Read();
     String imgName = sdrRecordset["document_name"].ToString();
@@ -722,8 +725,15 @@ using (System.Data.SqlClient.SqlCommand sqlcmd_getData = new System.Data.SqlClie
 ``` php
 // ...Code to connect to MySQL
 // `$strImageID` specify the file to download
-$sql_getData = "SELECT * FROM ".$tablename." WHERE id = ".$strImageID;
-$result = $conn->query($sql_getData);
+$imageId = filter_var($strImageID, FILTER_VALIDATE_INT);
+if ($imageId === false) {
+    http_response_code(400);
+    exit;
+}
+$stmt = $conn->prepare("SELECT * FROM uploadedimages WHERE id = ?");
+$stmt->bind_param("i", $imageId);
+$stmt->execute();
+$result = $stmt->get_result();
 if ($result->num_rows > 0) {
     // output data of each row
     while($row = $result->fetch_assoc()) {
@@ -732,6 +742,7 @@ if ($result->num_rows > 0) {
         $documentData = $row["document_data"];
     }
 }
+$stmt->close();
 $conn->close();
 //Begin writing headers
 header("Content-Description: File Transfer");
@@ -763,8 +774,10 @@ echo $documentData;
 ``` java
 // ...Code to connect to Oracle
 // `strImageID` specify the file to download
-Statement sql_getData = conn.createStatement(); 
-ResultSet res_getData = sql_getData.executeQuery("select * from dwtsample where id =" + strImageID);
+int imageId = Integer.parseInt(strImageID);
+PreparedStatement sql_getData = conn.prepareStatement("select * from dwtsample where id = ?");
+sql_getData.setInt(1, imageId);
+ResultSet res_getData = sql_getData.executeQuery();
 
 String documentName = "";
 String strImageExtName = "";
