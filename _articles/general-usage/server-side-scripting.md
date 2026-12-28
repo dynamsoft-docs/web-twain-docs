@@ -435,6 +435,8 @@ while (iter.hasNext()) {
 
 ### Upload to Node Express Server
 
+Install Express and formidable 3.x with `npm install express formidable@^3`.
+
 ``` javascript
 var formidable = require('formidable');
 var util = require('util');
@@ -456,11 +458,11 @@ app.post('/upload', function(req, res) {
     form.parse(req, function(err, fields, files) {
         if (err || !files.RemoteFile) return res.status(400).end();
         var file = Array.isArray(files.RemoteFile) ? files.RemoteFile[0] : files.RemoteFile;
-        var fileName = file.originalFilename || file.name;
+        var fileName = file.originalFilename;
         if (!/^[\p{L}\p{N}_() -]+\.(bmp|jpe?g|png|tiff?|pdf)$/iu.test(fileName)) {
             return res.status(400).end();
         }
-        fs.copyFile(file.filepath || file.path, path.join(uploadDirectory, fileName), function(err) {
+        fs.copyFile(file.filepath, path.join(uploadDirectory, fileName), function(err) {
             if (err) return res.status(500).end();
             res.end();
         });
