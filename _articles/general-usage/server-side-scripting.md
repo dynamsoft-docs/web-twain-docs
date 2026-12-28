@@ -519,39 +519,39 @@ public Boolean Upload()
 
 ### Upload to Azure
 
+Install the `Azure.Storage.Blobs` NuGet package and create the `dwt` container. Store a Shared Key connection string with `DefaultEndpointsProtocol=https` in the protected `AzureStorage` setting in `web.config`. If you specify `BlobEndpoint`, use an HTTPS URL. Do not commit the connection string to source control.
+
+The SDK includes the signed service version (`sv`) in the SAS URL. Return the URL over HTTPS only after verifying that the caller may write to the requested blob.
+
 ``` csharp
-DateTime utc = DateTime.Now.ToUniversalTime();
-// (1) Prepare your data
-String accountName = "dynamsoft";
-String accountKey = "";
-String baseUrl = "http://dynamsoft.blob.core.windows.net/dwt/";
 String resourceName = Request["imageName"];
-String path = "/dwt";
-DateTime utc_start = utc.AddSeconds(-10); // 10 seconds before
-String start = utc_start.GetDateTimeFormats('s')[0].ToString() + ".0000000Z";
-DateTime utc_expires = utc.AddSeconds(1200);// 20 minutes later
-String expires = utc_expires.GetDateTimeFormats('s')[0].ToString() + ".0000000Z";
-// (2) generate signature
-String strToSign1 = "w";
-String strToSign2 = start;
-String strToSign3 = expires;
-String strToSign4 = "/" + accountName + path;
-String strToSign5 = "";
-String strSign = String.Format("{0}\n{1}\n{2}\n{3}\n{4}", strToSign1, strToSign2, strToSign3, strToSign4, strToSign5);
-// decoding
-byte[] tobedecodedbytes = System.Convert.FromBase64String(accountKey);
-System.Security.Cryptography.HMACSHA256 hmac = new System.Security.Cryptography.HMACSHA256(tobedecodedbytes);
-hmac.Initialize();
-byte[] buffer = Encoding.UTF8.GetBytes(strSign);
-byte[] arrMAC = hmac.ComputeHash(buffer);
-String strSig = System.Convert.ToBase64String(arrMAC);
-// (3) generate SAS the query 
-start = Server.UrlEncode(start);
-expires = Server.UrlEncode(expires);
-strSig = Server.UrlEncode(strSig);
-String strParams = String.Format("sp=w&st={0}&se={1}&sr=c&sig={2}", start, expires, strSig);
-String url = baseUrl + resourceName + "?" + strParams;
-Response.Write(url);
+if (String.IsNullOrEmpty(resourceName) || !System.Text.RegularExpressions.Regex.IsMatch(
+    resourceName.ToLowerInvariant(), @"\A[\p{L}\p{N}_() -]+\.(bmp|jpe?g|png|tiff?|pdf)\z"))
+{
+    Response.StatusCode = 400;
+    return;
+}
+String connectionString = System.Configuration.ConfigurationManager
+    .ConnectionStrings["AzureStorage"].ConnectionString;
+var serviceClient = new Azure.Storage.Blobs.BlobServiceClient(connectionString);
+var blobClient = serviceClient.GetBlobContainerClient("dwt").GetBlobClient(resourceName);
+if (blobClient.Uri.Scheme != Uri.UriSchemeHttps)
+    throw new InvalidOperationException("Configure AzureStorage with an HTTPS Blob endpoint.");
+var sasBuilder = new Azure.Storage.Sas.BlobSasBuilder
+{
+    BlobContainerName = "dwt",
+    BlobName = resourceName,
+    Resource = "b",
+    Protocol = Azure.Storage.Sas.SasProtocol.Https,
+    StartsOn = DateTimeOffset.UtcNow.AddMinutes(-5),
+    ExpiresOn = DateTimeOffset.UtcNow.AddMinutes(20)
+};
+sasBuilder.SetPermissions(
+    Azure.Storage.Sas.BlobSasPermissions.Create | Azure.Storage.Sas.BlobSasPermissions.Write);
+if (!blobClient.CanGenerateSasUri)
+    throw new InvalidOperationException("Configure AzureStorage with shared-key credentials to generate a SAS.");
+Response.ContentType = "text/plain";
+Response.Write(blobClient.GenerateSasUri(sasBuilder).AbsoluteUri);
 ```
 
 ### Resend the uploaded file by email
