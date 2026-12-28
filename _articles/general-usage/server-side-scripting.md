@@ -28,7 +28,11 @@ HttpFileCollection files = HttpContext.Current.Request.Files;
  * Writes the file to the disk
  */
 HttpPostedFile uploadfile = files["RemoteFile"];
-strImageName = uploadfile.FileName;
+strImageName = System.IO.Path.GetFileName(uploadfile.FileName);
+if (String.IsNullOrWhiteSpace(strImageName) || strImageName == "." || strImageName == "..")
+{
+    throw new ArgumentException("Invalid file name.");
+}
 string strImageSavePath = Server.MapPath(".") + "\\Dynamsoft_Upload\\";
 if (!System.IO.Directory.Exists(strImageSavePath))
 {
@@ -83,6 +87,9 @@ if (range != null)
             Directory.CreateDirectory(Server.MapPath(".") + "\\Images");
     if (filename == null || filename == "")
         filename = uploadfile.FileName;
+    filename = System.IO.Path.GetFileName(filename);
+    if (String.IsNullOrWhiteSpace(filename) || filename == "." || filename == "..")
+        throw new ArgumentException("Invalid file name.");
     if (uploadfile != null)
     {
         if (!Directory.Exists(Server.MapPath(".") + "\\Images"))
@@ -123,6 +130,9 @@ else
     {
         filename = uploadfile.FileName;
     }
+    filename = System.IO.Path.GetFileName(filename);
+    if (String.IsNullOrWhiteSpace(filename) || filename == "." || filename == "..")
+        throw new ArgumentException("Invalid file name.");
     uploadfile.SaveAs(Server.MapPath(".") + "\\Images\\" + filename);
 }
 ```
@@ -218,7 +228,12 @@ using (Connection)
 ``` php
 $fileTempName = $_FILES['RemoteFile']['tmp_name'];
 $fileSize = $_FILES['RemoteFile']['size'];
-$fileName = "Dynamsoft_Upload\\" . $_FILES['RemoteFile']['name'];
+$fileName = basename(str_replace('\\', '/', $_FILES['RemoteFile']['name']));
+if ($fileName === '' || $fileName === '.' || $fileName === '..') {
+    http_response_code(400);
+    exit;
+}
+$fileName = "Dynamsoft_Upload\\" . $fileName;
 $fileName = iconv("UTF-8", "gb2312", $fileName);
 $count = count($_POST);
 if ($count > 0) {
@@ -376,10 +391,14 @@ while (iter.hasNext()) {
         }
         String fieldName = item.getFieldName();
         fileName = item.getName();
+        if (fileName != null) {
+            fileName = fileName.replace('\\', '/');
+            fileName = fileName.substring(fileName.lastIndexOf('/') + 1);
+        }
         String contentType = item.getContentType();
         boolean isInMemory = item.isInMemory();
         sizeInBytes = item.getSize();
-        if(fileName!=null && sizeInBytes!=0){
+        if(fileName!=null && !fileName.equals(".") && !fileName.equals("..") && sizeInBytes!=0){
             String _temp_Name2 = application.getRealPath("/Dynamsoft_Upload/" + fileName);
             File uploadedFile = new File(_temp_Name2);
             if(!uploadedFile.exists())
@@ -506,6 +525,7 @@ var formidable = require('formidable');
 var util = require('util');
 var express = require('express');
 var fs = require('fs');
+var path = require('path');
 var app = express();
 app.use(express.static(__dirname));
 app.use(function(req, res, next) {
@@ -520,7 +540,11 @@ app.post('/upload', function(req, res) {
     form.parse(req, function(err, fields, files) {
         fs.readFile(files.RemoteFile.path, function(err, data) {
             // save file from temp dir to new dir
-            var newPath = __dirname + "/uploaded/" + files.RemoteFile.name;
+            var fileName = path.basename(files.RemoteFile.name.replace(/\\/g, '/'));
+            if (!fileName || fileName === '.' || fileName === '..') {
+                return res.status(400).end();
+            }
+            var newPath = path.join(__dirname, "uploaded", fileName);
             fs.writeFile(newPath, data, function(err) {
                 if (err) throw err;
                 console.log('file saved');
@@ -555,7 +579,12 @@ public Boolean Upload()
         var file = files[i];
         if (file.ContentLength > 0)
         {
-            var filePath = Path.Combine(uploads, file.FileName);
+            var fileName = Path.GetFileName(file.FileName);
+            if (String.IsNullOrWhiteSpace(fileName) || fileName == "." || fileName == "..")
+            {
+                continue;
+            }
+            var filePath = Path.Combine(uploads, fileName);
             file.SaveAs(filePath);
             fileUploaded = true;
         }
