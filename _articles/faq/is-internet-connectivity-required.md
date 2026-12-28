@@ -25,3 +25,5 @@ Option #2: Host the license server program on your own server machine
 
 Option #3: Discuss custom licensing with Dynamsoft
 - If neither of the above options is desired, we can also provide a non-tracking offline license with a trust-based agreement signed by both parties. Please <a href="https://www.dynamsoft.com/company/contact/" target="_blank">contact us</a> to discuss it.
+
+All Dynamsoft products, including Dynamsoft Document Viewer (a separate product), support offline and self-hosted licenses. With either one, nothing contacts Dynamsoft's servers. For details and pricing, contact <a href="mailto:sales@dynamsoft.com">sales@dynamsoft.com</a>.
