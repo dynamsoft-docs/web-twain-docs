@@ -598,7 +598,7 @@ data.Dispose();
 
 ## Download a file
 
-The following scripts are used for [downloading from a URL which points to a server-side script](/_articles/general-usage/scanner-image-acquisition.md#the-url-points-to-a-server-side-script)
+The following scripts are used for [downloading from a URL which points to a server-side script](/_articles/extended-usage/file-import.md#downloading-files-over-https)
 
 ### Download via CSharp
 
