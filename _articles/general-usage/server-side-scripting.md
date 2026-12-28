@@ -17,6 +17,10 @@ As mentioned in our [image upload guide](/_articles/general-usage/image-export/s
 
 The following assumes the default `RemoteFile` is used and that [extra Form fields](/_articles/info/api/WebTwain_IO.md#sethttpformfield) might accompany the file.
 
+When you save a file locally in Dynamic Web TWAIN and a file with the same name already exists, Dynamic Web TWAIN asks whether to overwrite it.
+
+For the server-side upload examples below, disable script execution and direct HTTP access to `Dynamsoft_Upload` in your web server before accepting uploads. The filename checks allow a single image or PDF extension but do not verify file contents. Validate the actual format before using uploaded files.
+
 ### Upload via CSharp
 
 #### Regular upload
@@ -29,7 +33,8 @@ HttpFileCollection files = HttpContext.Current.Request.Files;
  */
 HttpPostedFile uploadfile = files["RemoteFile"];
 strImageName = System.IO.Path.GetFileName(uploadfile.FileName);
-if (String.IsNullOrWhiteSpace(strImageName) || strImageName == "." || strImageName == "..")
+if (strImageName != uploadfile.FileName || !System.Text.RegularExpressions.Regex.IsMatch(
+    strImageName.ToLowerInvariant(), @"\A[\p{L}\p{N}_() -]+\.(bmp|jpe?g|png|tiff?|pdf)\z"))
 {
     throw new ArgumentException("Invalid file name.");
 }
@@ -38,12 +43,12 @@ if (!System.IO.Directory.Exists(strImageSavePath))
 {
     System.IO.Directory.CreateDirectory(strImageSavePath);
 }
-String strInputFile = strImageSavePath + strImageName;
+String strInputFile = System.IO.Path.Combine(strImageSavePath, strImageName);
 uploadfile.SaveAs(strInputFile);
 /**
  * The following writes the fields to a file
  */
-string path = strInputFile.Substring(0, strInputFile.Length - 4) + "_1.txt";
+string path = System.IO.Path.Combine(strImageSavePath, System.IO.Path.GetFileNameWithoutExtension(strImageName) + "_1.txt");
 int fieldsCount = HttpContext.Current.Request.Form.Count;
 if(fieldsCount > 0){
     if (!System.IO.File.Exists(path))
@@ -69,6 +74,17 @@ if(fieldsCount > 0){
 String filename = Request["filename"];
 String range = Request.Headers["Content-Range"];
 String md5 = Request.Headers["dwt-md5"];
+HttpPostedFile uploadfile = HttpContext.Current.Request.Files["RemoteFile"];
+if (uploadfile == null)
+    throw new ArgumentException("Missing upload file.");
+if (String.IsNullOrEmpty(filename))
+    filename = uploadfile.FileName;
+if (!System.Text.RegularExpressions.Regex.IsMatch(filename.ToLowerInvariant(),
+    @"\A[\p{L}\p{N}_() -]+\.(bmp|jpe?g|png|tiff?|pdf)\z"))
+    throw new ArgumentException("Invalid file name.");
+string uploadDirectory = Server.MapPath("./Dynamsoft_Upload");
+Directory.CreateDirectory(uploadDirectory);
+string strImageName = Path.Combine(uploadDirectory, filename);
 if (range != null)
 {
     /**
@@ -80,60 +96,16 @@ if (range != null)
     start = Convert.ToInt32(ary[0]);
     end = Convert.ToInt32(ary[1]);
     size = Convert.ToInt32(ary[2]);
-    String strImageName = "";
-    HttpFileCollection files = HttpContext.Current.Request.Files;
-    HttpPostedFile uploadfile = files["RemoteFile"];
-        if (!Directory.Exists(Server.MapPath(".") + "\\Images"))
-            Directory.CreateDirectory(Server.MapPath(".") + "\\Images");
-    if (filename == null || filename == "")
-        filename = uploadfile.FileName;
-    filename = System.IO.Path.GetFileName(filename);
-    if (String.IsNullOrWhiteSpace(filename) || filename == "." || filename == "..")
-        throw new ArgumentException("Invalid file name.");
-    if (uploadfile != null)
+    using (FileStream fs = new FileStream(strImageName, FileMode.OpenOrCreate, FileAccess.Write, FileShare.ReadWrite))
     {
-        if (!Directory.Exists(Server.MapPath(".") + "\\Images"))
-            Directory.CreateDirectory(Server.MapPath(".") + "\\Images");
-        strImageName = Server.MapPath(".") + "\\Images\\" + filename;
-        Stream ifs = uploadfile.InputStream;
-        byte[] bytes = null;
-        bytes = new byte[ifs.Length];
-        ifs.Read(bytes, 0, (int)ifs.Length);
-        FileStream fs;
-        if (File.Exists(strImageName))
-        {
-            fs = new FileStream(strImageName, FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
-        }
-        else
-        {
-            fs = new FileStream(strImageName, FileMode.Create, FileAccess.Write, FileShare.ReadWrite);
-        }
-        if (start > fs.Length)
-        {
-            fs.Seek(0, SeekOrigin.End);
-
-            for (long i = 0; i < (fs.Length - start); i++)
-                fs.WriteByte(0);
-        }
         fs.Seek(start, SeekOrigin.Begin);
-        fs.Write(bytes, 0, bytes.Length);
-        fs.Flush();
-        fs.Close();
+        uploadfile.InputStream.CopyTo(fs);
     }
 }
 else
 {
     // Compatible with regular uploads
-    HttpFileCollection files = HttpContext.Current.Request.Files;
-    HttpPostedFile uploadfile = files["RemoteFile"];
-    if (filename == null || filename == "")
-    {
-        filename = uploadfile.FileName;
-    }
-    filename = System.IO.Path.GetFileName(filename);
-    if (String.IsNullOrWhiteSpace(filename) || filename == "." || filename == "..")
-        throw new ArgumentException("Invalid file name.");
-    uploadfile.SaveAs(Server.MapPath(".") + "\\Images\\" + filename);
+    uploadfile.SaveAs(strImageName);
 }
 ```
 
@@ -227,34 +199,27 @@ using (Connection)
 
 ``` php
 $fileTempName = $_FILES['RemoteFile']['tmp_name'];
-$fileSize = $_FILES['RemoteFile']['size'];
-$fileName = basename(str_replace('\\', '/', $_FILES['RemoteFile']['name']));
-if ($fileName === '' || $fileName === '.' || $fileName === '..') {
+$fileName = $_FILES['RemoteFile']['full_path'] ?? $_FILES['RemoteFile']['name'];
+if (!preg_match('/\A[\p{L}\p{N}_() -]+\.(bmp|jpe?g|png|tiff?|pdf)\z/iu', $fileName)) {
     http_response_code(400);
     exit;
 }
-$fileName = "Dynamsoft_Upload\\" . $fileName;
-$fileName = iconv("UTF-8", "gb2312", $fileName);
+$uploadDirectory = __DIR__ . '/Dynamsoft_Upload/';
+if ((!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0750)) ||
+    !move_uploaded_file($fileTempName, $uploadDirectory . $fileName)) {
+    http_response_code(500);
+    exit;
+}
 $count = count($_POST);
 if ($count > 0) {
-    $_fieldsTXT = fopen(substr($fileName, 0, strlen($fileName) - 4) . "_1.txt", "w");
+    $_fieldsTXT = fopen($uploadDirectory . pathinfo($fileName, PATHINFO_FILENAME) . "_1.txt", "w");
     $_fields = "";
     foreach ($_POST as $key => $value) {
         $_fields = "FieldsTrue:";
         fwrite($_fieldsTXT, $key . " :  " . $value . PHP_EOL);
     }
+    fclose($_fieldsTXT);
 }
-
-if (file_exists($fileName)) {
-    $fWriteHandle = fopen($fileName, 'w');
-} else {
-    $fWriteHandle = fopen($fileName, 'w');
-}
-
-$fReadHandle = fopen($fileTempName, 'rb');
-$fileContent = fread($fReadHandle, $fileSize);
-fwrite($fWriteHandle, $fileContent);
-fclose($fWriteHandle);
 ```
 
 #### Save to MySQL
@@ -354,13 +319,9 @@ Iterator<FileItem> iter = items.iterator();
 String _fields = "";
 String fileName = "";
 long sizeInBytes = 0;
-String _temp_Name = application.getRealPath("/Dynamsoft_Upload");
-File _fieldsTXT = new File(_temp_Name);
-if(!_fieldsTXT.exists())
-{
-    boolean result = _fieldsTXT.createNewFile();
-    System.out.println("File create result:"+result);
-}
+File uploadDirectory = new File(application.getRealPath("/Dynamsoft_Upload"));
+java.nio.file.Files.createDirectories(uploadDirectory.toPath());
+File _fieldsTXT = File.createTempFile("fields-", ".tmp", uploadDirectory);
 Writer objWriter = new BufferedWriter(new FileWriter(_fieldsTXT));
 while (iter.hasNext()) {
     FileItem item = iter.next();
@@ -391,16 +352,16 @@ while (iter.hasNext()) {
         }
         String fieldName = item.getFieldName();
         fileName = item.getName();
-        if (fileName != null) {
-            fileName = fileName.replace('\\', '/');
-            fileName = fileName.substring(fileName.lastIndexOf('/') + 1);
+        if (fileName == null || !fileName.matches("(?i)[\\p{L}\\p{N}_() -]+\\.(bmp|jpe?g|png|tiff?|pdf)")) {
+            _fieldsTXT.delete();
+            response.sendError(400, "Invalid file name.");
+            return;
         }
         String contentType = item.getContentType();
         boolean isInMemory = item.isInMemory();
         sizeInBytes = item.getSize();
-        if(fileName!=null && !fileName.equals(".") && !fileName.equals("..") && sizeInBytes!=0){
-            String _temp_Name2 = application.getRealPath("/Dynamsoft_Upload/" + fileName);
-            File uploadedFile = new File(_temp_Name2);
+        if(sizeInBytes != 0){
+            File uploadedFile = new File(uploadDirectory, fileName);
             if(!uploadedFile.exists())
             {
                 boolean result = uploadedFile.createNewFile();
@@ -414,8 +375,8 @@ while (iter.hasNext()) {
             }
             if(_fieldsTXT.exists())
             {
-                String _temp_Name3 = application.getRealPath("/action/Dynamsoft_Upload/" + fileName.substring(0,fileName.length()-4) + "_1.txt");
-                _fieldsTXT.renameTo(new File(_temp_Name3));
+                String fieldsName = fileName.substring(0, fileName.lastIndexOf('.')) + "_1.txt";
+                _fieldsTXT.renameTo(new File(uploadDirectory, fieldsName));
             }
         }
     }
@@ -527,7 +488,9 @@ var express = require('express');
 var fs = require('fs');
 var path = require('path');
 var app = express();
-app.use(express.static(__dirname));
+var uploadDirectory = path.join(__dirname, 'Dynamsoft_Upload');
+fs.mkdirSync(uploadDirectory, { recursive: true });
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(function(req, res, next) {
     res.header("Access-Control-Allow-Origin", "*");
     res.header("Access-Control-Allow-Methods", "PUT, POST, GET, DELETE, OPTIONS");
@@ -538,18 +501,15 @@ app.use(function(req, res, next) {
 app.post('/upload', function(req, res) {
     var form = new formidable.IncomingForm();
     form.parse(req, function(err, fields, files) {
-        fs.readFile(files.RemoteFile.path, function(err, data) {
-            // save file from temp dir to new dir
-            var fileName = path.basename(files.RemoteFile.name.replace(/\\/g, '/'));
-            if (!fileName || fileName === '.' || fileName === '..') {
-                return res.status(400).end();
-            }
-            var newPath = path.join(__dirname, "uploaded", fileName);
-            fs.writeFile(newPath, data, function(err) {
-                if (err) throw err;
-                console.log('file saved');
-                res.end();
-            });
+        if (err || !files.RemoteFile) return res.status(400).end();
+        var file = Array.isArray(files.RemoteFile) ? files.RemoteFile[0] : files.RemoteFile;
+        var fileName = file.originalFilename || file.name;
+        if (!/^[\p{L}\p{N}_() -]+\.(bmp|jpe?g|png|tiff?|pdf)$/iu.test(fileName)) {
+            return res.status(400).end();
+        }
+        fs.copyFile(file.filepath || file.path, path.join(uploadDirectory, fileName), function(err) {
+            if (err) return res.status(500).end();
+            res.end();
         });
     });
 })
@@ -568,7 +528,7 @@ public Boolean Upload()
 {
     HttpFileCollectionBase files = HttpContext.Request.Files;
     HttpPostedFileBase uploadfile = files.Get("RemoteFile");
-    var uploads = Path.Combine(HostingEnvironment.ApplicationPhysicalPath,"UploadedImages");
+    var uploads = Path.Combine(HostingEnvironment.ApplicationPhysicalPath, "Dynamsoft_Upload");
     if (!Directory.Exists(uploads))
     {
         Directory.CreateDirectory(uploads);
@@ -580,7 +540,8 @@ public Boolean Upload()
         if (file.ContentLength > 0)
         {
             var fileName = Path.GetFileName(file.FileName);
-            if (String.IsNullOrWhiteSpace(fileName) || fileName == "." || fileName == "..")
+            if (fileName != file.FileName || !System.Text.RegularExpressions.Regex.IsMatch(
+                fileName.ToLowerInvariant(), @"\A[\p{L}\p{N}_() -]+\.(bmp|jpe?g|png|tiff?|pdf)\z"))
             {
                 continue;
             }
