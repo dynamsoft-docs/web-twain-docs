@@ -553,13 +553,13 @@ The following code uses ASP. NET (CSharp)
 * Configure the server (Gmail as an example)
 
 ``` xml
-‹system.net›
-‹mailSettings›
-    ‹smtp from="***@gmail.com"›
-        ‹network host="smtp.gmail.com" port="25" userName="***@gmail.com" password="***" enableSsl="true"/›
-    ‹/smtp›
-‹/mailSettings›
-‹/system.net›
+<system.net>
+<mailSettings>
+    <smtp from="***@gmail.com">
+        <network host="smtp.gmail.com" port="25" userName="***@gmail.com" password="***" enableSsl="true"/>
+    </smtp>
+</mailSettings>
+</system.net>
 ```
 
 * Make use of the `System.Net.Mail` namespace 
