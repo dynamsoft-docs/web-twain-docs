@@ -24,6 +24,6 @@ Please refer to the upgrade guide and the release notes below to update your app
 
 [Dynamic Web TWAIN Schedule - Stable Release](/_articles/info/schedule/Stable.md){:target="_blank"}
 
-Once you are ready to upgrade, please send an email to <a href="mailto:sales@dynamsoft.com">sales@dynamsoft.com</a> requesting the upgrade be done.
+Most license keys work only with their own major version. If yours does, once you are ready to upgrade, please send an email to <a href="mailto:sales@dynamsoft.com">sales@dynamsoft.com</a> requesting the upgrade be done. The upgrade is [free if you have a valid annual maintenance contract](/_articles/faq/free-upgrade.md).
 
 Please note that once your license is upgraded, the old license will be revoked within 60 days.
