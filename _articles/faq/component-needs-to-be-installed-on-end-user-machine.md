@@ -7,7 +7,7 @@ keywords: Dynamic Web TWAIN, Project Deployment and End-user Installation, insta
 breadcrumbText: Is there any component of the Dynamic Web TWAIN SDK that needs to be installed on end-user machines?
 description: Is there any component of the Dynamic Web TWAIN SDK that needs to be installed on end-user machines?
 date: 2021-12-11 06:47:21 +0000
-last_modified: 2026-07-30 09:31:25 +0000
+last_modified: 2026-12-28 00:00:00 +0000
 ---
 
 View all FAQs about [Project Deployment and End-user Installation](
