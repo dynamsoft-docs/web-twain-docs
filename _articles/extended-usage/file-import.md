@@ -308,6 +308,7 @@ Base64 strings handle similarly to Blobs, but with [`LoadImageFromBase64Binary()
                                 function (result) {
                                     DWTObject.LoadImageFromBase64Binary(
                                         result.getData(0, result.getLength()),
+                                        Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG,
                                         function () {
                                             console.log(
                                                 "Successfully loaded image from Base64 string"

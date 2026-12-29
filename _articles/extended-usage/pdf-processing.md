@@ -51,7 +51,7 @@ DWTObject.IfShowFileDialog = true;
 DWTObject.Addon.PDF.SetReaderOptions({
     convertMode: Dynamsoft.DWT.EnumDWT_ConvertMode.CM_RENDERALL,
     renderOptions:{
-        renderAnnotations: true;
+        renderAnnotations: true
     }
 });
 DWTObject.LoadImageEx("", Dynamsoft.DWT.EnumDWT_ImageType.IT_ALL, onSuccess, onFailure);
@@ -77,7 +77,7 @@ However, some advanced features are only possible with the help of the PDF add-o
 DWTObject.Addon.PDF.Write.Setup({
     author: "Dynamsoft-Support-Team",
     compression: Dynamsoft.DWT.EnumDWT_PDFCompressionType.PDF_JP2000,
-    pageType:Dynamsoft.DWT.EnumPDF_Page_A4,
+    pageType:Dynamsoft.DWT.EnumPDF_Page.Page_A4,
     creator: "DWT",
     creationDate: "D:20200930",
     keyWords: "TWAIN, DWT, Dynamsoft",
@@ -98,7 +98,7 @@ From version 18.5, `Dynamic Web TWAIN` supports the generation of encrypted PDF 
 DWTObject.Addon.PDF.Write.Setup({
     author: "Dynamsoft-Support-Team",
     compression: Dynamsoft.DWT.EnumDWT_PDFCompressionType.PDF_JP2000,
-    pageType:Dynamsoft.DWT.EnumPDF_Page_A4,
+    pageType:Dynamsoft.DWT.EnumPDF_Page.Page_A4,
     creator: "DWT",
     creationDate: "D:20200930",
     keyWords: "TWAIN, DWT, Dynamsoft",
