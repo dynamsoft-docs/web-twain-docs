@@ -28,7 +28,7 @@ The first step in managing the buffer is to examine its state. Images in the buf
 - [`IndexToImageID(imageIndex)`](/_articles/info/api/WebTwain_Buffer.md#indextoimageid) and [ `ImageIDToIndex(imageID)` ](/_articles/info/api/WebTwain_Buffer.md#imageidtoindex) can get the image ID (a string) of an image at a given position in the buffer index (a number), and vice versa.
 
 - Images in the buffer also have an internal URL with which they can be referenced (in [desktop browsers only]({{site.getstarted}}platform.html#browsers-on-desktop-devices)). This comes in two flavors:
-  - [`GetImageURL(imageIndex)`](/_articles/info/api/WebTwain_Buffer.md#getimageurl) retrieves the URL of the image at the specified index using the `https://` scheme. This is useful to display images outside the `WebTwain` `Viewer`.
+  - [`GetImageURL(imageIndex)`](/_articles/info/api/WebTwain_Buffer.md#getimageurl) retrieves the URL of the image at the specified index. The URL's scheme may vary by the host environment and DWT Service configuration. This is useful for displaying images outside the `WebTwain` `Viewer`.
   - [`GetImagePartURL(imageIndex)`](/_articles/info/api/WebTwain_Buffer.md#getimageparturl) retrieves the URL of the image at the specified index, but using the `dwt://` scheme, which can only be used by other DWT APIs.
 
 - [`GetSkewAngle(imageIndex)`](/_articles/info/api/WebTwain_Buffer.md#getskewangle) estimates the skew angle of scanned documents in degrees. This can be used to de-skew scanned images, which may be useful for last minute touch-ups. (see image rotation in our [image editing guide](/_articles/general-usage/image-processing/image-editing.md#example---rotating-images))
@@ -157,7 +157,7 @@ DWTObject.TagImages([0, 1], "title");
 This applies the tag to the first and second images in the buffer (zero-indexed). If image indices are not known ahead of time, it's also useful to apply the tag to the currently displayed image in the viewer, via the [`CurrentImageIndexInBuffer`](/_articles/info/api/WebTwain_Buffer.md#currentimageindexinbuffer) property. This allows the user to tag the image upon inspection.
 
 ```javascript
-DWTObject.TagImages([DWTObject.CurrentImageInBuffer], "title");
+DWTObject.TagImages([DWTObject.CurrentImageIndexInBuffer], "title");
 ```
 
 Rather than applying tags to existing images, it is possible to tag images as they enter the buffer via [SetDefaultTag()](/_articles/info/api/WebTwain_Buffer.md#setdefaulttag). By changing the default tag in reaction to application state, the web application can create rich image tagging logic:
@@ -263,13 +263,20 @@ DWTObject.OpenDocument("documentName");
 
 Subsequently, all images entering the buffer will belong to this document. Only one document may be open at a time - opening another document would close the previously open one.
 
-We may also move images after they have entered documents, for example, to copy images from one document to another with [CopyToDocumentAsync()](/_articles/info/api/WebTwain_Buffer.md#coppytodocumentasync):
+We may also move images after they have entered documents, for example, to copy images from one document to another with [CopyToDocumentAsync()](/_articles/info/api/WebTwain_Buffer.md#copytodocumentasync):
 
 ```javascript
-DWTObject.CopyToDocumentAsync("sourceDocumentName", "destinationDocumentName", sourceIndices, targetIndex)
+async function copyImagesToDocument() {
+    await DWTObject.CopyToDocumentAsync(
+        "sourceDocumentName",
+        "destinationDocumentName",
+        [0, 1],
+        0
+    );
+}
 ```
 
-Which copies the selected images from `sourceDocumentName` with `sourceIndices` and moves them to the destination at the `targetIndex`. This API has a few overloads to specify targets and sources in different ways, refer to our [documentation](/_articles/info/api/WebTwain_Buffer.md#coppytodocumentasync) for more details.
+This copies images at indices `0` and `1` from `sourceDocumentName` and inserts them into `destinationDocumentName` at index `0`. The source and destination documents must already exist. This API has other overloads to specify targets and sources in different ways; refer to our [documentation](/_articles/info/api/WebTwain_Buffer.md#copytodocumentasync) for more details.
 
 DWT also provides other document-related APIs, check them out in our [buffer API reference](/_articles/info/api/WebTwain_Buffer.md).
 
@@ -290,7 +297,7 @@ Additionally, the following APIs used calculate image sizes are only supported b
   * Refer to [Dynamsoft.DWT.EnumDWT_ImageType](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype) for image formats.
 * Calculate the total number of bytes of all selected images given an expected file format: [ `GetSelectedImagesSize(imageType)` ](/_articles/info/api/WebTwain_Buffer.md#getselectedimagessize)
   * Refer to [Dynamsoft.DWT.EnumDWT_ImageType](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype) for image formats.
-  * Images must first be selected by index via [SelectImages()](/_articles/info/api/WebTwain_Buffer.md#selectimages). There must be at least one image selected for a valid call to `GetImageSize()`.
+  * Images must first be selected by index via [SelectImages()](/_articles/info/api/WebTwain_Buffer.md#selectimages). There must be at least one image selected for a valid call to `GetSelectedImagesSize()`.
 
 ## Detecting Blank Pages
 
@@ -300,7 +307,7 @@ The buffer also comes with a set of APIs specifically to detect blank pages:
 - [`IsBlankImageExpress(imageIndex)`](/_articles/info/api/WebTwain_Buffer.md#isblankimageexpress) detects whether or not the given page is blank, but it trades worse accuracy for higher speed.
 - [`IsBlankImageAsync(imageIndex, { minBlockHeight, maxBlockHeight })`](/_articles/info/api/WebTwain_Buffer.md#isblankimageasync) can optionally detect blank pages with a certain tolerance for markings within the specified size range.
 
-> Tip: At times, blank page detection APIs will still fail to detect some pages as blank. We can loosen the detection tolerance by reading [`BlankImageCurrentStdDev`](/_articles/info/api/WebTwain_Buffer.md#blankimagecurrentstddev) to get the tolerance for the current image, then increasing the tolerance by setting a new value for the [`BlankImageMaxStdDev`](/_articles/info/api/WebTwain_Buffer.md#blankimagemaxstddev) property. Note that the first property is read-only for safety reasons.
+> Tip: The older blank-page detection APIs use tolerance properties such as [`BlankImageCurrentStdDev`](/_articles/info/api/WebTwain_Buffer.md#blankimagecurrentstddev) and [`BlankImageMaxStdDev`](/_articles/info/api/WebTwain_Buffer.md#blankimagemaxstddev). These properties do not control [`IsBlankImageAsync()`](/_articles/info/api/WebTwain_Buffer.md#isblankimageasync), which uses `minBlockHeight` and `maxBlockHeight` options instead.
 
 ## Using Buffer Event Callbacks
 
@@ -309,34 +316,35 @@ The image buffer provides event callbacks which can be used to customize buffer 
 - [`OnBufferChanged`](/_articles/info/api/WebTwain_Buffer.md#onbufferchanged) triggers whenever the state of the buffer changes. The details on how the buffer changes are provided in [`BufferChangeInfo`](/_articles/info/api/interfaces.md#bufferchangeinfo):
 
 ```javascript
-DWTObject.RegisterEvent('OnBufferChanged',
-    function (bufferChangeInfo: BufferChangeInfo) {
-    }
-): boolean;
+DWTObject.RegisterEvent('OnBufferChanged', function (bufferChangeInfo) {
+    console.log(bufferChangeInfo);
+});
 ```
 
 - [`OnBitmapChanged`](/_articles/info/api/WebTwain_Buffer.md#onbitmapchanged) triggers whenever image data changes. Specifically, when:
   - an image enters the buffer
   - an image is removed from the buffer
-  - an image image in the buffer is edited
+  - an image in the buffer is edited
 
-  <!-- Index change? -->
+```javascript
+DWTObject.RegisterEvent('OnBitmapChanged', function (
+    updatedIndices,
+    operationType,
+    currentIndex
+) {
+    console.log(updatedIndices, operationType, currentIndex);
+});
+```
 
 * [`OnTopImageInTheViewChanged`](/_articles/info/api/WebTwain_Buffer.md#ontopimageintheviewchanged) triggers when the first image visible in the `Viewer` changes. (The viewer may be configured to show more than one image at a time, see the [`Viewer` guide](/_articles/general-usage/viewer-configuration.md) for details).
 
-```javascript
-DWTObject.RegisterEvent(
-    'OnBitmapChanged',
-    function(
-        updatedIndices,
-        operationType,
-        currentIndex) {
-            console.log(updatedIndices);
-        }
-    )
-```
-
 * [ `OnIndexChangeDragDropDone` ](/_articles/info/api/WebTwain_Buffer.md#onindexchangedragdropdone) triggers when the user reorders images by dragging them around using the `Viewer`.
+
+```javascript
+DWTObject.RegisterEvent('OnIndexChangeDragDropDone', function () {
+    console.log('Image order changed');
+});
+```
 
 These events are useful for enhancing and customizing the graphical user experience.
 
