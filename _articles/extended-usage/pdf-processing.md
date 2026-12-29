@@ -89,7 +89,7 @@ DWTObject.Addon.PDF.Write.Setup({
     quality: 80
 });
 DWTObject.IfShowFileDialog = true;
-DWTObject.SaveAllAsPDF(' ', function() {}, function() {})
+DWTObject.SaveAllAsPDF("output.pdf", function() {}, function(errorCode, errorString) { console.log(errorString); });
 ```
 
 From version 18.5, `Dynamic Web TWAIN` supports the generation of encrypted PDF files. For example,
@@ -111,7 +111,7 @@ DWTObject.Addon.PDF.Write.Setup({
     password: "dwtpassword"
 });
 DWTObject.IfShowFileDialog = true;
-DWTObject.SaveAllAsPDF(' ', function() {}, function() {})
+DWTObject.SaveAllAsPDF("output.pdf", function() {}, function(errorCode, errorString) { console.log(errorString); });
 ```
 
 When you set a password prior to generating a PDF file, that password becomes necessary each time you attempt to open the file thereafter. The password does not restrict the usage permissions of the PDF. The encryption algorithm utilized is AES256, ensuring robust security measures.
@@ -145,7 +145,7 @@ DWTObject.Addon.PDF.Write.Setup({
     pdfaVersion:"pdf/a-1b"
 });
 DWTObject.IfShowFileDialog = true;
-DWTObject.SaveAllAsPDF(' ', function() {}, function() {})
+DWTObject.SaveAllAsPDF("output.pdf", function() {}, function(errorCode, errorString) { console.log(errorString); });
 ```
 
 

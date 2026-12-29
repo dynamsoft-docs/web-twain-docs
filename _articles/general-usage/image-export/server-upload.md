@@ -133,6 +133,8 @@ We can also continue to use existing AJAX-style upload logic to upload images fr
 
 ``` javascript
 function uploadThroughAJAX(imageBufferIndices, fileFormat) {
+    if (!DWTObject) return;
+
     DWTObject.ConvertToBlob(
         imageBufferIndices,
         fileFormat,
