@@ -9,36 +9,24 @@ description: Dynamic Web TWAIN SDK Documentation About ActiveX Page
 
 # About ActiveX
 
-<span style="background-color:#f9f2f4; color:#c7254e">April 21, 2022: Microsoft is retiring Internet Explorer 11 on June 15, 2022. To support Dynamic Web TWAIN ActiveX, please refer to [this article](/_articles/faq/activeX-in-Edge-IE-mode.md){:target="_blank"} to configure IE mode in Edge.</span>
+> [!NOTE]
+> ActiveX support was removed starting in Dynamic Web TWAIN v19.0. This page is retained only as a migration guide for applications using older releases. v19.0 and later require the HTML5 edition and supported modern browsers.
 
-**ActiveX** is a software framework created by Microsoft widely used in Internet Explorer (IE). However, Microsoft has announced plans to end support for older browsers completely and has now deprecated this technology.
+**ActiveX** was a Microsoft technology used in Internet Explorer (IE). Microsoft ended IE 11 support and deprecated ActiveX.
 
 ## Dynamic Web TWAIN & ActiveX
 
-Although `Dynamic Web TWAIN` is built upon modern technologies like `WebSocket` , `HTML5` , `WebAssembly` , it was born as one of many ActiveX controls in 2003. The ActiveX edition of `Dynamic Web TWAIN` continued to dominate for 11 years. ActiveX is still part of `Dynamic Web TWAIN` though only used by a small number of customers who want to stick with IE 8 or 9.
+Dynamic Web TWAIN originally offered an ActiveX edition, but its current HTML5 edition uses WebSocket and HTML5. The ActiveX edition is not available in v19.0 or later.
 
-## The Future of ActiveX
+## Historical IE and ActiveX Support
 
-Microsoft officially announced the end of support for IE 10 and older on `January 12th, 2016` . While IE 11 continues to be supported on Windows 7, 8.1, and 10, Microsoft is gradually deprecating it too.
+Microsoft ended support for Internet Explorer 11 and deprecated ActiveX. ActiveX migration information for older Dynamic Web TWAIN releases is available in [How to run Dynamic Web TWAIN ActiveX in Microsoft Edge Internet Explorer mode](/_articles/faq/activeX-in-Edge-IE-mode.md){:target="_blank"}.
 
-That said, since many enterprise applications still and will continue to rely on IE 11 for some time yet, the browser will continue receiving security updates and technical support for the lifecycle of the version of Windows on which it is installed. Windows 10 is among these versions of Windows on which IE 11 is installed, and there is no evidence that Microsoft will release a newer version of Windows soon. Therefore, it is safe to assume that IE 11 will continue to exist for quite some time. Read more [here](https://docs.microsoft.com/en-us/lifecycle/faq/internet-explorer-microsoft-edge).
+## Migrating from ActiveX
 
-The fate of the ActiveX framework depends on the fate of IE 11. As long as IE 11 is still hanging around, ActiveX will continue to be supported.
+Applications that use ActiveX must use a Dynamic Web TWAIN release earlier than v19 or migrate to the HTML5 edition. There is no ActiveX edition in v19.0 or later.
 
-## The Future of ActiveX Edition in Dynamic Web TWAIN
-
-Dynamsoft has a substantial customer base and their benefits are our biggest concern. While most of our customers have opted to use the modern browsers like Chrome, Firefox or Safari, a few of them must use IE 8 or 9 of which most cases are imitated by IE 11. In these cases, only the ActiveX edition of `Dynamic Web TWAIN` can be used. Dynamsoft has kept its support of the ActiveX edition as part of the Windows edition until now and will continue to do so as long as IE continues to be supported by Microsoft.
-
-Simultaneously, the ActiveX edition of `Dynamic Web TWAIN` will also be slowly phased out by Dynamsoft, just like IE by Microsoft. On the one hand, IE is reaching its end of life. On the other hand, outdated technologies are incompatible with updated Web standards, which hinders `Dynamic Web TWAIN` development.
-
-If you check our [release notes](/_articles/info/schedule/Stable.md), you can find that most of our development has been done to the HTML5-based editions of `Dynamic Web TWAIN` . For ActiveX, the strategy is as follows:
-
-* It'll continue to be a part of the Windows edition
-* No new features will be added
-* If a major bug is found, Dynamsoft will fix it
-* If there is a major feature conflict between two editions, the preference is to upgrade the ActiveX version or tag its behavior as deprecated
-
-We encourage customers who are still using the ActiveX edition of `Dynamic Web TWAIN` to consider moving to another edition as soon as possible.
+For migration, replace ActiveX-specific integration and browser assumptions with the HTML5 APIs, test the application in a supported modern browser, and update the license and deployed SDK resources. See [the ActiveX migration FAQ](/_articles/faq/activeX-in-Edge-IE-mode.md){:target="_blank"} for legacy release details.
 
 ## Move away from ActiveX
 
