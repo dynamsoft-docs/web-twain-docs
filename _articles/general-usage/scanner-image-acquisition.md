@@ -65,7 +65,7 @@ APIs used:
 -   [`GetWebTwain()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#getwebtwain)
 -   [`SelectSourceAsync()`](/_articles/info/api/WebTwain_Acquire.md#selectsourceasync)
 -   [`AcquireImageAsync()`](/_articles/info/api/WebTwain_Acquire.md#acquireimageasync)
--   [`IfCloseSourceAfterAcquire`](/_articles/info/api/Device.md#deviceobjectacquireimage)
+- [`IfCloseSourceAfterAcquire`](/_articles/info/api/interfaces.md#deviceconfiguration)
 
 ### Explanation
 

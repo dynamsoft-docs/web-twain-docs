@@ -127,7 +127,7 @@ APIs used:
 - [`cursor`](/_articles/info/api/WebTwain_Viewer.md#cursor)
 - [`setViewMode()`](/_articles/info/api/WebTwain_Viewer.md#setviewmode)
 - [`AcquireImageAsync()`](/_articles/info/api/WebTwain_Acquire.md#acquireimageasync)
-- [`IfCloseSourceAfterAcquire`](/_articles/info/api/Device.md#deviceobjectacquireimage)
+- [`IfCloseSourceAfterAcquire`](/_articles/info/api/interfaces.md#deviceconfiguration)
 - [`MoveImage()`](/_articles/info/api/WebTwain_Buffer.md#moveimage)
 - [`SwitchImage()`](/_articles/info/api/WebTwain_Buffer.md#switchimage)
 - [`RemoveImage()`](/_articles/info/api/WebTwain_Buffer.md#removeimage)
@@ -244,7 +244,7 @@ APIs used:
 -   [`OnWebTwainReady`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#onwebtwainready)
 -   [`SelectSourceAsync()`](/_articles/info/api/WebTwain_Acquire.md#selectsourceasync)
 -   [`AcquireImageAsync()`](/_articles/info/api/WebTwain_Acquire.md#acquireimageasync)
--   [`IfCloseSourceAfterAcquire`](/_articles/info/api/Device.md#deviceobjectacquireimage)
+-   [`IfCloseSourceAfterAcquire`](/_articles/info/api/interfaces.md#deviceconfiguration)
 -->
 
 ## Organizing Images with Documents

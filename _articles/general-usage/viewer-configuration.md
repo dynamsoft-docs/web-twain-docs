@@ -79,7 +79,7 @@ APIs used:
 - [`OnWebTwainReady`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#onwebtwainready)
 - [`SelectSourceAsync()`](/_articles/info/api/WebTwain_Acquire.md#selectsourceasync)
 - [`AcquireImageAsync()`](/_articles/info/api/WebTwain_Acquire.md#acquireimageasync)
-- [`IfCloseSourceAfterAcquire`](/_articles/info/api/Device.md#deviceobjectacquireimage)
+- [`IfCloseSourceAfterAcquire`](/_articles/info/api/interfaces.md#deviceconfiguration)
 
 #### Explanation
 
@@ -163,7 +163,7 @@ APIs used:
 - [`ThumbnailViewer`](/_articles/info/api/interfaces.md#thumbnailviewer)
 - [`SelectSourceAsync()`](/_articles/info/api/WebTwain_Acquire.md#selectsourceasync)
 - [`AcquireImageAsync()`](/_articles/info/api/WebTwain_Acquire.md#acquireimageasync)
-- [`IfCloseSourceAfterAcquire`](/_articles/info/api/Device.md#deviceobjectacquireimage)
+- [`IfCloseSourceAfterAcquire`](/_articles/info/api/interfaces.md#deviceconfiguration)
 
 #### Explanation
 
@@ -185,14 +185,14 @@ Users can interact with the `Viewer` graphically to work with scanned documents.
 - [`Viewer.previous()`](/_articles/info/api/WebTwain_Viewer.md#previous): Display the page before the current one
 - [`Viewer.first()`](/_articles/info/api/WebTwain_Viewer.md#first): Display the first page
 - [`Viewer.last()`](/_articles/info/api/WebTwain_Viewer.md#last): Display the last page
-- [`Viewer.goToPage()`](/_articles/info/api/WebTwain_Viewer.md#last): Display the n-th page
+- [`Viewer.gotoPage()`](/_articles/info/api/WebTwain_Viewer.md#gotopage): Display the n-th page
 - [`Viewer.setViewMode()`](/_articles/info/api/WebTwain_Viewer.md#setviewmode): Specify the dimensions of the grid of images to display at once
-- [`Viewer.fitWindow()`](/_articles/info/api/WebTwain_Viewer.md#fitWindow): Fit the image to the `Viewer`
+- [`Viewer.fitWindow()`](/_articles/info/api/WebTwain_Viewer.md#fitwindow): Fit the image to the `Viewer`
 - [`Viewer.zoom`](/_articles/info/api/WebTwain_Viewer.md#zoom): Set the image display magnification factor, only when `setViewMode` is -1 x -1
 - [`Viewer.setSelectedAreas()`](/_articles/info/api/WebTwain_Viewer.md#setselectedareas): Select a rectangular region on the displayed page
 - [`Viewer.unbind()`](/_articles/info/api/WebTwain_Viewer.md#unbind): Unbind and delete the `Viewer`
 
-Here is a rudimentary sample that demonstrates page movement APIs:
+The following page-movement sample uses the default, auto-loaded `Viewer` bound to `customDivID`. It applies to the HTML page above without `CreateDWTObjectEx()` or `Viewer.bind()`; `DWTObject` is retrieved by `OnWebTwainReady`.
 
 ### Sample Code
 
@@ -258,7 +258,4 @@ APIs used:
 - [`GetWebTwain()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#getwebtwain)
 - [`SelectSourceAsync()`](/_articles/info/api/WebTwain_Acquire.md#selectsourceasync)
 - [`AcquireImageAsync()`](/_articles/info/api/WebTwain_Acquire.md#acquireimageasync)
-- [`IfCloseSourceAfterAcquire`](/_articles/info/api/Device.md#deviceobjectacquireimage)
-- [`SelectSourceAsync()`](/_articles/info/api/WebTwain_Acquire.md#selectsourceasync)
-- [`AcquireImageAsync()`](/_articles/info/api/WebTwain_Acquire.md#acquireimageasync)
-- [`IfCloseSourceAfterAcquire`](/_articles/info/api/Device.md#deviceobjectacquireimage)
+- [`IfCloseSourceAfterAcquire`](/_articles/info/api/interfaces.md#deviceconfiguration)
