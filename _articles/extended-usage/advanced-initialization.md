@@ -32,11 +32,11 @@ The resource files loaded from CDNs and package managers slightly differ from th
         <script>
             var DWTObject; // Use this to store the WebTwain object after retrieval
 
-            Dynamsoft.DWT.ResourcesPath = "https://cdn.jsdelivr.net/dwt@latest/dist"; // Load supporting resources from here
+            Dynamsoft.DWT.ResourcesPath = "https://cdn.jsdelivr.net/npm/dwt@latest/dist"; // Load supporting resources from here
             Dynamsoft.DWT.ProductKey = ""; // Add product key here
             //You need to set the service installer location here since the installer's size exceeds jsdelivr's limit. 
             //You'd better host the installers in your own environment.
-            Dynamsoft.DWT.ServiceInstallerLocation = 'https://unpkg.com/dwt/dist/dist/';
+            Dynamsoft.DWT.ServiceInstallerLocation = 'https://unpkg.com/dwt@latest/dist/dist/';
             // Configure the default WebTwain instance
             Dynamsoft.DWT.Containers = [{
                 ContainerId: 'dwtcontrolContainer', // Binds WebTwain to container by ID
@@ -162,6 +162,7 @@ Some use cases call for instantiating `WebTwain` objects on demand. To do this, 
 
             Dynamsoft.DWT.ResourcesPath = "https://cdn.jsdelivr.net/npm/dwt@latest/dist"; // Load supporting resources from here
             Dynamsoft.DWT.ProductKey = ""; // Add product key here
+            Dynamsoft.DWT.ServiceInstallerLocation = "https://unpkg.com/dwt@latest/dist/dist";
 
             // Configure the WebTwain instance created when calling Dynamsoft.DWT.Load()
             Dynamsoft.DWT.Containers = [{
@@ -230,6 +231,7 @@ The previous two methods relied on listening to the `OnWebTwainReady` event to g
 
             Dynamsoft.DWT.ResourcesPath = "https://cdn.jsdelivr.net/npm/dwt@latest/dist"; // Load supporting resources from here
             Dynamsoft.DWT.ProductKey = ""; // Add product key here
+            Dynamsoft.DWT.ServiceInstallerLocation = "https://unpkg.com/dwt@latest/dist/dist";
 
             // Create WebTwain instance
             function instantiate() {
@@ -295,6 +297,7 @@ The other instantiation methods all create a `Viewer` component in the `WebTwain
 
             Dynamsoft.DWT.ResourcesPath = "https://cdn.jsdelivr.net/npm/dwt@latest/dist"; // Load supporting resources from here
             Dynamsoft.DWT.ProductKey = ""; // Add product key here
+            Dynamsoft.DWT.ServiceInstallerLocation = "https://unpkg.com/dwt@latest/dist/dist";
 
             // Create WebTwain instance without a Viewer
             function instantiate() {
