@@ -458,9 +458,12 @@ try
     String appendedheader = "attachment;filename=" + fileNameEncode;
     Response.AppendHeader("Content-Disposition", appendedheader);
     Response.WriteFile(fileInfo.FullName);
-    }
-catch (Exception)
-{	}
+}
+catch (Exception error)
+{
+    System.Diagnostics.Trace.TraceError("Failed to download file: {0}", error);
+    Response.StatusCode = 500;
+}
 %>
 ```
 
@@ -479,7 +482,7 @@ APIs used:
 
 In the example above, the two APIs request the same file at the same location on the web server. [`HTTPDownload()`](/_articles/info/api/WebTwain_IO.md#httpdownload) requests it using the file path itself. [`HTTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#httpdownloadEx) is more flexible, and as well as direct file paths, it can also be pointed to any server-side script that returns a file. The sample server script we provide happens to be in C#, but this is not a language requirement.
 
-Note that `HTTPDownload()` and `HTTPDownloadEx()` support **HTTPS**. This requires the property [`IfSSL`](/_articles/info/api/WebTwain_IO.md#ifssl) to be set to `true` - please check our API references on [`HTTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#httpdownloadEx) for more information.
+Note that `HTTPDownload()` and `HTTPDownloadEx()` support **HTTPS**. Their [`IfSSL`](/_articles/info/api/WebTwain_IO.md#ifssl) and `HTTPPort` settings default to the page protocol and standard HTTP/HTTPS ports. Set `IfSSL` explicitly when using a host-plus-path overload or a non-standard port.
 
 ## Loading Files over FTP
 
@@ -521,6 +524,7 @@ DWT can load files retrieved over FTP, and also handle authentication when neede
                 if (DWTObject) {
                     DWTObject.FTPPort = 21;
 
+                    // FTP credentials in browser code are visible to users. Do not embed production passwords.
                     DWTObject.FTPUserName = "FTPUsername"; // Set username, use empty string if anonymous
                     DWTObject.FTPPassword = "FTPPassword"; // Set password, use empty string if no password
                     DWTObject.FTPDownloadEx(
