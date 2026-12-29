@@ -37,4 +37,4 @@ Some scanners support changing their double-feed detection logic or configuratio
 | `CAP_DOUBLEFEEDDETECTIONSENSITIVITY` | `0x1041` | Sets how sensitive the ultrasonic double feed detection is. |
 | `CAP_DOUBLEFEEDDETECTIONRESPONSE` | `0x1042` | Sets how the scanner responds when it detects a double feed. |
 
-Not every scanner supports this. See [how to use a capability](/_articles/faq/custom-capability.md){:target="_blank"}.
+Supported capabilities and their values vary by scanner. Use the [online capabilities demo](https://demo.dynamsoft.com/web-twain/capabilities){:target="_blank"} to check what yours supports, then see [how to use a capability](/_articles/faq/custom-capability.md){:target="_blank"}.
