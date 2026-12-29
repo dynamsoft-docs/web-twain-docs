@@ -35,7 +35,7 @@ To include this add-on is to reference the necessary JavaScript file which is in
 
 ### Step two - Start the reading
 
-Now that the add-on has been referenced, we can call [`decode()`](/_articles/info/api/Addon_BarcodeReader.md#initruntimesettingswithstring) to start reading barcode(s).
+Now that the add-on has been referenced, we can call [`decode()`](/_articles/info/api/Addon_BarcodeReader.md#decode) to start reading barcode(s).
 
 ``` javascript
 function readBarcodes(imageIndex) {
@@ -105,7 +105,7 @@ The runtime settings of the add-on gives you access to a wide array of customiza
 
 By default, the add-on will read all the supported barcode types from the image. (See the `Supported Symbologies` [here](https://www.dynamsoft.com/Products/Barcode-Types.aspx))
 
-If your license only covers a subset of the full list or you want to read specific barcode types, you can use `barcodeFormatIds` and `barcodeFormatIds2` to specify the barcode format(s). For example, to enable only 1D barcode reading, you can use the following code snippet:
+If your license only covers a subset of the full list or you want to read specific barcode types, you can use `barcodeFormatIds` and `barcodeFormatIds_2` to specify the barcode format(s). For example, to enable only 1D barcode reading, you can use the following code snippet:
 
 ``` javascript
 async function readOneDimensionalBarcodes(imageIndex) {

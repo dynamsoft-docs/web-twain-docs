@@ -87,9 +87,9 @@ For security purposes, you may want the Dynamic Web TWAIN Service to only respon
 
 By default, the `Access-Control-Allow-Origin` setting is not configured in the ini file. This means that the Dynamic Web TWAIN Service can respond to requests from any origin.
 
-You can set multiple origins by using commas as the separator, and `http://` or `https://` needs to be specified before each origin. If there is a port for the origin, please remember to specify it. If not specified, the default port is 80.
+You can set multiple origins by using commas as the separator, and `http://` or `https://` needs to be specified before each origin. If there is a port for the origin, specify it explicitly. When the port is omitted, `http://` uses port 80 and `https://` uses port 443.
 
-No origin:
+Allow any origin:
 
 ```bash
 Access-Control-Allow-Origin=*

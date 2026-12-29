@@ -15,7 +15,7 @@ description: Dynamic Web TWAIN SDK General Usage Guide - Loading Documents from 
 On top of scanning images, DWT can also load documents from files on the file system, or files shared over the network. It can display, edit, and export these documents just the same as scanned images. This flexible design caters to mixed use, scanner-only, or file-only scenarios. We support the following file types: BMP, JPG, TIF, PNG, and PDF. DWT does not support all PDFs due to the complexities of the format, but the PDF rasterizer add-on does provide extra compatibility on top of base support in DWT. We can load in files through the following methods:
 
 > [!NOTE]
-> The PDF rasterizer add-on provides compatibility for a broader range of PDFs. Here we use the add-on script in the `html` head. For any loaded PDFs, the add-on rasterizes every page at the set resolution of 200 DPI. The PDF rasterizer can also selectively rasterize images only - check [`Dynamsoft.DWT.EnumDWT_ConvertMode`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_convertmode) and [`SetReaderOptions()`](/_articles/info/api/Addon_PDF.md#setreaderoptions) for details.
+> The PDF rasterizer add-on provides compatibility for a broader range of PDFs. Here we use the add-on script in the `html` head. For loaded PDFs, the add-on rasterizes pages into images at the configured resolution, with `CM_RENDERALL` rendering all PDF content. Check [`Dynamsoft.DWT.EnumDWT_ConvertMode`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_convertmode) and [`SetReaderOptions()`](/_articles/info/api/Addon_PDF.md#setreaderoptions) for details.
 
 ## Loading Files from the Selection UI
 
@@ -201,7 +201,7 @@ The [`LoadImageFromBinary()`](/_articles/info/api/WebTwain_IO.md#loadimagefrombi
 
             function LoadFile() {
                 if (DWTObject) {
-                    DWTObject.IfShowFileDialog = true; // Disable file selection dialog
+                    DWTObject.IfShowFileDialog = true; // Enable file selection dialog
 
                     DWTObject.LoadImageEx(
                         "", // File path can be empty when file selection dialog is enabled
@@ -209,7 +209,7 @@ The [`LoadImageFromBinary()`](/_articles/info/api/WebTwain_IO.md#loadimagefrombi
                         // Upon successful image load, convert loaded image into a Blob for demonstration purposes, then import that Blob again to create a duplicate image
                         function () {
                             DWTObject.ConvertToBlob(
-                                [0], // Select the first image in the buffer
+                                [DWTObject.CurrentImageIndexInBuffer], // Select the current image in the buffer
                                 Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG, // Encode Blob as PNG
                                 // Load Blob result back into the WebTwain instance
                                 function (result) {
@@ -295,14 +295,14 @@ Base64 strings handle similarly to Blobs, but with [`LoadImageFromBase64Binary()
 
             function LoadFile() {
                 if (DWTObject) {
-                    DWTObject.IfShowFileDialog = true; // Disable file selection dialog
+                    DWTObject.IfShowFileDialog = true; // Enable file selection dialog
 
                     DWTObject.LoadImage(
                         "", // File path can be empty when file selection dialog is enabled
                         // Upon successful image load, convert loaded image into a Base64Result for demonstration purposes, then import that Base64Result again to create a duplicate image
                         function () {
                             DWTObject.ConvertToBase64(
-                                [0], // Select the first image in the buffer
+                                [DWTObject.CurrentImageIndexInBuffer], // Select the current image in the buffer
                                 Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG, // Encode Base64Result as PNG
                                 // Load Base64Result back into the WebTwain instance
                                 function (result) {
@@ -586,7 +586,7 @@ This following sample loads the most recent file from the system clipboard with 
         />
         <input
             type="button"
-            value="Copy First Image to Clipboard"
+            value="Copy Current Image to Clipboard"
             onclick="CopyFileToClipboard();"
         />
         <input
