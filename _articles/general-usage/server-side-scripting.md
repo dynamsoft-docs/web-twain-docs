@@ -598,7 +598,7 @@ data.Dispose();
 
 ## Download a file
 
-The following scripts are used for [downloading from a URL which points to a server-side script](/_articles/extended-usage/file-import.md#downloading-files-over-https)
+The following scripts download files from a server-side script as described in [downloading files over HTTP(S)](/_articles/extended-usage/file-import.md#downloading-files-over-https).
 
 ### Download via CSharp
 

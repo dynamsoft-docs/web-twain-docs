@@ -60,7 +60,7 @@ APIs used:
 
 Here, `ConvertToBlob()` takes a zero-indexed array of image indices from the image buffer and uses the [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype) enum to specify the file format. `IT_PDF` and `IT_TIF` themselves support multiple pages, so pass the indices of all pages to export a multi-page PDF or TIFF.
 
-The Blob accessible through the `result` argument of the success callback. 
+The Blob is accessible through the `result` argument of the success callback.
 
 ### Exporting to Base64 String
 
@@ -83,7 +83,7 @@ APIs used:
 - [`ConvertToBase64()`](/_articles/info/api/WebTwain_IO.md#converttobase64)
 - [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype)
 
-The Base 64 string accessible through the `result` argument of the success callback. Note that this is a [Base64Result](/_articles/info/api/interfaces.md#base64result) object.
+The Base64 string is accessible through the `result` argument of the success callback. Note that this is a [Base64Result](/_articles/info/api/interfaces.md#base64result) object.
 
 ## Print
 
