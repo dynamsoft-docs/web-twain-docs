@@ -115,7 +115,7 @@ APIs used:
 - [`Dynamsoft.DWT.ResourcesPath`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#resourcespath)
 - [`Dynamsoft.DWT.ProductKey`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#productkey)
 - [`Dynamsoft.DWT.Containers`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#containers)
-- [`Dynamsoft.DWT.Container`](/_articles/info/api/interfaces.md#Container)
+- [`Dynamsoft.DWT.Container`](/_articles/info/api/interfaces.md#container)
 - [`Dynamsoft.DWT.AutoLoad`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#autoload)
 
 ### Explanation
@@ -126,7 +126,7 @@ Setting values for `Dynamsoft.DWT.AutoLoad` and `Dynamsoft.DWT.Containers` resul
 
 ## Configuring Default `WebTwain` Instances
 
-Since [`Dynamsoft.DWT.Containers`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#containers) controls the configuration for the `WebTwain` instance, we can use it to control the initial dimensions of the `Viewer`, and the container that the `Viewer` is bound to. `Dynamsoft.DWT.Containers` is an array of objects of the interface [`Dynamsoft.DWT.Container`](/_articles/info/api/interfaces.md#Container), which looks like this:
+Since [`Dynamsoft.DWT.Containers`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#containers) controls the configuration for the `WebTwain` instance, we can use it to control the initial dimensions of the `Viewer`, and the container that the `Viewer` is bound to. `Dynamsoft.DWT.Containers` is an array of objects of the interface [`Dynamsoft.DWT.Container`](/_articles/info/api/interfaces.md#container), which looks like this:
 
 ``` typescript
 interface Container {
@@ -199,7 +199,7 @@ APIs Used:
 - [`Dynamsoft.DWT.ResourcesPath`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#resourcespath)
 - [`Dynamsoft.DWT.ProductKey`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#productkey)
 - [`Dynamsoft.DWT.Containers`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#containers)
-- [`Dynamsoft.DWT.Container`](/_articles/info/api/interfaces.md#Container)
+- [`Dynamsoft.DWT.Container`](/_articles/info/api/interfaces.md#container)
 - [`Dynamsoft.DWT.Load()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#load)
 
 ### Explanation
@@ -261,18 +261,18 @@ APIs Used:
 
 > Note: When using resources from the official SDK, we must set `Dynamsoft.DWT.AutoLoad = false` and `Dynamsoft.DWT.Containers = []` in the `dynamsoft.webtwain.config.js` file to disable auto-loading.
 
-This method creates a `WebTwain` instance, and makes it available through the success callback function, rather than registering a callback handler to the `OnWebTwainReady` event. [`Dynamsoft.DWT.CreateDWTObject()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#createdwtobject) also binds the `WebTwain` instance to a container via a container `id`. This method does not provide a way to configure the size of the `Viewer`, so the `Viewer` size must be set after instantiation (e.g. with the `Viewer` [`width`](/_articles/info/api/WebTwain_Viewer.md#width) and [`height`](/_articles/info/api/WebTwain_Viewer.md#width) properties).
+This method creates a `WebTwain` instance, and makes it available through the success callback function, rather than registering a callback handler to the `OnWebTwainReady` event. [`Dynamsoft.DWT.CreateDWTObject()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#createdwtobject) also binds the `WebTwain` instance to a container via a container `id`. This method does not provide a way to configure the size of the `Viewer`, so the `Viewer` size must be set after instantiation (for example, with the `Viewer` [`width`](/_articles/info/api/WebTwain_Viewer.md#width) and [`height`](/_articles/info/api/WebTwain_Viewer.md#height) properties).
 
 `Dynamsoft.DWT.CreateDWTObject()` can also set network configurations with an overloaded method like so:
 
 ```javascript
 CreateDWTObject(
-    ContainerId: string, 
-    host: string, 
-    port: string | number, 
-    portSSL: string | number, 
-    successCallBack: (DWTObject: WebTwain) => void,
-    failureCallBack: ({code: number, message: string}) => void
+    ContainerId: string,
+    host: string,
+    port: string | number,
+    portSSL: string | number,
+    successCallback: (DWTObject: WebTwain) => void,
+    failureCallback: ({code: number, message: string}) => void
 ): void;
 ```
 
@@ -337,17 +337,17 @@ APIs Used:
 - [`Dynamsoft.DWT.ResourcesPath`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#resourcespath)
 - [`Dynamsoft.DWT.ProductKey`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#productkey)
 - [`Dynamsoft.DWT.CreateDWTObjectEx()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#createdwtobjectex)
-- [`DWTInitialConfig`](/_articles/info/api/interfaces.md#DWTInitialConfig)
+- [`DWTInitialConfig`](/_articles/info/api/interfaces.md#dwtinitialconfig)
 - [`SelectSourceAsync()`](/_articles/info/api/WebTwain_Acquire.md#selectsourceasync)
 - [`AcquireImageAsync()`](/_articles/info/api/WebTwain_Acquire.md#acquireimageasync)
-- [`IfCloseSourceAfterAcquire`](/_articles/info/api/Device.md#deviceobjectacquireimage)
+- [`IfCloseSourceAfterAcquire`](/_articles/info/api/interfaces.md#deviceconfiguration)
 - [`HowManyImagesInBuffer`](/_articles/info/api/WebTwain_Buffer.md#howmanyimagesinbuffer)
 
 ### Explanation
 
 > Note: When using resources from the official SDK, we must set `Dynamsoft.DWT.AutoLoad = false` and `Dynamsoft.DWT.Containers = []` in the `dynamsoft.webtwain.config.js` file to disable auto-loading.
 
-[`Dynamsoft.DWT.CreateDWTObjectEx()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#createdwtobjectex) creates a `WebTwain` instance provided by the [`DWTInitialConfig`](/_articles/info/api/interfaces.md#DWTInitialConfig) interface (this can also configure `host`, `port`, `ssl`). In this example, the object simply defines an identifier. Since this `WebTwain` instance is headless, it cannot be identifier by its container's `id`, so we use the `WebTwainId` property instead.
+[`Dynamsoft.DWT.CreateDWTObjectEx()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#createdwtobjectex) creates a `WebTwain` instance provided by the [`DWTInitialConfig`](/_articles/info/api/interfaces.md#dwtinitialconfig) interface (this can also configure `Host`). In this example, the object simply defines an identifier. Since this `WebTwain` instance is headless, it cannot be identified by a container's `id`, so we use the `WebTwainId` property instead.
 
 ## Customizing the instances
 
@@ -392,15 +392,13 @@ Dynamsoft.DWT.Containers = [{
 }];
 ```
 
-<!-- Should not be in this guide -->
-
 ## Note on Namespaces
 
 DWT operates under the `Dynamsoft` namespace, and most of its features may be found in `Dynamsoft.DWT`. Here is the break-down:
 
 - [`Dynamsoft.DWT`](/_articles/info/api/Dynamsoft_WebTwainEnv.md)
 
-    This contains global methods and properties such as DWT initialization and `WebTwain` instantiation. This also contains enumerations, e.g. [`Dynamsoft.DWT.EnumDWT_PixelType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftenumdwt_pixeltype).
+    This contains global methods and properties such as DWT initialization and `WebTwain` instantiation. This also contains enumerations, e.g. [`Dynamsoft.DWT.EnumDWT_PixelType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_pixeltype).
 
 - `Dynamsoft.Lib`
 

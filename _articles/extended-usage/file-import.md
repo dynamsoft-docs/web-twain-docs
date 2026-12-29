@@ -21,7 +21,7 @@ On top of scanning images, DWT can also load documents from files on the file sy
 
 The most common file loading method is by prompting the user with a file selection interface. DWT brings up this interface slightly differently for desktop and mobile platforms.
 
-On desktop browsers, DWT brings up the file selection interface, where users can select files on the local file system, as well as accessible files on the local network. <!-- Can local network files be accessed on mobile? --> On mobile browsers, the prompt allows users to select files from the local file system, select images from the local file system, or to take a picture. This is done with either the [`LoadImageEx()`](/_articles/info/api/WebTwain_IO.md#loadimageex) or [`LoadImage()`](/_articles/info/api/WebTwain_IO.md#loadimage) API. Here we demonstrate with `LoadImageEx()`:
+On desktop browsers, DWT brings up the file selection interface, where users can select files on the local file system, as well as accessible files on the local network. On mobile browsers, the prompt allows users to select files from the local file system, select images from the local file system, or to take a picture. This is done with either the [`LoadImageEx()`](/_articles/info/api/WebTwain_IO.md#loadimageex) or [`LoadImage()`](/_articles/info/api/WebTwain_IO.md#loadimage) API. Here we demonstrate with `LoadImageEx()`:
 
 ### Sample Code
 
@@ -262,7 +262,7 @@ This sample code loads an image from a file, and then converts that image into a
 
 ## Loading Files from Base64 Strings
 
-Base64 strings handle similarly to Blobs, but with [`LoadImageFromBase64Binary()`](/_articles/info/api/WebTwain_IO.md#loadimagefrombase64binary). Once again, we use an extra API ([`ConvertToBase64()`](/_articles/info/api/WebTwain_IO.md#convertobase64)) for demonstration purposes.
+Base64 strings handle similarly to Blobs, but with [`LoadImageFromBase64Binary()`](/_articles/info/api/WebTwain_IO.md#loadimagefrombase64binary). Once again, we use an extra API ([`ConvertToBase64()`](/_articles/info/api/WebTwain_IO.md#converttobase64)) for demonstration purposes.
 
 ### Sample Code
 
@@ -344,7 +344,7 @@ APIs used:
 - [`IfShowFileDialog`](/_articles/info/api/WebTwain_IO.md#ifshowfiledialog)
 - [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype)
 - [`LoadImageFromBase64Binary()`](/_articles/info/api/WebTwain_IO.md#loadimagefrombase64binary)
-- [`ConvertToBase64()`](/_articles/info/api/WebTwain_IO.md#convertobase64)
+- [`ConvertToBase64()`](/_articles/info/api/WebTwain_IO.md#converttobase64)
 - [`Base64Result`](/_articles/info/api/interfaces.md#base64result)
 - [`Dynamsoft.DWT.EnumDWT_ConvertMode`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_convertmode)
 - [`SetReaderOptions()`](/_articles/info/api/Addon_PDF.md#setreaderoptions)
@@ -474,13 +474,13 @@ APIs used:
 - [`GetWebTwain()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#getwebtwain)
 - [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype)
 - [`HTTPDownload()`](/_articles/info/api/WebTwain_IO.md#httpdownload)
-- [`HTTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#httpdownloadEx)
+- [`HTTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#httpdownloadex)
 - [`Dynamsoft.DWT.EnumDWT_ConvertMode`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_convertmode)
 - [`SetReaderOptions()`](/_articles/info/api/Addon_PDF.md#setreaderoptions)
 
 ### Explanation
 
-In the example above, the two APIs request the same file at the same location on the web server. [`HTTPDownload()`](/_articles/info/api/WebTwain_IO.md#httpdownload) requests it using the file path itself. [`HTTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#httpdownloadEx) is more flexible, and as well as direct file paths, it can also be pointed to any server-side script that returns a file. The sample server script we provide happens to be in C#, but this is not a language requirement.
+In the example above, the two APIs request the same file at the same location on the web server. [`HTTPDownload()`](/_articles/info/api/WebTwain_IO.md#httpdownload) requests it using the file path itself. [`HTTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#httpdownloadex) is more flexible, and as well as direct file paths, it can also be pointed to any server-side script that returns a file. The sample server script we provide happens to be in C#, but this is not a language requirement.
 
 Note that `HTTPDownload()` and `HTTPDownloadEx()` support **HTTPS**. Their [`IfSSL`](/_articles/info/api/WebTwain_IO.md#ifssl) and `HTTPPort` settings default to the page protocol and standard HTTP/HTTPS ports. Set `IfSSL` explicitly when using a host-plus-path overload or a non-standard port.
 
@@ -555,8 +555,8 @@ APIs used:
 - [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype)
 - [`FTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#ftpdownloadex)
 - [`FTPPort`](/_articles/info/api/WebTwain_IO.md#ftpport)
-- [`FTPUserName`](/_articles/info/api/interfaces.md#ftpusername)
-- [`FTPPassword`](/_articles/info/api/interfaces.md#ftppassword)
+- [`FTPUserName`](/_articles/info/api/WebTwain_IO.md#ftpusername)
+- [`FTPPassword`](/_articles/info/api/WebTwain_IO.md#ftppassword)
 - [`Dynamsoft.DWT.EnumDWT_ConvertMode`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_convertmode)
 - [`SetReaderOptions()`](/_articles/info/api/Addon_PDF.md#setreaderoptions)
 

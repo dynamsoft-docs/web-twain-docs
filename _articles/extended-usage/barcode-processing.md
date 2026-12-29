@@ -11,8 +11,7 @@ description: Dynamic Web TWAIN SDK Documentation Read Barcode Page
 
 With the increasing use of barcode reading in document management systems, the Barcode Reader add-on for Dynamic Web TWAIN presents an easy and seamless way of integrating one of the industry's best barcode reading components into your document management system. In this section, we will show you how to get started with the add-on and demonstrate how it can be used as a batch document classifier or separator.
 
-> NOTE
->  
+> [!NOTE]
 > Barcode reading can be performed on the client side as well as the server side. For `Dynamic Web TWAIN` , we only consider client-side reading. If you are interested in reading on the server side, you can contact [Dynamsoft Support](/_articles/about/getsupport.md).
 
 ## Environment
@@ -86,7 +85,7 @@ DWTObject.Addon.BarcodeReader.decode(imageIndex)
         // Remove the indicator
         Dynamsoft.DWT.OnWebTwainPostExecute();
         for (var i = 0; i < textResults.length; i++) {
-            console.log(textResults[i].BarcodeText);
+            console.log(textResults[i].barcodeText);
         }
     }, function(error) {
         // Remove the indicator
@@ -118,7 +117,7 @@ async function readOneDimensionalBarcodes(imageIndex) {
         var textResults = await DWTObject.Addon.BarcodeReader.decode(imageIndex);
         Dynamsoft.DWT.OnWebTwainPostExecute();
         for (var i = 0; i < textResults.length; i++) {
-            console.log(textResults[i].BarcodeText);
+            console.log(textResults[i].barcodeText);
         }
     } catch (error) {
         Dynamsoft.DWT.OnWebTwainPostExecute();
@@ -247,7 +246,7 @@ DWTObject.Addon.BarcodeReader.initRuntimeSettingsWithString(JSONString)
             console.log("No barcode found");
         } else {
             for (var i = 0; i < textResults.length; i++) {
-                console.log(textResults[i].BarcodeText);
+                console.log(textResults[i].barcodeText);
             }
         }
     })
