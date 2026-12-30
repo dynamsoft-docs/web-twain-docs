@@ -212,6 +212,7 @@ description: Dynamic Web TWAIN SDK Documentation FAQ
 33.  [Error message - Local network access permission denied (Chromium and Firefox)](/_articles/faq/chromium-142-local-network-access-issue.md)
 34.  [Error message - File is Damaged and Can’t Be Opened in macOS](/_articles/faq/file-damaged-on-macos.md)
 35.  [File Dialog Closes Immediately on Linux](/_articles/faq/file-dialog-on-linux.md)
+36.  [Error -1021 - The feeder detected multiple pages](/_articles/faq/error-1021-feeder-detected-multiple-pages.md)
 
 ## Licensing and Purchase
 
