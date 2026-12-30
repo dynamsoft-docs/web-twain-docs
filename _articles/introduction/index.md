@@ -31,7 +31,7 @@ description: Dynamic Web TWAIN SDK Documentation. This will help you integrate d
     - Configurable document viewer for scanned images
     - Visual editor for reordering, marking up, cropping images, etc.
 5. Secure data handling:
-    - Encrypted data pipeline <!-- is data encrypted in in motion and at rest? -->
+    - Encrypted local cache data and support for HTTPS uploads
     - Cache sanitization even upon unexpected shutdown of SDK
 6. PDF annotation with [Dynamsoft Document Viewer](https://www.dynamsoft.com/document-viewer/docs/introduction/index.html) ([demo](https://demo.dynamsoft.com/web-twain/annotate-scan))
 

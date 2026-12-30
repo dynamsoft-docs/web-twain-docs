@@ -186,7 +186,7 @@ tree_list:
       - name: Enumerations
         path: /info/api/Dynamsoft_Enum.html
       - name: Interfaces
-        path: /info/api/Interfaces.html
+        path: /info/api/interfaces.html
       - name: Error List
         path: /info/api/appendix.html
       # - name: Interface
@@ -197,7 +197,7 @@ tree_list:
     path: /info/schedule/
     childList:
       - name: Stable
-        path: /info/schedule/stable.html
+        path: /info/schedule/Stable.html
       - name: Addon
         path: /info/schedule/Addon.html
       - name: Deprecated

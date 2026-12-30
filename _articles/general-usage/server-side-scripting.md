@@ -17,6 +17,10 @@ As mentioned in our [image upload guide](/_articles/general-usage/image-export/s
 
 The following assumes the default `RemoteFile` is used and that [extra Form fields](/_articles/info/api/WebTwain_IO.md#sethttpformfield) might accompany the file.
 
+When you save a file locally in Dynamic Web TWAIN and a file with the same name already exists, Dynamic Web TWAIN asks whether to overwrite it.
+
+For the server-side upload examples below, disable script execution and direct HTTP access to `Dynamsoft_Upload` in your web server before accepting uploads. The filename checks allow a single image or PDF extension but do not verify file contents. Validate the actual format before using uploaded files.
+
 ### Upload via CSharp
 
 #### Regular upload
@@ -28,18 +32,23 @@ HttpFileCollection files = HttpContext.Current.Request.Files;
  * Writes the file to the disk
  */
 HttpPostedFile uploadfile = files["RemoteFile"];
-strImageName = uploadfile.FileName;
+strImageName = System.IO.Path.GetFileName(uploadfile.FileName);
+if (strImageName != uploadfile.FileName || !System.Text.RegularExpressions.Regex.IsMatch(
+    strImageName.ToLowerInvariant(), @"\A[\p{L}\p{N}_() -]+\.(bmp|jpe?g|png|tiff?|pdf)\z"))
+{
+    throw new ArgumentException("Invalid file name.");
+}
 string strImageSavePath = Server.MapPath(".") + "\\Dynamsoft_Upload\\";
 if (!System.IO.Directory.Exists(strImageSavePath))
 {
     System.IO.Directory.CreateDirectory(strImageSavePath);
 }
-String strInputFile = strImageSavePath + strImageName;
+String strInputFile = System.IO.Path.Combine(strImageSavePath, strImageName);
 uploadfile.SaveAs(strInputFile);
 /**
  * The following writes the fields to a file
  */
-string path = strInputFile.Substring(0, strInputFile.Length - 4) + "_1.txt";
+string path = System.IO.Path.Combine(strImageSavePath, System.IO.Path.GetFileNameWithoutExtension(strImageName) + "_1.txt");
 int fieldsCount = HttpContext.Current.Request.Form.Count;
 if(fieldsCount > 0){
     if (!System.IO.File.Exists(path))
@@ -65,6 +74,17 @@ if(fieldsCount > 0){
 String filename = Request["filename"];
 String range = Request.Headers["Content-Range"];
 String md5 = Request.Headers["dwt-md5"];
+HttpPostedFile uploadfile = HttpContext.Current.Request.Files["RemoteFile"];
+if (uploadfile == null)
+    throw new ArgumentException("Missing upload file.");
+if (String.IsNullOrEmpty(filename))
+    filename = uploadfile.FileName;
+if (!System.Text.RegularExpressions.Regex.IsMatch(filename.ToLowerInvariant(),
+    @"\A[\p{L}\p{N}_() -]+\.(bmp|jpe?g|png|tiff?|pdf)\z"))
+    throw new ArgumentException("Invalid file name.");
+string uploadDirectory = Server.MapPath("./Dynamsoft_Upload");
+Directory.CreateDirectory(uploadDirectory);
+string strImageName = Path.Combine(uploadDirectory, filename);
 if (range != null)
 {
     /**
@@ -76,114 +96,39 @@ if (range != null)
     start = Convert.ToInt32(ary[0]);
     end = Convert.ToInt32(ary[1]);
     size = Convert.ToInt32(ary[2]);
-    String strImageName = "";
-    HttpFileCollection files = HttpContext.Current.Request.Files;
-    HttpPostedFile uploadfile = files["RemoteFile"];
-        if (!Directory.Exists(Server.MapPath(".") + "\\Images"))
-            Directory.CreateDirectory(Server.MapPath(".") + "\\Images");
-    if (filename == null || filename == "")
-        filename = uploadfile.FileName;
-    if (uploadfile != null)
+    using (FileStream fs = new FileStream(strImageName, FileMode.OpenOrCreate, FileAccess.Write, FileShare.ReadWrite))
     {
-        if (!Directory.Exists(Server.MapPath(".") + "\\Images"))
-            Directory.CreateDirectory(Server.MapPath(".") + "\\Images");
-        strImageName = Server.MapPath(".") + "\\Images\\" + filename;
-        Stream ifs = uploadfile.InputStream;
-        byte[] bytes = null;
-        bytes = new byte[ifs.Length];
-        ifs.Read(bytes, 0, (int)ifs.Length);
-        FileStream fs;
-        if (File.Exists(strImageName))
-        {
-            fs = new FileStream(strImageName, FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
-        }
-        else
-        {
-            fs = new FileStream(strImageName, FileMode.Create, FileAccess.Write, FileShare.ReadWrite);
-        }
-        if (start > fs.Length)
-        {
-            fs.Seek(0, SeekOrigin.End);
-
-            for (long i = 0; i < (fs.Length - start); i++)
-                fs.WriteByte(0);
-        }
         fs.Seek(start, SeekOrigin.Begin);
-        fs.Write(bytes, 0, bytes.Length);
-        fs.Flush();
-        fs.Close();
+        uploadfile.InputStream.CopyTo(fs);
     }
 }
 else
 {
     // Compatible with regular uploads
-    HttpFileCollection files = HttpContext.Current.Request.Files;
-    HttpPostedFile uploadfile = files["RemoteFile"];
-    if (filename == null || filename == "")
-    {
-        filename = uploadfile.FileName;
-    }
-    uploadfile.SaveAs(Server.MapPath(".") + "\\Images\\" + filename);
+    uploadfile.SaveAs(strImageName);
 }
 ```
 
 #### Save to MS SQL
 
+Create the database and table during deployment. Configure the `DwtSample` connection string in `web.config` with an application account limited to the required database operations.
+
+For example, with SQL Server integrated authentication:
+
+``` xml
+<connectionStrings>
+    <add name="DwtSample" connectionString="Data Source=localhost;Initial Catalog=dwtsample;Integrated Security=SSPI;" providerName="System.Data.SqlClient" />
+</connectionStrings>
+```
+
+Grant the application pool identity only the required `INSERT` and `SELECT` permissions on `uploadedimages`.
+
 ``` csharp
-//Connect to SQL
-String serverName = "YOUR-SERVER-NAME";
-String userName = "test";
-String password = "Aa000000";
-String dbName = "dwtsample";
-String tableName = "uploadedimages";
-System.Data.SqlClient.SqlConnection tmpConn = new System.Data.SqlClient.SqlConnection("Data Source = " + serverName + ";User ID = " + userName + ";Pwd = " + password + ";");
-String sqlCreateDBQuery = string.Format("SELECT database_id FROM sys.databases WHERE Name = '{0}'", dbName);
-using (tmpConn)
-{
-    using (System.Data.SqlClient.SqlCommand sqlCmd = new System.Data.SqlClient.SqlCommand(sqlCreateDBQuery, tmpConn))
-    {
-        tmpConn.Open();
-        object resultObj = sqlCmd.ExecuteScalar();
-        int databaseID = 0;
-        if (resultObj != null)
-        {
-            int.TryParse(resultObj.ToString(), out databaseID);
-        }
-        // Database doesn't exist, create one
-        if (databaseID == 0)
-        {
-            String sql_newdb = "CREATE DATABASE " + dbName;
-            using (System.Data.SqlClient.SqlCommand sqlcmd_newdb = new System.Data.SqlClient.SqlCommand(sql_newdb, tmpConn))
-            {
-                sqlcmd_newdb.ExecuteScalar();
-            }
-        }
-    }
-    tmpConn.Close();
-}
-System.Data.SqlClient.SqlConnection Connection = new System.Data.SqlClient.SqlConnection("Data Source = " + serverName + ";User ID = " + userName + ";Pwd = " + password + ";Initial Catalog =" + dbName + ";");
+String connectionString = System.Configuration.ConfigurationManager.ConnectionStrings["DwtSample"].ConnectionString;
+System.Data.SqlClient.SqlConnection Connection = new System.Data.SqlClient.SqlConnection(connectionString);
 using (Connection)
 {
     Connection.Open();
-    String sql_checkTable = @"IF EXISTS(SELECT * FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_NAME='" + tableName + "') SELECT 1 ELSE SELECT 0";
-    using (System.Data.SqlClient.SqlCommand sqlcmd_checkTable = new System.Data.SqlClient.SqlCommand(sql_checkTable, Connection))
-    {
-        object result_obj = sqlcmd_checkTable.ExecuteScalar();
-        int table_exists = 0;
-        if (result_obj != null)
-        {
-            int.TryParse(result_obj.ToString(), out table_exists);
-        }
-        // Table doesn't exist, create one
-        if (table_exists == 0)
-        {
-            String sql_newTable = @"CREATE TABLE " + tableName + " (id int NOT NULL IDENTITY (1, 1), document_name varchar(255) NOT NULL, document_data image NOT NULL) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]";
-            using (System.Data.SqlClient.SqlCommand sqlcmd_newTable = new System.Data.SqlClient.SqlCommand(sql_newTable, Connection))
-            {
-                sqlcmd_newTable.ExecuteScalar();
-            }
-        }
-    }
     /**
      * Convert the uploaded file to a byte array
      */
@@ -200,7 +145,7 @@ using (Connection)
     /**
      * Save the byte array to the database
      */
-    String sql_insertData = "INSERT INTO " + tableName + " (document_name, document_data) VALUES (@document_name, @document_data)";
+    String sql_insertData = "INSERT INTO uploadedimages (document_name, document_data) VALUES (@document_name, @document_data)";
     using (System.Data.SqlClient.SqlCommand sqlcmd_insertData = new System.Data.SqlClient.SqlCommand(sql_insertData, Connection))
     {
         sqlcmd_insertData.Parameters.Add("@document_data", System.Data.SqlDbType.Binary, iFileLength).Value = inputBuffer;
@@ -217,90 +162,71 @@ using (Connection)
 
 ``` php
 $fileTempName = $_FILES['RemoteFile']['tmp_name'];
-$fileSize = $_FILES['RemoteFile']['size'];
-$fileName = "Dynamsoft_Upload\\" . $_FILES['RemoteFile']['name'];
-$fileName = iconv("UTF-8", "gb2312", $fileName);
+$fileName = $_FILES['RemoteFile']['full_path'] ?? $_FILES['RemoteFile']['name'];
+if (!preg_match('/\A[\p{L}\p{N}_() -]+\.(bmp|jpe?g|png|tiff?|pdf)\z/iu', $fileName)) {
+    http_response_code(400);
+    exit;
+}
+$uploadDirectory = __DIR__ . '/Dynamsoft_Upload/';
+if ((!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0750)) ||
+    !move_uploaded_file($fileTempName, $uploadDirectory . $fileName)) {
+    http_response_code(500);
+    exit;
+}
 $count = count($_POST);
 if ($count > 0) {
-    $_fieldsTXT = fopen(substr($fileName, 0, strlen($fileName) - 4) . "_1.txt", "w");
+    $_fieldsTXT = fopen($uploadDirectory . pathinfo($fileName, PATHINFO_FILENAME) . "_1.txt", "w");
     $_fields = "";
     foreach ($_POST as $key => $value) {
         $_fields = "FieldsTrue:";
         fwrite($_fieldsTXT, $key . " :  " . $value . PHP_EOL);
     }
+    fclose($_fieldsTXT);
 }
-
-if (file_exists($fileName)) {
-    $fWriteHandle = fopen($fileName, 'w');
-} else {
-    $fWriteHandle = fopen($fileName, 'w');
-}
-
-$fReadHandle = fopen($fileTempName, 'rb');
-$fileContent = fread($fReadHandle, $fileSize);
-fwrite($fWriteHandle, $fileContent);
-fclose($fWriteHandle);
 ```
 
 #### Save to MySQL
 
+Create the database and table during deployment. Set `DWT_DB_HOST`, `DWT_DB_USER`, and `DWT_DB_PASSWORD` in the PHP runtime environment. Use an application account with only the required `INSERT` permission.
+
+For example, create a filename column that can hold long client-supplied names:
+
+``` sql
+CREATE TABLE uploadedimages (
+    id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    document_name VARCHAR(255) NOT NULL,
+    document_data LONGBLOB NOT NULL
+);
+```
+
 ``` php
-// Interacting with MySQL
-$servername = "127.0.0.1";
-$username = "root";
-$password = "awesome";
+// Set these environment variables for a database account with INSERT permission.
+$servername = getenv('DWT_DB_HOST') ?: "127.0.0.1";
+$username = getenv('DWT_DB_USER');
+$password = getenv('DWT_DB_PASSWORD');
+$password = $password === false ? '' : $password;
 $dbname = "dwtsample";
-$tablename = "uploadedimages";
-// Create connection
-$conn = new mysqli($servername, $username, $password);
-// Check connection
-if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
-} else {
-    // Check Database Existence
-    $db_selected = mysqli_select_db($conn, $dbname);
-    if(!$db_selected) {
-        // Create database
-        $sql_newDB = "CREATE DATABASE ".$dbname;
-        if ($conn->query($sql_newDB) === TRUE) {
-            // echo "Database created successfully";
-        } else {
-            die("Error creating database: " . $conn->error);
-        }			
-    }
-    mysqli_select_db($conn, $dbname);
-    // Check Table Existence
-    $sql_showtable = "SHOW TABLES LIKE '".$tablename."'";
-    $rowcount = mysqli_num_rows($conn->query($sql_showtable));
-    if ($rowcount > 0) {
-        // echo "the table exists";
-    } else {
-        // sql to create table
-        $sql_newtable = "CREATE TABLE ".$tablename." (
-        id INT(6) UNSIGNED AUTO_INCREMENT PRIMARY KEY, 
-        document_name VARCHAR(30) NOT NULL,
-        document_data longblob NOT NULL,
-        reg_date TIMESTAMP
-        )";
-        if ($conn->query($sql_newtable) === TRUE) {
-        // echo "Table ".$tablename." created successfully";
-        } else {
-            die("Error creating table: " . $conn->error);
-        }
-    }
+if (!$username || $password === '') {
+    http_response_code(500);
+    exit;
+}
+try {
+    $conn = new mysqli($servername, $username, $password, $dbname);
     $fileTempName = $_FILES['RemoteFile']['tmp_name'];	
     $fileSize = $_FILES['RemoteFile']['size'];
     $fileName = $_FILES['RemoteFile']['name'];
     $fReadHandle = fopen($fileTempName, 'rb');
     $fileContent = fread($fReadHandle, $fileSize);
     fclose($fReadHandle);
-    $sql_insertdata = "INSERT INTO ".$tablename." (document_name,document_data) VALUES ('".$fileName."','".addslashes($fileContent)."')";
-    if ($conn->query($sql_insertdata) === TRUE) {
-        // echo "File saved in db successfully.";
-    } else {
-        die("Error saving file: " . $conn->error);
-    }
-    $conn->close();
+    $stmt = $conn->prepare("INSERT INTO uploadedimages (document_name, document_data) VALUES (?, ?)");
+    $stmt->bind_param("ss", $fileName, $fileContent);
+    $stmt->execute();
+} catch (mysqli_sql_exception $error) {
+    error_log($error->getMessage());
+    http_response_code(500);
+} finally {
+    if (isset($stmt)) $stmt->close();
+    if (isset($conn)) $conn->close();
 }
 ```
 
@@ -325,11 +251,12 @@ File repository = (File) servletContext.getAttribute("javax.servlet.context.temp
 // Set factory constraints
 factory.setRepository(repository);
 // Sets the threshold beyond which files are written to disk
-factory.setSizeThreshold(1000000000);
+factory.setSizeThreshold(1024 * 1024);
 // Create a new file upload handler
 ServletFileUpload upload = new ServletFileUpload(factory);
 // Set overall request size constraint
-upload.setSizeMax(-1);
+upload.setFileSizeMax(50L * 1024 * 1024);
+upload.setSizeMax(100L * 1024 * 1024);
 // Parse the request
 List<FileItem> items = upload.parseRequest(request);
 // Process the uploaded items
@@ -337,13 +264,9 @@ Iterator<FileItem> iter = items.iterator();
 String _fields = "";
 String fileName = "";
 long sizeInBytes = 0;
-String _temp_Name = application.getRealPath("/Dynamsoft_Upload");
-File _fieldsTXT = new File(_temp_Name);
-if(!_fieldsTXT.exists())
-{
-    boolean result = _fieldsTXT.createNewFile();
-    System.out.println("File create result:"+result);
-}
+File uploadDirectory = new File(application.getRealPath("/Dynamsoft_Upload"));
+java.nio.file.Files.createDirectories(uploadDirectory.toPath());
+File _fieldsTXT = File.createTempFile("fields-", ".tmp", uploadDirectory);
 Writer objWriter = new BufferedWriter(new FileWriter(_fieldsTXT));
 while (iter.hasNext()) {
     FileItem item = iter.next();
@@ -358,7 +281,9 @@ while (iter.hasNext()) {
             objWriter.write(System.getProperty( "line.separator" ));
         } 
         catch (Exception e) {
-            e.printStackTrace();
+            application.log("Failed to write upload form fields.", e);
+            response.sendError(500);
+            return;
         }			
     } 
     // Process a file upload
@@ -374,12 +299,16 @@ while (iter.hasNext()) {
         }
         String fieldName = item.getFieldName();
         fileName = item.getName();
+        if (fileName == null || !fileName.matches("(?i)[\\p{L}\\p{N}_() -]+\\.(bmp|jpe?g|png|tiff?|pdf)")) {
+            _fieldsTXT.delete();
+            response.sendError(400, "Invalid file name.");
+            return;
+        }
         String contentType = item.getContentType();
         boolean isInMemory = item.isInMemory();
         sizeInBytes = item.getSize();
-        if(fileName!=null && sizeInBytes!=0){
-            String _temp_Name2 = application.getRealPath("/Dynamsoft_Upload/" + fileName);
-            File uploadedFile = new File(_temp_Name2);
+        if(sizeInBytes != 0){
+            File uploadedFile = new File(uploadDirectory, fileName);
             if(!uploadedFile.exists())
             {
                 boolean result = uploadedFile.createNewFile();
@@ -389,12 +318,14 @@ while (iter.hasNext()) {
                 item.write(uploadedFile);
             } 
             catch (Exception e) {
-                e.printStackTrace();
+                application.log("Failed to save uploaded file.", e);
+                response.sendError(500);
+                return;
             }
             if(_fieldsTXT.exists())
             {
-                String _temp_Name3 = application.getRealPath("/action/Dynamsoft_Upload/" + fileName.substring(0,fileName.length()-4) + "_1.txt");
-                _fieldsTXT.renameTo(new File(_temp_Name3));
+                String fieldsName = fileName.substring(0, fileName.lastIndexOf('.')) + "_1.txt";
+                _fieldsTXT.renameTo(new File(uploadDirectory, fieldsName));
             }
         }
     }
@@ -413,8 +344,11 @@ The code to save the file to Oracle
 
 ``` java
 // Prepare credentials for connecting to Oracle, here we use Oracle express (XE)
-String strDBUser = "dwtDB"; //database,schema name as well
-String strDBPassword = "NotRealPWD";
+String strDBUser = System.getenv("DWT_DB_USER");
+String strDBPassword = System.getenv("DWT_DB_PASSWORD");
+if (strDBUser == null || strDBPassword == null) {
+    throw new IllegalStateException("Configure DWT_DB_USER and DWT_DB_PASSWORD.");
+}
 String strDriverName = "oracle.jdbc.driver.OracleDriver";
 String strConnString = "jdbc:oracle:thin:@127.0.0.1:1521:XE";
 Connection conn=null;
@@ -427,7 +361,9 @@ try
 }
 catch(Exception e)
 {
-    out.println("An exception occurred: " + e.getMessage());
+    application.log("Failed to connect to Oracle.", e);
+    response.sendError(500);
+    return;
 }
 String fileName = "";
 long sizeInBytes = 0;
@@ -439,11 +375,12 @@ File repository = (File) servletContext.getAttribute("javax.servlet.context.temp
 // Set factory constraints
 factory.setRepository(repository);
 // Sets the size threshold beyond which files are written directly to disk.
-factory.setSizeThreshold(1000000000);
+factory.setSizeThreshold(1024 * 1024);
 // Create a new file upload handler
 ServletFileUpload upload = new ServletFileUpload(factory);
 // Set overall request size constraint
-upload.setSizeMax(-1);
+upload.setFileSizeMax(50L * 1024 * 1024);
+upload.setSizeMax(100L * 1024 * 1024);
 // Parse the request
 List<FileItem> items = upload.parseRequest(request);
 // Process the uploaded items
@@ -484,7 +421,10 @@ while (iter.hasNext()) {
         }
     }
     catch(Exception e) 
-    { 	
+    {
+        application.log("Failed to save uploaded file to Oracle.", e);
+        response.sendError(500);
+        return;
     }
 }
 ```
@@ -494,36 +434,45 @@ while (iter.hasNext()) {
 ``` html
 <cfset uploadFolderPath=GetDirectoryFromPath(GetCurrentTemplatePath()) />
 <cfset newFolder=uploadFolderPath & "\Dynamsoft_Upload\" />
-<cffile action="upload" filefield="RemoteFile" destination="#newFolder#" nameconflict="OVERWRITE" />
+<cffile action="upload" filefield="RemoteFile" destination="#newFolder#" nameconflict="MAKEUNIQUE" accept="image/bmp,image/jpeg,image/png,image/tiff,application/pdf" result="uploadResult" />
+<cfif NOT ListFindNoCase("bmp,jpg,jpeg,png,tif,tiff,pdf", uploadResult.serverFileExt)>
+    <cffile action="delete" file="#newFolder#/#uploadResult.serverFile#" />
+    <cfthrow message="Unsupported file type." />
+</cfif>
 ```
 
 ### Upload to Node Express Server
+
+Install Express and formidable 3.x with `npm install express formidable@^3`.
 
 ``` javascript
 var formidable = require('formidable');
 var util = require('util');
 var express = require('express');
 var fs = require('fs');
+var path = require('path');
 var app = express();
-app.use(express.static(__dirname));
+var uploadDirectory = path.join(__dirname, 'Dynamsoft_Upload');
+fs.mkdirSync(uploadDirectory, { recursive: true });
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(function(req, res, next) {
     res.header("Access-Control-Allow-Origin", "*");
     res.header("Access-Control-Allow-Methods", "PUT, POST, GET, DELETE, OPTIONS");
     res.header("Access-Control-Allow-Headers", "*");
-    res.header("Access-Control-Allow-Credentials", true);
     next();
 });
 app.post('/upload', function(req, res) {
     var form = new formidable.IncomingForm();
     form.parse(req, function(err, fields, files) {
-        fs.readFile(files.RemoteFile.path, function(err, data) {
-            // save file from temp dir to new dir
-            var newPath = __dirname + "/uploaded/" + files.RemoteFile.name;
-            fs.writeFile(newPath, data, function(err) {
-                if (err) throw err;
-                console.log('file saved');
-                res.end();
-            });
+        if (err || !files.RemoteFile) return res.status(400).end();
+        var file = Array.isArray(files.RemoteFile) ? files.RemoteFile[0] : files.RemoteFile;
+        var fileName = file.originalFilename;
+        if (!/^[\p{L}\p{N}_() -]+\.(bmp|jpe?g|png|tiff?|pdf)$/iu.test(fileName)) {
+            return res.status(400).end();
+        }
+        fs.copyFile(file.filepath, path.join(uploadDirectory, fileName), function(err) {
+            if (err) return res.status(500).end();
+            res.end();
         });
     });
 })
@@ -542,7 +491,7 @@ public Boolean Upload()
 {
     HttpFileCollectionBase files = HttpContext.Request.Files;
     HttpPostedFileBase uploadfile = files.Get("RemoteFile");
-    var uploads = Path.Combine(HostingEnvironment.ApplicationPhysicalPath,"UploadedImages");
+    var uploads = Path.Combine(HostingEnvironment.ApplicationPhysicalPath, "Dynamsoft_Upload");
     if (!Directory.Exists(uploads))
     {
         Directory.CreateDirectory(uploads);
@@ -553,7 +502,13 @@ public Boolean Upload()
         var file = files[i];
         if (file.ContentLength > 0)
         {
-            var filePath = Path.Combine(uploads, file.FileName);
+            var fileName = Path.GetFileName(file.FileName);
+            if (fileName != file.FileName || !System.Text.RegularExpressions.Regex.IsMatch(
+                fileName.ToLowerInvariant(), @"\A[\p{L}\p{N}_() -]+\.(bmp|jpe?g|png|tiff?|pdf)\z"))
+            {
+                continue;
+            }
+            var filePath = Path.Combine(uploads, fileName);
             file.SaveAs(filePath);
             fileUploaded = true;
         }
@@ -564,39 +519,39 @@ public Boolean Upload()
 
 ### Upload to Azure
 
+Install the `Azure.Storage.Blobs` NuGet package and create the `dwt` container. Store a Shared Key connection string with `DefaultEndpointsProtocol=https` in the protected `AzureStorage` setting in `web.config`. If you specify `BlobEndpoint`, use an HTTPS URL. Do not commit the connection string to source control.
+
+The SDK includes the signed service version (`sv`) in the SAS URL. Return the URL over HTTPS only after verifying that the caller may write to the requested blob.
+
 ``` csharp
-DateTime utc = DateTime.Now.ToUniversalTime();
-// (1) Prepare your data
-String accountName = "dynamsoft";
-String accountKey = "";
-String baseUrl = "http://dynamsoft.blob.core.windows.net/dwt/";
 String resourceName = Request["imageName"];
-String path = "/dwt";
-DateTime utc_start = utc.AddSeconds(-10); // 10 seconds before
-String start = utc_start.GetDateTimeFormats('s')[0].ToString() + ".0000000Z";
-DateTime utc_expires = utc.AddSeconds(1200);// 20 minutes later
-String expires = utc_expires.GetDateTimeFormats('s')[0].ToString() + ".0000000Z";
-// (2) generate signature
-String strToSign1 = "w";
-String strToSign2 = start;
-String strToSign3 = expires;
-String strToSign4 = "/" + accountName + path;
-String strToSign5 = "";
-String strSign = String.Format("{0}\n{1}\n{2}\n{3}\n{4}", strToSign1, strToSign2, strToSign3, strToSign4, strToSign5);
-// decoding
-byte[] tobedecodedbytes = System.Convert.FromBase64String(accountKey);
-System.Security.Cryptography.HMACSHA256 hmac = new System.Security.Cryptography.HMACSHA256(tobedecodedbytes);
-hmac.Initialize();
-byte[] buffer = Encoding.UTF8.GetBytes(strSign);
-byte[] arrMAC = hmac.ComputeHash(buffer);
-String strSig = System.Convert.ToBase64String(arrMAC);
-// (3) generate SAS the query 
-start = Server.UrlEncode(start);
-expires = Server.UrlEncode(expires);
-strSig = Server.UrlEncode(strSig);
-String strParams = String.Format("sp=w&st={0}&se={1}&sr=c&sig={2}", start, expires, strSig);
-String url = baseUrl + resourceName + "?" + strParams;
-Response.Write(url);
+if (String.IsNullOrEmpty(resourceName) || !System.Text.RegularExpressions.Regex.IsMatch(
+    resourceName.ToLowerInvariant(), @"\A[\p{L}\p{N}_() -]+\.(bmp|jpe?g|png|tiff?|pdf)\z"))
+{
+    Response.StatusCode = 400;
+    return;
+}
+String connectionString = System.Configuration.ConfigurationManager
+    .ConnectionStrings["AzureStorage"].ConnectionString;
+var serviceClient = new Azure.Storage.Blobs.BlobServiceClient(connectionString);
+var blobClient = serviceClient.GetBlobContainerClient("dwt").GetBlobClient(resourceName);
+if (blobClient.Uri.Scheme != Uri.UriSchemeHttps)
+    throw new InvalidOperationException("Configure AzureStorage with an HTTPS Blob endpoint.");
+var sasBuilder = new Azure.Storage.Sas.BlobSasBuilder
+{
+    BlobContainerName = "dwt",
+    BlobName = resourceName,
+    Resource = "b",
+    Protocol = Azure.Storage.Sas.SasProtocol.Https,
+    StartsOn = DateTimeOffset.UtcNow.AddMinutes(-5),
+    ExpiresOn = DateTimeOffset.UtcNow.AddMinutes(20)
+};
+sasBuilder.SetPermissions(
+    Azure.Storage.Sas.BlobSasPermissions.Create | Azure.Storage.Sas.BlobSasPermissions.Write);
+if (!blobClient.CanGenerateSasUri)
+    throw new InvalidOperationException("Configure AzureStorage with shared-key credentials to generate a SAS.");
+Response.ContentType = "text/plain";
+Response.Write(blobClient.GenerateSasUri(sasBuilder).AbsoluteUri);
 ```
 
 ### Resend the uploaded file by email
@@ -606,13 +561,13 @@ The following code uses ASP. NET (CSharp)
 * Configure the server (Gmail as an example)
 
 ``` xml
-‹system.net›
-‹mailSettings›
-    ‹smtp from="***@gmail.com"›
-        ‹network host="smtp.gmail.com" port="25" userName="***@gmail.com" password="***" enableSsl="true"/›
-    ‹/smtp›
-‹/mailSettings›
-‹/system.net›
+<system.net>
+<mailSettings>
+    <smtp from="***@gmail.com">
+        <network host="smtp.gmail.com" port="587" userName="***@gmail.com" password="***" enableSsl="true"/>
+    </smtp>
+</mailSettings>
+</system.net>
 ```
 
 * Make use of the `System.Net.Mail` namespace 
@@ -643,7 +598,7 @@ data.Dispose();
 
 ## Download a file
 
-The following scripts are used for [downloading from a URL which points to a server-side script](/_articles/general-usage/scanner-image-acquisition.md#the-url-points-to-a-server-side-script)
+The following scripts download files from a server-side script as described in [downloading files over HTTP(S)](/_articles/extended-usage/file-import.md#downloading-files-over-https).
 
 ### Download via CSharp
 
@@ -672,13 +627,14 @@ Response.WriteFile(fileInfo.FullName);
 ``` csharp
 // ...Code to connect to MS SQL
 // `strImageID` specify the file to download
-String sql_getData = "SELECT * FROM " + tableName + " WHERE id = " + strImageID;
+String sql_getData = "SELECT * FROM " + tableName + " WHERE id = @id";
 using (System.Data.SqlClient.SqlCommand sqlcmd_getData = new System.Data.SqlClient.SqlCommand(sql_getData, Connection))
 {
+    sqlcmd_getData.Parameters.Add("@id", System.Data.SqlDbType.Int).Value = Convert.ToInt32(strImageID);
     System.Data.SqlClient.SqlDataReader sdrRecordset = sqlcmd_getData.ExecuteReader();
     sdrRecordset.Read();
     String imgName = sdrRecordset["document_name"].ToString();
-    String imgNameExtension = imgName.Substring(imgName.LastIndexOf("."));
+    String imgNameExtension = System.IO.Path.GetExtension(imgName).TrimStart('.').ToLowerInvariant();
     // Reads the file data as byte array
     byte[] byFileData = (byte[])sdrRecordset["document_data"];
     sdrRecordset.Close();
@@ -690,8 +646,10 @@ using (System.Data.SqlClient.SqlCommand sqlcmd_getData = new System.Data.SqlClie
     {
         // Sets the correct content type
         case "bmp": Response.ContentType = "image/bmp"; break;
-        case "jpg": Response.ContentType = "image/jpg"; break;
-        case "tif": Response.ContentType = "image/tiff"; break;
+        case "jpg":
+        case "jpeg": Response.ContentType = "image/jpeg"; break;
+        case "tif":
+        case "tiff": Response.ContentType = "image/tiff"; break;
         case "png": Response.ContentType = "image/png"; break;
         case "pdf": Response.ContentType = "application/pdf"; break;
         default: break;
@@ -707,7 +665,10 @@ using (System.Data.SqlClient.SqlCommand sqlcmd_getData = new System.Data.SqlClie
         Response.OutputStream.Write(byFileData, 0, byFileData.Length);
     }
     catch (Exception exc)
-    {}
+    {
+        System.Diagnostics.Trace.TraceError("Failed to write downloaded file: {0}", exc);
+        throw;
+    }
     Response.Flush();
     Response.Close();
 }
@@ -722,16 +683,24 @@ using (System.Data.SqlClient.SqlCommand sqlcmd_getData = new System.Data.SqlClie
 ``` php
 // ...Code to connect to MySQL
 // `$strImageID` specify the file to download
-$sql_getData = "SELECT * FROM ".$tablename." WHERE id = ".$strImageID;
-$result = $conn->query($sql_getData);
+$imageId = filter_var($strImageID, FILTER_VALIDATE_INT);
+if ($imageId === false) {
+    http_response_code(400);
+    exit;
+}
+$stmt = $conn->prepare("SELECT * FROM uploadedimages WHERE id = ?");
+$stmt->bind_param("i", $imageId);
+$stmt->execute();
+$result = $stmt->get_result();
 if ($result->num_rows > 0) {
     // output data of each row
     while($row = $result->fetch_assoc()) {
         $documentName = $row["document_name"];
-        $strImageExtName = substr($documentName, strlen($documentName) - 3);
+        $strImageExtName = strtolower(pathinfo($documentName, PATHINFO_EXTENSION));
         $documentData = $row["document_data"];
     }
 }
+$stmt->close();
 $conn->close();
 //Begin writing headers
 header("Content-Description: File Transfer");
@@ -741,9 +710,9 @@ header("Content-Transfer-Encoding: binary");
 // Sets the correct content type
 if($strImageExtName == "bmp"){
     header('Content-Type: image/bmp');
-}else if($strImageExtName == "jpg"){
-    header('Content-Type: image/jpg');
-}else if($strImageExtName == "tif"){
+}else if($strImageExtName == "jpg" || $strImageExtName == "jpeg"){
+    header('Content-Type: image/jpeg');
+}else if($strImageExtName == "tif" || $strImageExtName == "tiff"){
     header('Content-Type: image/tiff');
 }else if($strImageExtName == "png"){
     header('Content-Type: image/png');
@@ -758,13 +727,15 @@ echo $documentData;
 
 #### Get a file out of Oracle
 
-> Check out [Save to Oracle](#save-to-oracle) for code on making the connection to MySQL.
+> Check out [Save to Oracle](#save-to-oracle) for code on making the connection to Oracle.
 
 ``` java
 // ...Code to connect to Oracle
 // `strImageID` specify the file to download
-Statement sql_getData = conn.createStatement(); 
-ResultSet res_getData = sql_getData.executeQuery("select * from dwtsample where id =" + strImageID);
+int imageId = Integer.parseInt(strImageID);
+PreparedStatement sql_getData = conn.prepareStatement("select * from dwtsample where id = ?");
+sql_getData.setInt(1, imageId);
+ResultSet res_getData = sql_getData.executeQuery();
 
 String documentName = "";
 String strImageExtName = "";
@@ -786,15 +757,15 @@ if (res_getData.next()){
         response.setHeader("Content-disposition", "attachment; filename=\"" + documentName + "\"");
         response.setHeader("Content-Length", String.valueOf(byte_buf.length));
         // Sets the correct content type
-        if(strImageExtName == "bmp"){
+        if(strImageExtName.equalsIgnoreCase("bmp")){
             response.setContentType("image/bmp");
-        }else if(strImageExtName == "jpg"){
-            response.setContentType("image/jpg");
-        }else if(strImageExtName == "tif"){
+        }else if(strImageExtName.equalsIgnoreCase("jpg") || strImageExtName.equalsIgnoreCase("jpeg")){
+            response.setContentType("image/jpeg");
+        }else if(strImageExtName.equalsIgnoreCase("tif") || strImageExtName.equalsIgnoreCase("tiff")){
             response.setContentType("image/tiff");
-        }else if(strImageExtName == "png"){
+        }else if(strImageExtName.equalsIgnoreCase("png")){
             response.setContentType("image/png");
-        }else if(strImageExtName == "pdf"){
+        }else if(strImageExtName.equalsIgnoreCase("pdf")){
             response.setContentType("application/pdf");
         }
         // Write the file back

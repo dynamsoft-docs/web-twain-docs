@@ -78,7 +78,7 @@ There are some files and folders you may pay attention to:
 
 The Dynamic Web TWAIN Service uses `localhost` and `18622` `18625` ports for HTTP connection and `18623` `18626` ports for HTTPS connection.  
 
-These ports can be configured in the `DSConfiguration.ini` file located in the service's installation folder.
+These ports can be configured in the `DSConfiguration.ini` file located in the service's installation folder. Restart the Dynamic Web TWAIN Service after changing the ports.
 
 
 ## Access-Control-Allow-Origin
@@ -87,9 +87,9 @@ For security purposes, you may want the Dynamic Web TWAIN Service to only respon
 
 By default, the `Access-Control-Allow-Origin` setting is not configured in the ini file. This means that the Dynamic Web TWAIN Service can respond to requests from any origin.
 
-You can set multiple origins by using commas as the separator, and `http://` or `https://` needs to be specified before each origin. If there is a port for the origin, please remember to specify it. If not specified, the default port is 80.
+You can set multiple origins by using commas as the separator, and `http://` or `https://` needs to be specified before each origin. If there is a port for the origin, specify it explicitly. When the port is omitted, `http://` uses port 80 and `https://` uses port 443.
 
-No origin:
+Allow any origin:
 
 ```bash
 Access-Control-Allow-Origin=*
@@ -109,7 +109,7 @@ Access-Control-Allow-Origin=http://192.168.8.212, http://192.168.8.126:8033, htt
 
 ![Access-Control-Allow-Origin](/assets/imgs/Access-Control-Allow-Origin.png)
 
-After configuring the origins in the `DSConfiguration.ini` file, please set [`IfCheckCORS`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#ifcheckcors) to `true` in `dynamsoft.webtwain.config.js`. 
+After configuring the origins in `DSConfiguration.ini`, restart the service and set [`IfCheckCORS`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#ifcheckcors) to `true` in `dynamsoft.webtwain.config.js`.
 
 When a request comes from a different origin, a CORS error message will be displayed, both in a pop-up and in the console.
 
