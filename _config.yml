@@ -61,6 +61,10 @@ collections:
     output: true
     permalink: /:path:output_ext
 
+# Contributor guidance for AI assistants, not a site page.
+exclude:
+  - AGENTS.md
+
 relative_links:
   enabled:     true
   collections: true
