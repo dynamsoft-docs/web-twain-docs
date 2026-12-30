@@ -15,9 +15,8 @@ Once you have finished integrating `Dynamic Web TWAIN` in your application, you 
 
 The Resources folder is typically found in the following location after the installation:
 
-- Windows: `C:\Program Files (x86)\Dynamsoft\Dynamic Web TWAIN SDK {Version Number}\`
-- Linux: where you extracted the SDK archive, such as `{extracted directory}/Dynamic Web TWAIN SDK {Version Number}`
-- macOS: `/Applications/Dynamsoft/Dynamic Web TWAIN SDK {Version Number}`
+- Windows: C:\Program Files (x86)\Dynamsoft\Dynamic Web TWAIN SDK {Version Number}\
+- macOS: Applications > Dynamsoft > Dynamic Web TWAIN SDK {Version Number}
 
 The deployment of Dynamic Web TWAIN is easy. Simply copy the Resources folder to your web server. Learn more on [Set ResourcesPath](#set-resourcespath)
 
@@ -31,7 +30,7 @@ The deployment of Dynamic Web TWAIN is easy. Simply copy the Resources folder to
 |:-:|:-:|:-:|
 | `.js` | `application/javascript` | All Browsers |
 | `.css` | `text/css` | All Browsers |
-| `.wasm` | `application/wasm` | Features or SDK packages that include WebAssembly resources |
+| `.wasm` | `application/wasm` | [WASM Browsers]({{site.getstarted}}Platform.html#wasm-browsers) |
 | `.msi` | `application/octet-stream` | [Browsers on Windows]({{site.getstarted}}Platform.html#browsers-on-windows) |
 | `.pkg` | `application/pkg-mac` | [Browsers on macOS]({{site.getstarted}}Platform.html#browsers-on-macos) |
 | `.deb` | `application/x-debian-package` | [Browsers on Linux]({{site.getstarted}}Platform.html#browsers-on-linux) |
@@ -46,38 +45,29 @@ If you need to use any of the following features, you must enable HTTPS on the s
 
 For how to enable HTTPS, please check out the manual of your webserver.
 
-Browser security may also require permission for a public or HTTPS origin to access the locally installed Dynamic Web TWAIN Service on `localhost` / `127.0.0.1`. Modern Chromium-based browsers and Firefox enforce Local Network Access permissions for these requests. Check [Local Network Access permission denied](/_articles/faq/chromium-142-local-network-access-issue.md) if the service cannot be reached.
-
 ### Set ResourcesPath
 
-The global API [`Dynamsoft.DWT.ResourcesPath`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#resourcespath) sets a relative or absolute path that tells `Dynamic Web TWAIN` where to look for the resources files at runtime. Its default value is `Resources` which means all these files are put in a directory called *Resources* that is in the same location as the web page on which `Dynamic Web TWAIN` is running. This is the simplest situation possible. However, in most cases, it's a lot more complicated and you must make sure the correct value is set.
+The global API [ `Dynamsoft.DWT.ResourcesPath` ](/_articles/info/api/Dynamsoft_WebTwainEnv.md#resourcespath) sets a relative or absolute path that tells `Dynamic Web TWAIN` where to look for the resources files at runtime. Its default value is `Resources` which means all these files are put in a directory called *Resources* that is in the same location as the web page on which `Dynamic Web TWAIN` is running. This is the simplest situation possible. However, in most cases, it's a lot more complicated and you must make sure the correct value is set.
 
 #### How to know ResourcesPath is wrong
 
-When you set `ResourcesPath` wrong, static resources such as `dynamsoft.webtwain.install.js` and `dynamsoft.webtwain.viewer.css` will fail to load and you see 404 errors in the browser console.
+When you set `ResourcesPath` wrong, static files such as `dynamsoft.webtwain.install.js` , `dynamsoft.viewer.css` will fail to load and you see 404 errors in the browser console.
 
 #### Change ResourcePath using an absolute path
 
 If you wish to use an absolute path to include the library, this is supported.
 
-```html
+``` html
 <script src="https://www.dynamsoft.com/dwt/demo/Resources/dynamsoft.webtwain.initiate.js"></script>
 <script src="https://www.dynamsoft.com/dwt/demo/Resources/dynamsoft.webtwain.config.js"></script>
-<script>
-Dynamsoft.DWT.ResourcesPath = "https://demo.dynamsoft.com/DWT/Resources";
-</script>
 ```
 
 #### Change ResourcePath using a relative path
 
 If you do not wish to use an absolute path, you can [change the reference path](/_articles/faq/change-reference-path.md) to a relative path.
 
-```html
-<script src="New folder/Resources/dynamsoft.webtwain.initiate.js"></script>
-<script src="New folder/Resources/dynamsoft.webtwain.config.js"></script>
-<script>
+```javascript
 Dynamsoft.DWT.ResourcesPath = "New folder/Resources";
-</script>
 ```
 
 #### Relocate the folder holding the client installer files
@@ -88,5 +78,5 @@ The below example relocates the Resources folder to a projectfiles folder in the
 
 ```javascript
 Dynamsoft.DWT.ResourcesPath = "../projectfiles/DWTResources";
-Dynamsoft.DWT.ServiceInstallerLocation = "https://example.com/DWTInstallers";
+Dynamsoft.DWT.ServiceInstallerLocation` = "https://example.com/DWTInstallers";
 ```
