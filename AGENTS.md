@@ -12,6 +12,7 @@ Guidelines for AI assistants that create or update documentation in this reposit
 
 - Branch from `preview` and open PRs against `preview`, not `master`, unless asked otherwise. `master` is the default branch, so set the PR base explicitly.
 - `preview` is merged into `master` for release.
+- Write commit messages in English.
 
 ## File Placement
 
