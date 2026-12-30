@@ -7,14 +7,14 @@ breadcrumbText: About ActiveX
 description: Dynamic Web TWAIN SDK Documentation About ActiveX Page
 ---
 
-# About ActiveX
+# ActiveX Migration
 
 > [!NOTE]
-> ActiveX support was removed starting in Dynamic Web TWAIN v19.0. This page is retained only as a migration guide for applications using older releases. v19.0 and later require the HTML5 edition and supported modern browsers.
+> ActiveX support was removed starting in Dynamic Web TWAIN v19.0. This page is archived and should not be used as a current integration guide. This page is retained only as a migration guide for applications using older releases. v19.0 and later require the HTML5 edition and supported modern browsers.
 
 **ActiveX** was a Microsoft technology used in Internet Explorer (IE). Microsoft ended IE 11 support and deprecated ActiveX.
 
-## Dynamic Web TWAIN & ActiveX
+## Historical Information
 
 Dynamic Web TWAIN originally offered an ActiveX edition, but its current HTML5 edition uses WebSocket and HTML5. The ActiveX edition is not available in v19.0 or later.
 
