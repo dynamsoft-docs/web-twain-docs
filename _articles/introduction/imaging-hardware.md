@@ -2,9 +2,9 @@
 layout: default-layout
 needAutoGenerateSidebar: true
 title: Imaging Hardware
-keywords: Dynamic Web TWAIN, Documentation, TWAIN, ICA, SANE, WIA, eSCL, DirectShow, Webcam, Imaging Hardware
+keywords: Dynamic Web TWAIN, Documentation, TWAIN, ICA, SANE, DirectShow, Webcam, MediaDevices Hardware
 breadcrumbText: Imaging Hardware
-description: Dynamic Web TWAIN supports image capture from TWAIN, ICA, SANE, WIA, eSCL, and DirectShow imaging devices.
+description: Dynamic Web TWAIN supports image capture from TWAIN Scanners, ICA Scanners, SANE Scanners, DirectShow Cameras, and MediaDevices Cameras.
 ---
 
 # Imaging Hardware 
@@ -61,7 +61,7 @@ See more: [How to test if your device is SANE compliant?](/_articles/faq/how-to-
 
 ## eSCL
 
-* eSCL is a REST-based scanning protocol used by network scanners and many printers. Mopria is an industry alliance that certifies eSCL-compatible devices. The network scanners broadcast themselves via Bonjour and the client can find them and send HTTP requests to scan documents.
+* eSCL (also named Mopria) is a RESTful interface. The network scanners broadcast themselves via Bonjour and the client can find them and send HTTP requests to scan documents. 
 
 * It is a driverless solution. 
 

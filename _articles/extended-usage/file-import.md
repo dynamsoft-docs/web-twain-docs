@@ -15,13 +15,13 @@ description: Dynamic Web TWAIN SDK General Usage Guide - Loading Documents from 
 On top of scanning images, DWT can also load documents from files on the file system, or files shared over the network. It can display, edit, and export these documents just the same as scanned images. This flexible design caters to mixed use, scanner-only, or file-only scenarios. We support the following file types: BMP, JPG, TIF, PNG, and PDF. DWT does not support all PDFs due to the complexities of the format, but the PDF rasterizer add-on does provide extra compatibility on top of base support in DWT. We can load in files through the following methods:
 
 > [!NOTE]
-> The PDF rasterizer add-on provides compatibility for a broader range of PDFs. Here we use the add-on script in the `html` head. For loaded PDFs, the add-on rasterizes pages into images at the configured resolution, with `CM_RENDERALL` rendering all PDF content. Check [`Dynamsoft.DWT.EnumDWT_ConvertMode`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_convertmode) and [`SetReaderOptions()`](/_articles/info/api/Addon_PDF.md#setreaderoptions) for details.
+> The PDF rasterizer add-on provides compatibility for a broader range of PDFs. Here we use the add-on script in the `html` head. For any loaded PDFs, the add-on rasterizes every page at the set resolution of 200 DPI. The PDF rasterizer can also selectively rasterize images only - check [`Dynamsoft.DWT.EnumDWT_ConvertMode`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_convertmode) and [`SetReaderOptions()`](/_articles/info/api/Addon_PDF.md#setreaderoptions) for details.
 
 ## Loading Files from the Selection UI
 
 The most common file loading method is by prompting the user with a file selection interface. DWT brings up this interface slightly differently for desktop and mobile platforms.
 
-On desktop browsers, DWT brings up the file selection interface, where users can select files on the local file system, as well as accessible files on the local network. On mobile browsers, the prompt allows users to select files from the local file system, select images from the local file system, or to take a picture. This is done with either the [`LoadImageEx()`](/_articles/info/api/WebTwain_IO.md#loadimageex) or [`LoadImage()`](/_articles/info/api/WebTwain_IO.md#loadimage) API. Here we demonstrate with `LoadImageEx()`:
+On desktop browsers, DWT brings up the file selection interface, where users can select files on the local file system, as well as accessible files on the local network. <!-- Can local network files be accessed on mobile? --> On mobile browsers, the prompt allows users to select files from the local file system, select images from the local file system, or to take a picture. This is done with either the [`LoadImageEx()`](/_articles/info/api/WebTwain_IO.md#loadimageex) or [`LoadImage()`](/_articles/info/api/WebTwain_IO.md#loadimage) API. Here we demonstrate with `LoadImageEx()`:
 
 ### Sample Code
 
@@ -201,7 +201,7 @@ The [`LoadImageFromBinary()`](/_articles/info/api/WebTwain_IO.md#loadimagefrombi
 
             function LoadFile() {
                 if (DWTObject) {
-                    DWTObject.IfShowFileDialog = true; // Enable file selection dialog
+                    DWTObject.IfShowFileDialog = true; // Disable file selection dialog
 
                     DWTObject.LoadImageEx(
                         "", // File path can be empty when file selection dialog is enabled
@@ -209,7 +209,7 @@ The [`LoadImageFromBinary()`](/_articles/info/api/WebTwain_IO.md#loadimagefrombi
                         // Upon successful image load, convert loaded image into a Blob for demonstration purposes, then import that Blob again to create a duplicate image
                         function () {
                             DWTObject.ConvertToBlob(
-                                [DWTObject.CurrentImageIndexInBuffer], // Select the current image in the buffer
+                                [0], // Select the first image in the buffer
                                 Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG, // Encode Blob as PNG
                                 // Load Blob result back into the WebTwain instance
                                 function (result) {
@@ -262,7 +262,7 @@ This sample code loads an image from a file, and then converts that image into a
 
 ## Loading Files from Base64 Strings
 
-Base64 strings handle similarly to Blobs, but with [`LoadImageFromBase64Binary()`](/_articles/info/api/WebTwain_IO.md#loadimagefrombase64binary). Once again, we use an extra API ([`ConvertToBase64()`](/_articles/info/api/WebTwain_IO.md#converttobase64)) for demonstration purposes.
+Base64 strings handle similarly to Blobs, but with [`LoadImageFromBase64Binary()`](/_articles/info/api/WebTwain_IO.md#loadimagefrombase64binary). Once again, we use an extra API ([`ConvertToBase64()`](/_articles/info/api/WebTwain_IO.md#convertobase64)) for demonstration purposes.
 
 ### Sample Code
 
@@ -295,20 +295,19 @@ Base64 strings handle similarly to Blobs, but with [`LoadImageFromBase64Binary()
 
             function LoadFile() {
                 if (DWTObject) {
-                    DWTObject.IfShowFileDialog = true; // Enable file selection dialog
+                    DWTObject.IfShowFileDialog = true; // Disable file selection dialog
 
                     DWTObject.LoadImage(
                         "", // File path can be empty when file selection dialog is enabled
                         // Upon successful image load, convert loaded image into a Base64Result for demonstration purposes, then import that Base64Result again to create a duplicate image
                         function () {
                             DWTObject.ConvertToBase64(
-                                [DWTObject.CurrentImageIndexInBuffer], // Select the current image in the buffer
+                                [0], // Select the first image in the buffer
                                 Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG, // Encode Base64Result as PNG
                                 // Load Base64Result back into the WebTwain instance
                                 function (result) {
                                     DWTObject.LoadImageFromBase64Binary(
                                         result.getData(0, result.getLength()),
-                                        Dynamsoft.DWT.EnumDWT_ImageType.IT_PNG,
                                         function () {
                                             console.log(
                                                 "Successfully loaded image from Base64 string"
@@ -344,7 +343,7 @@ APIs used:
 - [`IfShowFileDialog`](/_articles/info/api/WebTwain_IO.md#ifshowfiledialog)
 - [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype)
 - [`LoadImageFromBase64Binary()`](/_articles/info/api/WebTwain_IO.md#loadimagefrombase64binary)
-- [`ConvertToBase64()`](/_articles/info/api/WebTwain_IO.md#converttobase64)
+- [`ConvertToBase64()`](/_articles/info/api/WebTwain_IO.md#convertobase64)
 - [`Base64Result`](/_articles/info/api/interfaces.md#base64result)
 - [`Dynamsoft.DWT.EnumDWT_ConvertMode`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_convertmode)
 - [`SetReaderOptions()`](/_articles/info/api/Addon_PDF.md#setreaderoptions)
@@ -458,12 +457,9 @@ try
     String appendedheader = "attachment;filename=" + fileNameEncode;
     Response.AppendHeader("Content-Disposition", appendedheader);
     Response.WriteFile(fileInfo.FullName);
-}
-catch (Exception error)
-{
-    System.Diagnostics.Trace.TraceError("Failed to download file: {0}", error);
-    Response.StatusCode = 500;
-}
+    }
+catch (Exception)
+{	}
 %>
 ```
 
@@ -474,15 +470,15 @@ APIs used:
 - [`GetWebTwain()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#getwebtwain)
 - [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype)
 - [`HTTPDownload()`](/_articles/info/api/WebTwain_IO.md#httpdownload)
-- [`HTTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#httpdownloadex)
+- [`HTTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#httpdownloadEx)
 - [`Dynamsoft.DWT.EnumDWT_ConvertMode`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_convertmode)
 - [`SetReaderOptions()`](/_articles/info/api/Addon_PDF.md#setreaderoptions)
 
 ### Explanation
 
-In the example above, the two APIs request the same file at the same location on the web server. [`HTTPDownload()`](/_articles/info/api/WebTwain_IO.md#httpdownload) requests it using the file path itself. [`HTTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#httpdownloadex) is more flexible, and as well as direct file paths, it can also be pointed to any server-side script that returns a file. The sample server script we provide happens to be in C#, but this is not a language requirement.
+In the example above, the two APIs request the same file at the same location on the web server. [`HTTPDownload()`](/_articles/info/api/WebTwain_IO.md#httpdownload) requests it using the file path itself. [`HTTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#httpdownloadEx) is more flexible, and as well as direct file paths, it can also be pointed to any server-side script that returns a file. The sample server script we provide happens to be in C#, but this is not a language requirement.
 
-Note that `HTTPDownload()` and `HTTPDownloadEx()` support **HTTPS**. Their [`IfSSL`](/_articles/info/api/WebTwain_IO.md#ifssl) and `HTTPPort` settings default to the page protocol and standard HTTP/HTTPS ports. Set `IfSSL` explicitly when using a host-plus-path overload or a non-standard port.
+Note that `HTTPDownload()` and `HTTPDownloadEx()` support **HTTPS**. This requires the property [`IfSSL`](/_articles/info/api/WebTwain_IO.md#ifssl) to be set to `true` - please check our API references on [`HTTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#httpdownloadEx) for more information.
 
 ## Loading Files over FTP
 
@@ -524,7 +520,6 @@ DWT can load files retrieved over FTP, and also handle authentication when neede
                 if (DWTObject) {
                     DWTObject.FTPPort = 21;
 
-                    // FTP credentials in browser code are visible to users. Do not embed production passwords.
                     DWTObject.FTPUserName = "FTPUsername"; // Set username, use empty string if anonymous
                     DWTObject.FTPPassword = "FTPPassword"; // Set password, use empty string if no password
                     DWTObject.FTPDownloadEx(
@@ -555,8 +550,8 @@ APIs used:
 - [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype)
 - [`FTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#ftpdownloadex)
 - [`FTPPort`](/_articles/info/api/WebTwain_IO.md#ftpport)
-- [`FTPUserName`](/_articles/info/api/WebTwain_IO.md#ftpusername)
-- [`FTPPassword`](/_articles/info/api/WebTwain_IO.md#ftppassword)
+- [`FTPUserName`](/_articles/info/api/interfaces.md#ftpusername)
+- [`FTPPassword`](/_articles/info/api/interfaces.md#ftppassword)
 - [`Dynamsoft.DWT.EnumDWT_ConvertMode`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_convertmode)
 - [`SetReaderOptions()`](/_articles/info/api/Addon_PDF.md#setreaderoptions)
 
@@ -590,7 +585,7 @@ This following sample loads the most recent file from the system clipboard with 
         />
         <input
             type="button"
-            value="Copy Current Image to Clipboard"
+            value="Copy First Image to Clipboard"
             onclick="CopyFileToClipboard();"
         />
         <input

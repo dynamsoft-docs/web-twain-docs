@@ -42,10 +42,7 @@ First of all, you need to create a storage item by [`createLocalStorage()`](/_ar
 var folderSettings = {
   password: "XXXXXXXX",
 }; // Specify the password of the created storage folder
-var storageItemUid;
-(async function () {
-  storageItemUid = await DWTObject.createLocalStorage(folderSettings);
-})();
+var storageItemUid = await DWTObject.createLocalStorage(folderSettings);
 ```
 
 Please ensure to set a strong password to enhance data security, especially in multi-user login scenarios.
@@ -57,7 +54,6 @@ The local directory of the created storage folder is under the service's [intall
 To save the specified image(s) to the storage folder, [`saveToLocalStorage()`](/_articles/info/api/WebTwain_IO.md#savetolocalstorage) method is required.
 
 ```javascript
-async function saveCachedImages() {
 var bExist = await DWTObject.localStorageExist(storageItemUid); // Determine whether the folder exists
 
 if (bExist) {
@@ -71,7 +67,6 @@ if (bExist) {
 else {
   console.log("The storage folder does not exist.");
 }
-}
 ```
 
 **Load image(s) from the storage folder**
@@ -79,7 +74,6 @@ else {
 To load the encrypted image caches into Dynamic Web TWAIN again, please use the method [`loadFromLocalStorage()`](/_articles/info/api/WebTwain_IO.md#loadfromlocalstorage).
 
 ```javascript
-async function loadCachedImages() {
 var bExist = await DWTObject.localStorageExist(storageItemUid); // Determine whether the folder exists
 
 if (bExist) {
@@ -92,7 +86,6 @@ if (bExist) {
 else {
   console.log("The storage folder does not exist.");
 }
-}
 ```
 
 **Remove the storage folder**
@@ -100,7 +93,6 @@ else {
 If you would like to remove the storage folder by programming, the method [`removeLocalStorage()`](/_articles/info/api/WebTwain_IO.md#removelocalstorage) can help.
 
 ```javascript
-async function removeCachedImages() {
 var bExist = await DWTObject.localStorageExist(storageItemUid); // Determine whether the folder exists
 
 if (bExist) {
@@ -110,8 +102,7 @@ if (bExist) {
   };
   await DWTObject.removeLocalStorage(removeFolderSettings);
 }
-  else {
-    console.log("The storage folder does not exist.");
-  }
+else {
+  console.log("The storage folder does not exist.");
 }
 ```
