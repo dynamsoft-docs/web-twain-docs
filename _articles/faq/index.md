@@ -54,6 +54,7 @@ description: Dynamic Web TWAIN SDK Documentation FAQ
 32.  [How can I support WIA scanner drivers in my application?](/_articles/faq/support-wia-scanner-drivers.md)
 33.  [Why are my images coming out distorted in MacOS Sonoma?](/_articles/faq/macos-sonoma-distorted-scans.md)
 34.  [How can I save the settings from the scanner's UI and reuse them without opening the UI again?](/_articles/faq/save-and-reuse-scanner-settings.md)
+35.  [Can I cancel a scan that is in progress?](/_articles/faq/cancel-a-scan.md)
 
 ## Image Viewer
 
@@ -212,6 +213,7 @@ description: Dynamic Web TWAIN SDK Documentation FAQ
 33.  [Error message - Local network access permission denied (Chromium and Firefox)](/_articles/faq/chromium-142-local-network-access-issue.md)
 34.  [Error message - File is Damaged and Can’t Be Opened in macOS](/_articles/faq/file-damaged-on-macos.md)
 35.  [File Dialog Closes Immediately on Linux](/_articles/faq/file-dialog-on-linux.md)
+36.  [Error -1021 - The feeder detected multiple pages](/_articles/faq/error-1021-feeder-detected-multiple-pages.md)
 
 ## Licensing and Purchase
 

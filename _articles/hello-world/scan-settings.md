@@ -15,7 +15,7 @@ Some applications may require images to be scanned with particular scan settings
 
 ## Specify Scan Parameters with JSON
 
-The `AcquireImagesAsync()` API accepts scan setting arguments in a JSON format (specified by [DeviceConfiguration](/_articles/info/api/interfaces.md#DeviceConfiguration){:target="\_blank" rel="noreferrer noopener"}). For this example, we will demonstrate specifying a grayscale image with a resolution of 150 ppi by passing a few of these defined properties:
+The `AcquireImageAsync()` API accepts scan setting arguments in a JSON format (specified by [DeviceConfiguration](/_articles/info/api/interfaces.md#deviceconfiguration){:target="\_blank" rel="noreferrer noopener"}). For this example, we will demonstrate specifying a grayscale image with a resolution of 150 ppi by passing a few of these defined properties:
 
 - `IfShowUI: false` - this disables the scanner UI. Scan settings issued through the UI would override scan settings passed by JSON, so this prevents end user misuse.
 - `PixelType: Dynamsoft.DWT.EnumDWT_PixelType.TWPT_GRAY` - this sets the image color mode to grayscale.
@@ -43,6 +43,8 @@ function AcquireImage() {
 ```
 
 ## Review the Code
+
+> **Warning:** Clicking **Upload** sends the scanned image to Dynamsoft's demo server. Use synthetic test images only. Do not upload real documents or sensitive information.
 
 ```html
 <html>
@@ -137,8 +139,6 @@ You should receive a grayscale image at 150 ppi:
 ![HelloWorld-Scan-2](/assets/imgs/HelloWorldScanSetting2.png)
 
 # Previous Articles
-
-<!-- If you need a refresher on setting up the base project, please review [initializing the environment]({{site.getstarted}}initialize.html). -->
 
 If you have yet to acquire the image from the scanner, please review [scanning an image](/_articles/hello-world/scanning.md).
 

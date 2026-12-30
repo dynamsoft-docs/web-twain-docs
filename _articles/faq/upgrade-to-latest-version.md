@@ -7,7 +7,7 @@ keywords: Dynamic Web TWAIN, Project Deployment and End-user Installation, upgra
 breadcrumbText: How do I upgrade my project to use the latest version of the Dynamic Web TWAIN SDK?
 description: How do I upgrade my project to use the latest version of the Dynamic Web TWAIN SDK?
 date: 2021-12-11 06:47:21 +0000
-last_modified: 2022-10-14 14:05:08 +0000
+last_modified: 2026-12-28 00:00:00 +0000
 ---
 
 View all FAQs about [Project Deployment and End-user Installation](
@@ -24,6 +24,6 @@ Please refer to the upgrade guide and the release notes below to update your app
 
 [Dynamic Web TWAIN Schedule - Stable Release](/_articles/info/schedule/Stable.md){:target="_blank"}
 
-Once you are ready to upgrade, please send an email to <a href="mailto:sales@dynamsoft.com">sales@dynamsoft.com</a> requesting the upgrade be done.
+Most license keys work only with their own major version. If yours does and you are upgrading to a different major version, please send an email to <a href="mailto:sales@dynamsoft.com">sales@dynamsoft.com</a> requesting the license upgrade once you are ready. The upgrade is [free if you have a valid annual maintenance contract](/_articles/faq/free-upgrade.md).
 
 Please note that once your license is upgraded, the old license will be revoked within 60 days.
