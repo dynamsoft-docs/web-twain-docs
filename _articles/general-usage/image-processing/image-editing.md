@@ -12,7 +12,7 @@ description: Dynamic Web TWAIN SDK General Usage Guide - Image Editing
 > Prerequisite: [DWT Initialization](/_articles/general-usage/initialization.md)<br/>
 > Prerequisite: [Managing the Image Buffer](/_articles/general-usage/image-processing/buffer-management.md)
 
-DWT provides a wide range of common image editing features to modify scanned documents in web applications. The editing APIs are straight-forward for developers to implement rich editing features.
+DWT provides a wide range of common image editing features to modify scanned documents in web applications. The editing APIs are straightforward for developers to implement rich editing features.
 
 ## Example - Rotating Images
 
@@ -31,7 +31,7 @@ We first demonstrate the use of our image rotation API, which allows users to ro
 
         <label for="degrees">Enter a rotation angle in degrees:</label><br>
         <input type="number" id="degrees" name="degrees" value="0"><br>
-        <button onclick="rotateImage(degrees.value)">Rotate </button>
+        <button onclick="rotateImage(degrees.value)">Rotate</button>
 
         <div id="dwtcontrolContainer"></div>
 
@@ -59,7 +59,7 @@ We first demonstrate the use of our image rotation API, which allows users to ro
             function rotateImage(rotationDegrees) {
                 DWTObject.Rotate(
                     DWTObject.CurrentImageIndexInBuffer, // Apply rotation to image in view
-                    rotationDegrees,
+                    Number(rotationDegrees),
                     true, // Keep the image the same size
                     function () { console.log('Successfully rotated an image');}, // Optional success callback
                     function (errorCode, errorString) { console.log(errorString) } // Optional failure callback
@@ -78,13 +78,13 @@ APIs used:
 - [`Rotate()`](/_articles/info/api/WebTwain_Edit.md#rotate)
 - [`CurrentImageIndexInBuffer`](/_articles/info/api/WebTwain_Buffer.md#currentimageindexinbuffer)
 
-This sample rotates an image with the [`Rotate()`](/_articles/info/api/WebTwain_Edit.md#rotate) by the specified number of degrees. This can be applied to any scanned image given its index, but usually it is best to apply it to the image currently being viewed. We use the [`CurrentImageIndexInBuffer`](/_articles/info/api/WebTwain_Buffer.md#currentimageindexinbuffer) property to grab the index of the displayed image to rotate it in view of the user. We can also choose to preserve the size of the image by cutting off rotated edges as is done in the sample, or shrink the image during rotation to retain the edges. 
+This sample rotates an image with the [`Rotate()`](/_articles/info/api/WebTwain_Edit.md#rotate) by the specified number of degrees. This can be applied to any scanned image given its index, but usually it is best to apply it to the image currently being viewed. We use the [`CurrentImageIndexInBuffer`](/_articles/info/api/WebTwain_Buffer.md#currentimageindexinbuffer) property to grab the index of the displayed image to rotate it in view of the user. We can choose whether to preserve the original image size during rotation. Set `keepSize` to `true` to keep the original size, or `false` to resize the image to fit the rotated content.
 
 Note that the two callbacks are optional arguments.
 
 ## Example - Changing Interpolation Methods
 
-Many DWT editing APIs can use different built-in image interpolation methods to suit different usage scenarios. To demonstrate these interpolation methods,we use the extended rotation API, which uses a specified interpolation method during the rotation. Use the following sample to see it in action:
+Many DWT editing APIs can use different built-in image interpolation methods to suit different usage scenarios. To demonstrate these interpolation methods, we use the extended rotation API, which uses a specified interpolation method during the rotation. Use the following sample to see it in action:
 
 ```html
     <head>
@@ -99,11 +99,11 @@ Many DWT editing APIs can use different built-in image interpolation methods to 
         <input type="number" id="degrees" name="degrees" value="0"><br>
 
         <label for="interpolation">Choose an interpolation method:</label>
-        <select id="interpolation" onchange="rotateImageExtended(event)">
-            <option value="Dynamsoft.DWT.EnumDWT_InterpolationMethod.IM_NEARESTNEIGHBOUR">Nearest neighbor</option>
-            <option value="Dynamsoft.DWT.EnumDWT_InterpolationMethod.IM_BILINEAR">Bilinear</option>
-            <option value="Dynamsoft.DWT.EnumDWT_InterpolationMethod.IM_BICUBIC">Bicubic</option>
-            <option value="Dynamsoft.DWT.EnumDWT_InterpolationMethod.IM_BESTQUALITY" selected>Best quality</option>
+        <select id="interpolation">
+            <option value="1">Nearest neighbor</option>
+            <option value="2">Bilinear</option>
+            <option value="3">Bicubic</option>
+            <option value="5" selected>Best quality</option>
         </select>
         <button type="button" onclick="rotateImageExtended(document.getElementById('degrees').value, document.getElementById('interpolation').value)">Rotate image</button>
 
@@ -133,9 +133,9 @@ Many DWT editing APIs can use different built-in image interpolation methods to 
             function rotateImageExtended(rotationDegrees, interpolationMethod) {
                 DWTObject.RotateEx(
                     DWTObject.CurrentImageIndexInBuffer,
-                    rotationDegrees,
+                    Number(rotationDegrees),
                     true,
-                    interpolationMethod,
+                    Number(interpolationMethod),
                     function () { console.log('Successfully rotated an image');},
                     function (errorCode, errorString) { console.log(errorString) }
                 )
@@ -152,23 +152,23 @@ APIs used:
 - [`OnWebTwainReady`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#onwebtwainready)
 - [`RotateEx()`](/_articles/info/api/WebTwain_Edit.md#rotateex)
 - [`CurrentImageIndexInBuffer`](/_articles/info/api/WebTwain_Buffer.md#currentimageindexinbuffer)
-- [`Dynamsoft.DWT.EnumDWT_InterpolationMethod`](/_articles/info/api/WebTwain_Buffer.md#currentimageindexinbuffer)
+- [`Dynamsoft.DWT.EnumDWT_InterpolationMethod`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_interpolationmethod)
 
 ### Explanation
 
-The function call is similar to the sample with the regular `Rotate()` API, just with an added parameter for the interpolation method. The interpolation method is defined by the [`Dynamsoft.DWT.EnumDWT_InterpolationMethod`](/_articles/info/api/WebTwain_Buffer.md#currentimageindexinbuffer) enumeration. Though [`RotateEx()`](/_articles/info/api/WebTwain_Edit.md#rotateex) can use the numeric directly, we recommend using the enumeration for legibility.
+The function call is similar to the regular `Rotate()` sample, with an added parameter for the interpolation method. The interpolation method is defined by the [`Dynamsoft.DWT.EnumDWT_InterpolationMethod`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_interpolationmethod) enumeration. This sample converts the selected option values to numbers because `RotateEx()` expects numeric enum values.
 
 ## Common Editing APIs
 
-These four groups of commonly used editing features may be called in a similar fashion, as demonstrated above. They can all be optionally called with success and failure callbacks.
+These four groups of commonly used editing features may be called in a similar fashion. Only APIs with callback parameters support success and failure callbacks; these callback parameters are optional. `ChangeBitDepth()`, `CopyToClipboard()`, `CutToClipboard()`, `CropToClipboard()`, and `CutFrameToClipboard()` do not accept callback parameters.
 
 ### Rotating Images
 
-- `DWTObject.Rotate(imageIndex, degrees)`
+- `DWTObject.Rotate(imageIndex, degrees, keepSize, successCallback?, failureCallback?)`
 
 Rotate an image at the specified image index in the image buffer using an interpolation method specified by `Dynamsoft.DWT.EnumDWT_InterpolationMethod`:
 
-- `DWTObject.RotateEx(imageIndex, degrees, interpolationMethod)`
+- `DWTObject.RotateEx(imageIndex, degrees, keepSize, interpolationMethod, successCallback?, failureCallback?)`
 
 Rotate the specified image 90 degrees counterclockwise:
 

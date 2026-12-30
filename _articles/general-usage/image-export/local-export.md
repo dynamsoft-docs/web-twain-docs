@@ -38,7 +38,7 @@ The image buffer can export images as Blobs or Base64 strings, which are useful 
 
 ### Exporting to Blob
 
-[`ConvertToBlob()`](/_articles/info/api/WebTwain_IO.md#ConvertToBlob) converts selected images to a Blob, as demonstrated here:
+[`ConvertToBlob()`](/_articles/info/api/WebTwain_IO.md#converttoblob) converts selected images to a Blob, as demonstrated here:
 
 ``` javascript
 DWTObject.ConvertToBlob(
@@ -55,12 +55,12 @@ DWTObject.ConvertToBlob(
 
 APIs used:
 
-- [`ConvertToBlob()`](/_articles/info/api/WebTwain_IO.md#ConvertToBlob)
+- [`ConvertToBlob()`](/_articles/info/api/WebTwain_IO.md#converttoblob)
 - [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype)
 
-Here, `ConvertToBlob()` takes a zero-indexed array of image indices (of the image buffer) which indicates the images it exports, and uses the [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype) enum to specify the file format (in this case, single-page PDF). Just as when saving to files locally, use the dedicated multi-page enums when saving multi-page `PDF`s and `TIF`s.
+Here, `ConvertToBlob()` takes a zero-indexed array of image indices from the image buffer and uses the [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype) enum to specify the file format. `IT_PDF` and `IT_TIF` themselves support multiple pages, so pass the indices of all pages to export a multi-page PDF or TIFF.
 
-The Blob accessible through the `result` argument of the success callback. 
+The Blob is accessible through the `result` argument of the success callback.
 
 ### Exporting to Base64 String
 
@@ -83,8 +83,8 @@ APIs used:
 - [`ConvertToBase64()`](/_articles/info/api/WebTwain_IO.md#converttobase64)
 - [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype)
 
-The Base 64 string accessible through the `result` argument of the success callback. Note that this is a [Base64Result](/_articles/info/api/interfaces.md#base64result) object.
+The Base64 string is accessible through the `result` argument of the success callback. Note that this is a [Base64Result](/_articles/info/api/interfaces.md#base64result) object.
 
 ## Print
 
-Finally, DWT can also print directly to a printer through the [ `Print()` ](/_articles/info/api/WebTwain_IO.md#print) API. This API brings all images from the image buffer into the browser's print dialog. Alternatively, while running on Windows, the API can also take an argument to use the Windows OS print dialog instead.
+Finally, DWT can print selected images to a printer through the [`PrintEx()`](/_articles/info/api/WebTwain_IO.md#printex) API. Pass the image indices and optional [`PrintSettings`](/_articles/info/api/interfaces.md#printsettings) to choose which images to print and how they are printed.

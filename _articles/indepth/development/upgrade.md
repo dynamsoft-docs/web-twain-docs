@@ -41,12 +41,14 @@ You can follow the steps below to upgrade Dynamic Web TWAIN:
     > |`Dynamsoft.DWT.EnumDWT_` |`Dynamsoft.EnumDWT_`|
     > |`Dynamsoft.DBR.EnumBarcodeFormat` |`Dynamsoft.EnumBarcodeFormat`|
 
+    When upgrading from v18 to v19, migrate any ActiveX integration to the HTML5 edition. Support for Android was discontinued in v19.0. Review the [Release Notes](/_articles/info/schedule/Stable.md) and [Deprecations](/_articles/info/schedule/deprecated.md), and test scanning, file loading, and uploading after the upgrade.
+
 5. Deploy the new version files to your server and test. 
 
-Beginning with Dynamic Web TWAIN v16.0, the Dynamic Web TWAIN Service(formerly known as Dynamsoft Service) is backward compatible within _the same major version_. Once you upgrade Dynamic Web TWAIN for your application on the server side, for **end-users' side**
+Beginning with Dynamic Web TWAIN v16.0, the Dynamic Web TWAIN Service (formerly known as Dynamsoft Service) is backward compatible within the same major version. Starting with v19.4, the 19.x Service installers for Windows, macOS, and Linux also include 18.x resources, so the Service can run 18.x applications without a separate installation.
 
-- If the end-users have installed the same version or newer minor versions of Dynamic Web TWAIN Service, they don't need to do anything;
-- If the end-users have never installed Dynamic Web TWAIN Service, or have an older version or a different newer major version of it, they will be required to do a reinstallation of Dynamic Web TWAIN Service. The process is described <a href="/web-twain/docs/extended-usage/dynamsoft-service-configuration.html#installation-of-dynamsoft-service">here</a>  
+- If the installed Service is [compatible with the upgraded application](/_articles/faq/service-backward-compatibility.md), end users do not need to reinstall it.
+- If the Service is missing or incompatible, end users need to [install a compatible version](/_articles/extended-usage/dynamsoft-service-configuration.md#installation-of-dynamic-web-twain-service).
 
 ## Update `dwt` package
 
@@ -57,11 +59,11 @@ If your application uses a framework or library like Angular, React, Vue, etc. a
 For npm:
 
 ``` cmd
-npm install dwt
+npm install dwt@19.5.2
 ```
 
 For Yarn:
 
 ``` cmd
-yarn add dwt
+yarn add dwt@19.5.2
 ```
