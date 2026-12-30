@@ -84,14 +84,14 @@ description: Dynamic Web TWAIN SDK Documentation Homepage
   - [PDF Rasterizer]({{site.api}}Addon_PDF.html)
   - [Webcam]({{site.api}}Addon_Webcam.html)
 - [Enumerations]({{site.api}}Dynamsoft_Enum.html)
-- [Interfaces]({{site.api}}Interfaces.html)
+- [Interfaces]({{site.api}}interfaces.html)
 - [Error List]({{site.api}}appendix.html)
 
 ## Useful Resources
 
 ### [Release Notes]({{site.info}}schedule)
 
-- [Stable]({{site.info}}schedule/stable.html)
+- [Stable]({{site.info}}schedule/Stable.html)
 - [Addon]({{site.info}}schedule/Addon.html)
 - [Deprecated]({{site.info}}schedule/deprecated.html)
 

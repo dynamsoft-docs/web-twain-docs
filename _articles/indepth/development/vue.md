@@ -211,7 +211,7 @@ npm run dev
 
 Open the local URL printed by Vite, select a scanner from the drop-down list, and click **Acquire Images**.
 
-Note: If you have installed `DWT` and have configured a valid `ProductKey` . You will have a working page to scan documents from your scanner now. Otherwise, you should see instructions on [this page](/_articles/general-usage/initialization.md#installation-of-the-dynamsoft-service) that guides you on installing the library.
+Note: If you have installed `DWT` and have configured a valid `ProductKey` . You will have a working page to scan documents from your scanner now. Otherwise, you should see instructions on [this page](/_articles/extended-usage/dynamsoft-service-configuration.md#installation-of-dynamic-web-twain-service) that guides you on installing the library.
 
 
 ## Official Samples
