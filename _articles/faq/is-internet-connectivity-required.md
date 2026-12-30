@@ -7,7 +7,7 @@ keywords: Dynamic Web TWAIN, Licensing and Purchase, difference, service, webass
 breadcrumbText: Is internet connectivity required to use all licenses?
 description: Is internet connectivity required to use all licenses?
 date: 2021-12-04 02:34:30 +0000
-last_modified: 2022-10-21 14:05:54 +0000
+last_modified: 2026-12-28 00:00:00 +0000
 ---
 
 # Licensing and Purchase
@@ -25,3 +25,5 @@ Option #2: Host the license server program on your own server machine
 
 Option #3: Discuss custom licensing with Dynamsoft
 - If neither of the above options is desired, we can also provide a non-tracking offline license with a trust-based agreement signed by both parties. Please <a href="https://www.dynamsoft.com/company/contact/" target="_blank">contact us</a> to discuss it.
+
+All Dynamsoft products, including Dynamsoft Document Viewer (a separate product), support offline and self-hosted licenses. These options allow licensing without contacting Dynamsoft's servers. For a fully disconnected deployment, SDK resources and any upload/download endpoints must also be hosted within your network. For details and pricing, contact <a href="mailto:sales@dynamsoft.com">sales@dynamsoft.com</a>.
