@@ -138,8 +138,6 @@ You should receive a grayscale image at 150 ppi:
 
 # Previous Articles
 
-<!-- If you need a refresher on setting up the base project, please review [initializing the environment]({{site.getstarted}}initialize.html). -->
-
 If you have yet to acquire the image from the scanner, please review [scanning an image](/_articles/hello-world/scanning.md).
 
 If this scan is all that you need, you can review [uploading images to the server](/_articles/hello-world/uploading.md).
