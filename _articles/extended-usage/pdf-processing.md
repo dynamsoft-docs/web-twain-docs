@@ -29,11 +29,11 @@ To include the PDF add-on, simply add a reference to the corresponding JavaScrip
 
 ### Open an image-only PDF file
 
-If the PDF file only has one image per page, it can load the file by extracting the images. Most of the PDF files are scanned documents.
+If each PDF page contains only a full-page image, DWT can load the PDF by extracting those images. This is common for scanned documents.
 
-### Open a PDF file with more than images
+### Open a PDF containing text or vector content
 
-If the PDF file is not pure image, we need to make use of the PDF Rasterizer (`PDFR` for short) to render the PDF first.
+If the PDF contains text, vector graphics, annotations, or other complex content, use the PDF Rasterizer (`PDFR`) add-on to render the pages as images first.
 
 > How PDFR works: As the name suggests, `PDFR` rasterizes a PDF file page by page much like a scanner. You set a resolution, and you get the resulting images in that resolution after the rasterization. 
 
@@ -51,7 +51,7 @@ DWTObject.IfShowFileDialog = true;
 DWTObject.Addon.PDF.SetReaderOptions({
     convertMode: Dynamsoft.DWT.EnumDWT_ConvertMode.CM_RENDERALL,
     renderOptions:{
-        renderAnnotations: true;
+        renderAnnotations: true
     }
 });
 DWTObject.LoadImageEx("", Dynamsoft.DWT.EnumDWT_ImageType.IT_ALL, onSuccess, onFailure);
@@ -77,7 +77,7 @@ However, some advanced features are only possible with the help of the PDF add-o
 DWTObject.Addon.PDF.Write.Setup({
     author: "Dynamsoft-Support-Team",
     compression: Dynamsoft.DWT.EnumDWT_PDFCompressionType.PDF_JP2000,
-    pageType:Dynamsoft.DWT.EnumPDF_Page_A4,
+    pageType:Dynamsoft.DWT.EnumPDF_Page.Page_A4,
     creator: "DWT",
     creationDate: "D:20200930",
     keyWords: "TWAIN, DWT, Dynamsoft",
@@ -89,7 +89,7 @@ DWTObject.Addon.PDF.Write.Setup({
     quality: 80
 });
 DWTObject.IfShowFileDialog = true;
-DWTObject.SaveAllAsPDF(' ', function() {}, function() {})
+DWTObject.SaveAllAsPDF("output.pdf", function() {}, function(errorCode, errorString) { console.log(errorString); });
 ```
 
 From version 18.5, `Dynamic Web TWAIN` supports the generation of encrypted PDF files. For example,
@@ -98,7 +98,7 @@ From version 18.5, `Dynamic Web TWAIN` supports the generation of encrypted PDF 
 DWTObject.Addon.PDF.Write.Setup({
     author: "Dynamsoft-Support-Team",
     compression: Dynamsoft.DWT.EnumDWT_PDFCompressionType.PDF_JP2000,
-    pageType:Dynamsoft.DWT.EnumPDF_Page_A4,
+    pageType:Dynamsoft.DWT.EnumPDF_Page.Page_A4,
     creator: "DWT",
     creationDate: "D:20200930",
     keyWords: "TWAIN, DWT, Dynamsoft",
@@ -111,7 +111,7 @@ DWTObject.Addon.PDF.Write.Setup({
     password: "dwtpassword"
 });
 DWTObject.IfShowFileDialog = true;
-DWTObject.SaveAllAsPDF(' ', function() {}, function() {})
+DWTObject.SaveAllAsPDF("output.pdf", function() {}, function(errorCode, errorString) { console.log(errorString); });
 ```
 
 When you set a password prior to generating a PDF file, that password becomes necessary each time you attempt to open the file thereafter. The password does not restrict the usage permissions of the PDF. The encryption algorithm utilized is AES256, ensuring robust security measures.
@@ -136,7 +136,7 @@ Then, it will keep the unmodified pages in the PDF file instead of converting th
 
 PDF/A is a version of PDF specialized for use in the archiving and long-term preservation of electronic documents. For example, it does not allow using external fonts, which will change the appearance if opening it on another device.
 
-Starting from Web TWAIN v19.3, it can save PDF as PDF/A by specifying `pdfaVersion` in [`PDFWSettings`](/_articles/info/api/interfaces.md#pdfwsettings). The supported PDF/A standards are PDF/A-1b, PDF/A-2b and PDF/A-3b.
+Starting from Web TWAIN v19.3, it can save PDF as PDF/A-1b or PDF/A-2b by specifying `pdfaVersion` in [`PDFWSettings`](/_articles/info/api/interfaces.md#pdfwsettings). PDF/A-3b support was added in v19.4.
 
 Here is the code to do this:
 
@@ -145,7 +145,7 @@ DWTObject.Addon.PDF.Write.Setup({
     pdfaVersion:"pdf/a-1b"
 });
 DWTObject.IfShowFileDialog = true;
-DWTObject.SaveAllAsPDF(' ', function() {}, function() {})
+DWTObject.SaveAllAsPDF("output.pdf", function() {}, function(errorCode, errorString) { console.log(errorString); });
 ```
 
 
@@ -161,7 +161,7 @@ PDF/A-1b, PDF/A-2b and PDF/A-3b are basic conformance level standards. PDF/A-1b 
 | Embedding PDF/A files | - | ✓ | ✓ |
 | Embedding files of any format (e.g. XML) | - | - | ✓ |
 
-PDF/A-3b has all the features of PDF/A-2b and additionally allows embedding files of any format (such as XML data) as attachments. It is recommended to use PDF/A-2b because of the support for more features than PDF/A-1b, and use PDF/A-3b only if you need to attach non-PDF files.
+PDF/A-1b does not support JPEG 2000 image compression. Use PDF/A-2b or PDF/A-3b when the source image or PDF must use JPEG 2000. PDF/A-3b has all the features of PDF/A-2b and additionally allows embedding files of any format (such as XML data) as attachments. It is recommended to use PDF/A-2b because of the support for more features than PDF/A-1b, and use PDF/A-3b only if you need to attach non-PDF files.
 
 Related FAQ:
 

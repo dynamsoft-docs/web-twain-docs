@@ -1857,7 +1857,7 @@ interface PDFWSettings {
      * NOTE: If the compression type is PDF_JBig2, the lowest allowed version is 1.4
      * If the compression type is PDF_JP2000, the lowest allowed version is 1.5
      */
-    version?: string;
+    version?: number;
     /**
      * Specify the quality of the images in the file.
      * The value ranges from 0 to 100.

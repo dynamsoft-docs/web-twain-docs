@@ -11,7 +11,7 @@ description: Dynamic Web TWAIN SDK General Usage Guide - Initializing DWT
 
 > Prerequisite: [Loading Library Resources](/_articles/general-usage/resource-loading.md)
 
-This article explores how to initialize the **DWT SDK** (**DWT**) for use in a web application. The main goal is to instantiate the **`WebTwain`** object, which is the entrypoint to most DWT functionalities, such as image scanning, image viewing, file uploading, and more. To load resources using other methods (via CDN or package manager), read our [resource loading guide](/_articles/extended-usage/advanced-initialization.md).
+This article explores how to initialize the **DWT SDK** (**DWT**) for use in a web application. The main goal is to instantiate the **`WebTwain`** object, which is the entrypoint to most DWT functionalities, such as image scanning, image viewing, file uploading, and more. To load resources using other methods (via CDN or package manager), read our [resource loading guide](/_articles/general-usage/resource-loading.md).
 
 ## Sample Code
 
@@ -56,7 +56,7 @@ APIs used:
 
 ### Running the Sample Code
 
-For demonstration purposes, save the sample in an HTML file (e.g. `helloWorld.html`) in a new directory. Then, open the HTML file in a browser, and the DWT UI should display a loading animation. To **verify** that the `WebTwain` object has been instantiated, you can uncomment the verification code block.
+For demonstration purposes, copy the SDK's `Resources` folder into a new directory, then save the sample as an HTML file (e.g. `helloWorld.html`) in that directory. Make sure `Resources/dynamsoft.webtwain.config.js` and `Resources/dynamsoft.webtwain.initiate.js` are available at the referenced paths. Then, open the HTML file in a browser, and the DWT UI should display a loading animation. To **verify** that the `WebTwain` object has been instantiated, you can uncomment the verification code block.
 
 Otherwise, click [here](/_articles/general-usage/server-deployment.md) to learn how to deploy DWT on your web server.
 
