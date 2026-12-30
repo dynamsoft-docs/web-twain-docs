@@ -51,7 +51,6 @@ collections:
 # Contributor guidance for AI assistants, not a site page.
 exclude:
   - AGENTS.md
-  - CLAUDE.md
 
 relative_links:
   enabled:     true
