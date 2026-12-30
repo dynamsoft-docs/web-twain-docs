@@ -44,6 +44,8 @@ function AcquireImage() {
 
 ## Review the Code
 
+> **Warning:** Clicking **Upload** sends the scanned image to Dynamsoft's demo server. Use synthetic test images only. Do not upload real documents or sensitive information.
+
 ```html
 <html>
     <head>

@@ -159,6 +159,7 @@ export default DWT;
 > Note:
 > * `containerId` identifies the viewer container. `CreateDWTObject` passes the initialized instance to the success callback.
 > * Keep `StrictMode` enabled in `src/main.tsx`. Deferring creation lets React's extra development cleanup cancel the first setup. On unmount, the effect clears the reference and removes the instance.
+> * Use `DeleteDWTObject(containerId)` to remove only this component's instance. Call [`Dynamsoft.DWT.Unload()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#unload) only when the entire application is done with DWT. It destroys all instances and disconnects from the Dynamic Web TWAIN Service.
 > * `ProductKey` must be set to a valid trial or full key.
 > * `ResourcesPath` points to the location of the static files mentioned in [Configure the project](#configure-the-project).
 

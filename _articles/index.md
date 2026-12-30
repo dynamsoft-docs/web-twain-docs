@@ -58,7 +58,8 @@ description: Dynamic Web TWAIN SDK Documentation Homepage
 - [OCR](/_articles/extended-usage/ocr.md)
 <!--- [PDF Compressor (Beta)]({{site.extended-usage}}pdf-compression.html)-->
 - [Remote Scan](https://www.dynamsoft.com/remote-scan/docs/introduction/)
-- [Configuring System Messages]({{site.extended-usage}}system-message-configuration.html)
+- [Buffer Caching]({{site.extended-usage}}buffer-caching.html)
+- [Access Token]({{site.extended-usage}}access-token.html)
 
 ### Samples and Demos
 

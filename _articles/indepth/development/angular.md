@@ -34,6 +34,8 @@ description: Dynamic Web TWAIN SDK Documentation Angular Integration Page
 npx @angular/cli@22.3.2 new dwt-angular --defaults
 ```
 
+> This example uses client-side rendering. If prompted, choose **No** for server-side rendering (SSR) and prerendering (SSG). In an existing SSR application, import and initialize DWT only in the browser because it requires browser APIs.
+
 ### **cd** to the root directory of the application and install the dependencies
 
 ``` cmd

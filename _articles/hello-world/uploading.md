@@ -23,6 +23,8 @@ Insert this line in the `<body>` element of `HelloWorld.html` to create a button
 
 ## Define the Upload Function
 
+> **Warning:** Clicking **Upload** sends the scanned image to Dynamsoft's demo server. Use synthetic test images only. Do not upload real documents or sensitive information.
+
 Here we define an upload function, as well as its helpers. Insert the following javascript in the existing `<script>` in `HelloWorld.html`:
 
 ```javascript
@@ -63,6 +65,8 @@ APIs used:
 
 
 ## Review the code
+
+> **Warning:** This sample uploads images to Dynamsoft's demo server. Use test images only, never real documents.
 
 Following this guide, your `HelloWorld.html` should look similar to this:
 
@@ -151,7 +155,7 @@ Once an image has been acquired, click the upload button.You should receive the 
 
 ![Screenshot of web app after successful file upload alert](../../assets/imgs/HelloWorldUpload2.png)
 
->Note: For the purposes of this guide, a Dynamsoft hosted end point is used, but for your own application you will need to create your own end point. 
+> **Note:** Before using real documents, replace the Dynamsoft demo URL with [your own upload endpoint](/_articles/general-usage/server-side-scripting.md).
 
 **Sample Applications**
 - [Try the Scan Documents + Upload demo](https://demo.dynamsoft.com/Samples/dwt/Scan-Documents-and-Upload-Them/DWT_Scan_Upload_Demo.html){:target="_blank" rel="noreferrer noopener"}
