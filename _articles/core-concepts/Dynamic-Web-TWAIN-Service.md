@@ -19,7 +19,7 @@ To use Dynamic Web TWAIN in the browser, you have to install the service beforeh
 
 ## Other Ways of Accessing Scanners in the Browser
 
-Previously, technologies such as ActiveX for Internet Explorer and NPAPI plugins for older versions of Chrome allowed scanner access directly in the browser. These technologies have since been removed or are no longer supported. Modern browsers do not provide a built-in, general-purpose document scanning API. Although Chrome offers WebUSB, it is not a scanner protocol and cannot replace Dynamic Web TWAIN for general scanning workflows. Therefore, using a local service remains the most viable solution.
+Previously, technologies like ActiveX for Internet Explorer and NPAPI plugins for older versions of Chrome allowed scanner access directly in the browser. However, these technologies are now deprecated. Modern browsers lack built-in APIs for document scanning. While Chrome offers an experimental WebUSB API, it has limited functionality. Therefore, using a local service is currently the most viable solution.
 
 ## Related Articles
 
