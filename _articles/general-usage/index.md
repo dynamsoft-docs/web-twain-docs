@@ -10,6 +10,11 @@ description: Dynamic Web TWAIN SDK General Usage Guide
 
 # General Usage Guide
 
+<!--
+- Originally called Fundamental Features, implies this is prerequisite knowledge that requires more understanding of the product, renamed basic "Basic" to imply this is easy and sufficient to use on its own
+- Lay out article dependencies - first article is necessary for all others, but no need for strict reading order past first article
+-->
+
 Here we present a comprehensive guide on how to develop a web application with scanning capabilities using DWT.
 
 ### Table of Contents

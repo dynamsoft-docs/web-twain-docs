@@ -26,7 +26,7 @@ There could be some other systems which are also supported but not listed above.
 
 ## Other Browsers
 
-Some browsers share an engine with a supported browser. For example, desktop Opera and Chrome both use [Blink](https://en.wikipedia.org/wiki/Blink_(web_engine)). A shared engine does not guarantee compatibility. If your browser is not on the [list of supported systems and browsers](https://www.dynamsoft.com/web-twain/features/), you should:
+There are many different browsers on the market which may not have been listed above. However, these browsers most likely use the same browser engines that one of the listed browsers use. For example, on desktop Opera uses [ `Blink` ](https://en.wikipedia.org/wiki/Blink_(web_engine)) just like Chrome. These browsers probably work too. If you plan to use any of the browsers that are not listed above, you should
 
 - Make sure it works by testing our [demo page](https://demo.dynamsoft.com/dwt/online_demo_scan.aspx)
 

@@ -11,7 +11,8 @@ description: Dynamic Web TWAIN SDK Documentation Read Barcode Page
 
 With the increasing use of barcode reading in document management systems, the Barcode Reader add-on for Dynamic Web TWAIN presents an easy and seamless way of integrating one of the industry's best barcode reading components into your document management system. In this section, we will show you how to get started with the add-on and demonstrate how it can be used as a batch document classifier or separator.
 
-> [!NOTE]
+> NOTE
+>  
 > Barcode reading can be performed on the client side as well as the server side. For `Dynamic Web TWAIN` , we only consider client-side reading. If you are interested in reading on the server side, you can contact [Dynamsoft Support](/_articles/about/getsupport.md).
 
 ## Environment
@@ -34,7 +35,7 @@ To include this add-on is to reference the necessary JavaScript file which is in
 
 ### Step two - Start the reading
 
-Now that the add-on has been referenced, we can call [`decode()`](/_articles/info/api/Addon_BarcodeReader.md#decode) to start reading barcode(s).
+Now that the add-on has been referenced, we can call [`decode()`](/_articles/info/api/Addon_BarcodeReader.md#initruntimesettingswithstring) to start reading barcode(s).
 
 ``` javascript
 function readBarcodes(imageIndex) {
@@ -85,7 +86,7 @@ DWTObject.Addon.BarcodeReader.decode(imageIndex)
         // Remove the indicator
         Dynamsoft.DWT.OnWebTwainPostExecute();
         for (var i = 0; i < textResults.length; i++) {
-            console.log(textResults[i].barcodeText);
+            console.log(textResults[i].BarcodeText);
         }
     }, function(error) {
         // Remove the indicator
@@ -104,26 +105,34 @@ The runtime settings of the add-on gives you access to a wide array of customiza
 
 By default, the add-on will read all the supported barcode types from the image. (See the `Supported Symbologies` [here](https://www.dynamsoft.com/Products/Barcode-Types.aspx))
 
-If your license only covers a subset of the full list or you want to read specific barcode types, you can use `barcodeFormatIds` and `barcodeFormatIds_2` to specify the barcode format(s). For example, to enable only 1D barcode reading, you can use the following code snippet:
+If your license only covers a subset of the full list or you want to read specific barcode types, you can use `barcodeFormatIds` and `barcodeFormatIds2` to specify the barcode format(s). For example, to enable only 1D barcode reading, you can use the following code snippet:
 
 ``` javascript
-async function readOneDimensionalBarcodes(imageIndex) {
-    try {
-        var runtimeSettings = await DWTObject.Addon.BarcodeReader.getRuntimeSettings();
+DWTObject.Addon.BarcodeReader.getRuntimeSettings()
+    .then(function(runtimeSettings) {
         runtimeSettings.barcodeFormatIds = Dynamsoft.DBR.EnumBarcodeFormat.BF_ONED;
-        await DWTObject.Addon.BarcodeReader.updateRuntimeSettings(runtimeSettings);
-
+        return DWTObject.Addon.BarcodeReader.updateRuntimeSettings(runtimeSettings);
+    }, function(error) {
+        console.log(error);
+    })
+    .then(function(runtimeSettings) {
+        // Add an indicator
         Dynamsoft.DWT.OnWebTwainPreExecute();
-        var textResults = await DWTObject.Addon.BarcodeReader.decode(imageIndex);
+        return DWTObject.Addon.BarcodeReader.decode(imageIndex);
+    }, function(error) {
+        console.log(error);
+    })
+    .then(function(textResults) {
+        // Remove the indicator
         Dynamsoft.DWT.OnWebTwainPostExecute();
         for (var i = 0; i < textResults.length; i++) {
-            console.log(textResults[i].barcodeText);
+            console.log(textResults[i].BarcodeText);
         }
-    } catch (error) {
+    }, function(error) {
+        // Remove the indicator
         Dynamsoft.DWT.OnWebTwainPostExecute();
-        console.log(error);
-    }
-}
+        console.log(error)
+    });
 ```
 
 See also [`EnumBarcodeFormat`](https://www.dynamsoft.com/barcode-reader/docs/v9/web/programming/javascript/api-reference/enum/EnumBarcodeFormat.html?ver=9.6.42) and [`EnumBarcodeFormat_2`](https://www.dynamsoft.com/barcode-reader/docs/v9/web/programming/javascript/api-reference/enum/EnumBarcodeFormat_2.html?ver=9.6.42).
@@ -134,14 +143,8 @@ By default, the add-on will read as many barcodes as it can. To increase the rec
 
 ``` javascript
 // No matter how many barcodes are on the image, stop reading as soon as one barcode is found
-DWTObject.Addon.BarcodeReader.getRuntimeSettings()
-    .then(function(runtimeSettings) {
-        runtimeSettings.expectedBarcodesCount = 1;
-        return DWTObject.Addon.BarcodeReader.updateRuntimeSettings(runtimeSettings);
-    })
-    .catch(function(error) {
-        console.log(error);
-    });
+runtimeSettings.expectedBarcodesCount = 1;
+DWTObject.Addon.BarcodeReader.updateRuntimeSettings(runtimeSettings);
 ```
 
 ### Specify a scan Region
@@ -150,18 +153,12 @@ By default, the add-on will search the whole image for barcodes. This can lead t
 
 ``` javascript
 // The following reads the center of the image (50% vertically and horizontally)
-DWTObject.Addon.BarcodeReader.getRuntimeSettings()
-    .then(function(runtimeSettings) {
-        runtimeSettings.region.regionTop = 25;
-        runtimeSettings.region.regionBottom = 75;
-        runtimeSettings.region.regionLeft = 25;
-        runtimeSettings.region.regionRight = 75;
-        runtimeSettings.region.regionMeasuredByPercentage = 1;
-        return DWTObject.Addon.BarcodeReader.updateRuntimeSettings(runtimeSettings);
-    })
-    .catch(function(error) {
-        console.log(error);
-    });
+runtimeSettings.region.regionTop = 25;
+runtimeSettings.region.regionBottom = 75;
+runtimeSettings.region.regionLeft = 25;
+runtimeSettings.region.regionRight = 75;
+runtimeSettings.region.regionMeasuredByPercentage = 1;
+DWTObject.Addon.BarcodeReader.updateRuntimeSettings(runtimeSettings);
 ```
 
 ### Set the runtime settings using JSON
@@ -238,21 +235,22 @@ For a JSON object like `settings` above, you should make it a string first as sh
 ``` javascript
 var JSONString = JSON.stringify(settings);
 DWTObject.Addon.BarcodeReader.initRuntimeSettingsWithString(JSONString)
-    .then(function () {
-        return DWTObject.Addon.BarcodeReader.decode(imageIndex);
-    })
-    .then(function (textResults) {
-        if (textResults.length == 0) {
-            console.log("No barcode found");
-        } else {
-            for (var i = 0; i < textResults.length; i++) {
-                console.log(textResults[i].barcodeText);
-            }
+.then(function(){
+    return DWTObject.Addon.BarcodeReader.decode(imageIndex);
+},function(error) {
+    console.log(error)
+})
+.then(function(textResults) {
+    if (textResults.length == 0) {
+        console.log("No barcode found");
+    } else {
+        for (var i = 0; i < textResults.length; i++) {
+            console.log(textResults[i].BarcodeText);
         }
-    })
-    .catch(function (error) {
-        console.log(error);
-    });
+    }
+}, function(error) {
+    console.log(error)
+})
 ```
 
 ### Built-in modes
@@ -279,13 +277,7 @@ If you are not sure how to change the `RuntimeSettings` , the add-on also comes 
 To use one of these modes, simply call `updateRuntimeSettings()`
 
 ``` javascript
-DWTObject.Addon.BarcodeReader.updateRuntimeSettings('coverage')
-    .then(function () {
-        // Decode only after the settings are applied.
-    })
-    .catch(function (error) {
-        console.log(error);
-    });
+DWTObject.Addon.BarcodeReader.updateRuntimeSettings('coverage').then( /*---*/ );
 ```
 
 [Try](https://demo.dynamsoft.com/Samples/dwt/Scan-Documents-and-Read-Barcode/ReadBarcode.html) or [download](https://www.dynamsoft.com/handle-sample?demoSampleId=66&type=2&productId=1000001&link=https%3a%2f%2fdownload2.dynamsoft.com%2fSamples%2fDWT%2fScan-Documents-and-Read-Barcode.zip) an official demo.
@@ -307,6 +299,7 @@ The following code reads all images and use those with barcodes to separate imag
 var aryIndices = [],
     bBarcodeFound = false,
     ProcssedImagesCount = 0;
+j;
 
 function ReadBarcode(index) {
     DWTObject.Addon.BarcodeReader.decode(index)
