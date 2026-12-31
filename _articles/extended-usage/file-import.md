@@ -524,7 +524,7 @@ DWT can load files retrieved over FTP, and also handle authentication when neede
                 if (DWTObject) {
                     DWTObject.FTPPort = 21;
 
-                    // FTP credentials in browser code are visible to users. Do not embed production passwords.
+
                     DWTObject.FTPUserName = "FTPUsername"; // Set username, use empty string if anonymous
                     DWTObject.FTPPassword = "FTPPassword"; // Set password, use empty string if no password
                     DWTObject.FTPDownloadEx(

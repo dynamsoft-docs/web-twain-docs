@@ -98,8 +98,6 @@ APIs used:
 - [`SelectAllImages()`](/_articles/info/api/WebTwain_Buffer.md#selectallimages)
 - [`SelectedImagesIndices`](/_articles/info/api/WebTwain_Buffer.md#selectedimagesindices)
 - [`HTTPUpload()`](/_articles/info/api/WebTwain_IO.md#httpupload)
-- [`HTTPPort`](/_articles/info/api/WebTwain_IO.md#httpport)
-- [`IfSSL`](/_articles/info/api/WebTwain_IO.md#ifssl)
 - [`Dynamsoft.DWT.EnumDWT_UploadDataFormat`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_uploaddataformat)
 - [`Dynamsoft.DWT.EnumDWT_ImageType`](/_articles/info/api/Dynamsoft_Enum.md#dynamsoftdwtenumdwt_imagetype)
 <!-- -   [`Dynamsoft.Lib.detect.ssl`]() -->
@@ -126,7 +124,7 @@ We use [`HTTPUpload()`](/_articles/info/api/WebTwain_IO.md#httpupload) to perfor
 
 Before calling `HTTPUpload()`, we first select all images in the buffer using `SelectAllImages()`. `HTTPUpload()` receives the full list of image indices from `SelectedImagesIndices`.
 
-With a complete URL such as `https://demo.dynamsoft.com:443/sample-uploads/`, the URL determines the protocol and port. `HTTPPort` and `IfSSL` do not override a full URL. `HTTPPort` and `IfSSL` are properties of the `DWTObject` instance; for relative or host-plus-path URLs, set `DWTObject.HTTPPort` and `DWTObject.IfSSL` before calling `HTTPUpload()`.
+Use a complete URL that starts with `http://` or `https://`, such as `https://www.example.com/upload`. The URL determines the protocol and port; this form of `HTTPUpload()` does not use `HTTPPort` or `IfSSL`. To upload to the server that hosts the page, you can also use a relative path, such as `/upload`. Do not omit the protocol from a URL that includes a host name.
 
 DWT provides other `HTTP` uploading APIs as well, such as for specifically uploading multi-page PDFs, or for uploading via `HTTP` post requests, among others. Read more about them in detail in our [API reference](/_articles/info/api/WebTwain_IO.md).
 
@@ -187,8 +185,7 @@ The only DWT API used in this example is [`ConvertToBlob()`](/_articles/info/api
 
 Aside from `HTTP`, DWT also supports `FTP`, which is much simpler to use. The [`FTPUpload()`](/_articles/info/api/WebTwain_IO.md#ftpupload) is used to upload a single image like so:
 
-> [!WARNING]
-> Do not embed FTP credentials in browser code for a public or shared application. Credentials sent or stored in the page can be read by users or tools. Obtain credentials from a trusted server-side workflow instead.
+
 
 ``` javascript
 var imageIndex = 0;

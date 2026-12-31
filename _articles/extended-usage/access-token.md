@@ -67,7 +67,7 @@ It can control the access via the JavaScript library and the REST APIs.
 
 3. Use the token.
 
-   * Using the JavaScript library, set [`Dynamsoft.DWT.Token`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#token) with the token just generated. Browser-visible JavaScript values are visible to users and developer tools. Do not treat a client token as a secret; use it only to authorize the allowed service operations and load a short-lived token from a trusted backend or authorization flow.
+   * Using the JavaScript library, set [`Dynamsoft.DWT.Token`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#token) with the token just generated.
    * Using the REST API, you need to set the header to use the token.
 
       ```js

@@ -162,7 +162,8 @@ This is an optional step. If the scanned document is rotated, we can detect its 
 
 ```js
 async function CorrectOrientationForOne(index){
-  let result = await DWTObject.Addon.OCRConnector.DetectPageOrientation(index,{engine:{name:"Onnx.Ocr"}});
+  let engine = document.getElementById("engine").value;
+  let result = await DWTObject.Addon.OCRConnector.DetectPageOrientation(index,{engine:{name:engine}});
   if (result.angle != 0) {
     DWTObject.Rotate(index,-result.angle,true);
   }

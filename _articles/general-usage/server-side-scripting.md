@@ -195,7 +195,7 @@ if ($count > 0) {
 
 #### Save to MySQL
 
-Create the database and table during deployment. Set `DWT_DB_HOST`, `DWT_DB_USER`, and `DWT_DB_PASSWORD` in the PHP runtime environment. Use an application account with only the required `INSERT` permission.
+Create the database and table during deployment. Set `DWT_DB_HOST`, `DWT_DB_USER`, and `DWT_DB_PASSWORD` in the PHP runtime environment. Use an application account with only the required `INSERT` and `SELECT` permissions.
 
 For example, create a filename column that can hold long client-supplied names:
 
@@ -208,7 +208,7 @@ CREATE TABLE uploadedimages (
 ```
 
 ``` php
-// Set these environment variables for a database account with INSERT permission.
+// Set these environment variables for a database account with INSERT and SELECT permissions.
 $servername = getenv('DWT_DB_HOST') ?: "127.0.0.1";
 $username = getenv('DWT_DB_USER');
 $password = getenv('DWT_DB_PASSWORD');
