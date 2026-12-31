@@ -7,7 +7,7 @@ keywords: Dynamic Web TWAIN, Error Troubleshooting, product key, invalid, differ
 breadcrumbText: Error message - The current product key is invalid because it's generated with the licenses of a different major version
 description: Error message - The current product key is invalid because it's generated with the licenses of a different major version
 date: 2021-12-03 23:26:46 +0000
-last_modified: 2026-12-28 00:00:00 +0000
+last_modified: 2022-10-21 14:05:54 +0000
 ---
 
 # Error Troubleshooting
@@ -24,4 +24,4 @@ You are trying to use a product key for a different major version.
 
 ### Resolution
 
-Make sure you have the correct license set in the proper configuration. If you are moving to a new major version, [request a license upgrade](/_articles/faq/upgrade-to-latest-version.md). If you have doubts or questions, you can contact <a href="mailto:support@dynamsoft.com" target="_blank">Dynamsoft Support</a>.
+Make sure you have the correct license set in the proper configuration. If you have doubts or questions, you can contact <a href="mailto:support@dynamsoft.com" target="_blank">Dynamsoft Support</a>.

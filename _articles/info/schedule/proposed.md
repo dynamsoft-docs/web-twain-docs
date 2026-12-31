@@ -1,7 +1,6 @@
 ---
 layout: default-layout
 needAutoGenerateSidebar: false
-published: false
 title: Dynamic Web TWAIN SDK Schedule - Features Proposed
 keywords: Dynamic Web TWAIN, Documentation, Schedule, Features Proposed
 breadcrumbText: Proposed
