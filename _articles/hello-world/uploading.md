@@ -23,7 +23,6 @@ Insert this line in the `<body>` element of `HelloWorld.html` to create a button
 
 ## Define the Upload Function
 
-> **Warning:** Clicking **Upload** sends the scanned image to Dynamsoft's demo server. Use synthetic test images only. Do not upload real documents or sensitive information.
 
 Here we define an upload function, as well as its helpers. Insert the following javascript in the existing `<script>` in `HelloWorld.html`:
 
@@ -66,7 +65,6 @@ APIs used:
 
 ## Review the code
 
-> **Warning:** This sample uploads images to Dynamsoft's demo server. Use test images only, never real documents.
 
 Following this guide, your `HelloWorld.html` should look similar to this:
 
