@@ -190,6 +190,7 @@ npm run dev
 Open the local URL printed by Vite. Once the viewer is ready, click **Scan** and select a scanner.
 
 > Note: If you have installed `DWT` and have configured a valid `ProductKey`, you will have a working page to scan documents from your scanner now. Otherwise, you should see instructions on the page that guide you to install the library. [More info>>](/_articles/extended-usage/dynamsoft-service-configuration.md#installation-of-dynamic-web-twain-service)
+
 ## Official Samples
 
 Check out the following sample project:
