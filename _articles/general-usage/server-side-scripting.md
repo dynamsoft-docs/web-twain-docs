@@ -17,8 +17,6 @@ As mentioned in our [image upload guide](/_articles/general-usage/image-export/s
 
 The following assumes the default `RemoteFile` is used and that [extra Form fields](/_articles/info/api/WebTwain_IO.md#sethttpformfield) might accompany the file.
 
-When you save a file locally in Dynamic Web TWAIN and a file with the same name already exists, Dynamic Web TWAIN asks whether to overwrite it.
-
 For the server-side upload examples below, disable script execution and direct HTTP access to `Dynamsoft_Upload` in your web server before accepting uploads. The filename checks allow a single image or PDF extension but do not verify file contents. Validate the actual format before using uploaded files.
 
 ### Upload via CSharp
