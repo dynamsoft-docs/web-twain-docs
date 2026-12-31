@@ -111,7 +111,17 @@ else
 
 Create the database and table during deployment. Configure the `DwtSample` connection string in `web.config` with an application account limited to the required database operations.
 
-For example, with SQL Server integrated authentication:
+For example, create the table with an auto-generated `id`, which the [download sample](#get-a-file-from-ms-sql) uses to find a file:
+
+``` sql
+CREATE TABLE uploadedimages (
+    id INT IDENTITY(1,1) PRIMARY KEY,
+    document_name VARCHAR(255) NOT NULL,
+    document_data VARBINARY(MAX) NOT NULL
+);
+```
+
+To connect with SQL Server integrated authentication:
 
 ``` xml
 <connectionStrings>
@@ -625,7 +635,7 @@ Response.WriteFile(fileInfo.FullName);
 ``` csharp
 // ...Code to connect to MS SQL
 // `strImageID` specify the file to download
-String sql_getData = "SELECT * FROM " + tableName + " WHERE id = @id";
+String sql_getData = "SELECT * FROM uploadedimages WHERE id = @id";
 using (System.Data.SqlClient.SqlCommand sqlcmd_getData = new System.Data.SqlClient.SqlCommand(sql_getData, Connection))
 {
     sqlcmd_getData.Parameters.Add("@id", System.Data.SqlDbType.Int).Value = Convert.ToInt32(strImageID);
