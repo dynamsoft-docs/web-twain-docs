@@ -482,7 +482,7 @@ APIs used:
 
 In the example above, the two APIs request the same file at the same location on the web server. [`HTTPDownload()`](/_articles/info/api/WebTwain_IO.md#httpdownload) requests it using the file path itself. [`HTTPDownloadEx()`](/_articles/info/api/WebTwain_IO.md#httpdownloadex) is more flexible, and as well as direct file paths, it can also be pointed to any server-side script that returns a file. The sample server script we provide happens to be in C#, but this is not a language requirement.
 
-Note that `HTTPDownload()` and `HTTPDownloadEx()` support **HTTPS**. Their [`IfSSL`](/_articles/info/api/WebTwain_IO.md#ifssl) and `HTTPPort` settings default to the page protocol and standard HTTP/HTTPS ports. Set `IfSSL` explicitly when using a host-plus-path overload or a non-standard port.
+Note that `HTTPDownload()` and `HTTPDownloadEx()` support **HTTPS**. Their [`IfSSL`](/_articles/info/api/WebTwain_IO.md#ifssl) and `HTTPPort` settings default to the page protocol and standard HTTP/HTTPS ports. When using a host-plus-path overload, set `HTTPPort` for a non-standard port and `IfSSL` to choose the protocol.
 
 ## Loading Files over FTP
 
