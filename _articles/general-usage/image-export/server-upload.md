@@ -76,7 +76,9 @@ DWT provides several built-in HTTP upload APIs. The following example uses [`HTT
                             console.log('Successfully uploaded the file');
                         },
                         function(errCode, errString, responseStr) {
-                            console.log('Upload failed:', errCode, errString);
+                            // Also runs when the upload succeeds and the server returns a non-empty body.
+                            // Check the response against what your server returns on success.
+                            console.log('Upload result:', errCode, errString);
                             console.log('Server response:', responseStr);
                         }
                     );
@@ -118,7 +120,8 @@ We use [`HTTPUpload()`](/_articles/info/api/WebTwain_IO.md#httpupload) to perfor
 - Convert the encoded images into the format specified by `Dynamsoft.DWT.EnumDWT_UploadDataFormat.Binary` (either binary or Base64). In this case, convert to binary.
 - Create an HTTP Form and perform an asynchronous HTTP (Ajax) request to send the form to the server-side script at the location specified by `url`.
 - Wait for the confirmation from the server, then execute the callback.
-- An empty server response executes `onEmptyResponse`. Any non-empty response, including plain text or an error page, executes `onServerReturnedSomething`; read `responseStr` before deciding whether the upload succeeded. The HTTP status code alone is not used to select the callback.
+- If the server returns a success status with an empty body, `onEmptyResponse` is executed. If it returns an HTTP error such as 400, 404, or 500, `onServerReturnedSomething` is executed, even when the body is empty.
+- A success status with a non-empty body generally executes `onServerReturnedSomething` as well, so this callback does not always mean that the upload failed. Check `errorString` and `responseStr` to tell the two cases apart.
 - Note that `HTTPUpload()` appends the correct file extension to the file name if it does not detect the correct ending in the `fileName` argument. For example, passing `example.jpg` for a `PDF` results in the file `example.jpg.pdf`, whereas passing the correct `example.pdf` in the first place will not result in changes to the file name.
 
 Before calling `HTTPUpload()`, we first select all images in the buffer using `SelectAllImages()`. `HTTPUpload()` receives the full list of image indices from `SelectedImagesIndices`.
