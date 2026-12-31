@@ -28,7 +28,7 @@ description: Dynamic Web TWAIN SDK Documentation Homepage
 - [Specifying Scan Settings]({{site.hello-world}}scan-settings.html)
 - [Editing Images]({{site.hello-world}}editing.html)
 
-### [General Usage Guide]({{site.general-usage}}index.html)
+### [General Usage Guide]({{site.genera-usage}}index.html)
 
 - [Loading Library Resources]({{site.general-usage}}resource-loading.html)
 - [Configuring License Keys]({{site.general-usage}}license.html)
@@ -58,8 +58,7 @@ description: Dynamic Web TWAIN SDK Documentation Homepage
 - [OCR](/_articles/extended-usage/ocr.md)
 <!--- [PDF Compressor (Beta)]({{site.extended-usage}}pdf-compression.html)-->
 - [Remote Scan](https://www.dynamsoft.com/remote-scan/docs/introduction/)
-- [Buffer Caching]({{site.extended-usage}}buffer-caching.html)
-- [Access Token]({{site.extended-usage}}access-token.html)
+- [Configuring System Messages]({{site.extended-usage}}system-message-configuration.html)
 
 ### Samples and Demos
 
@@ -85,14 +84,14 @@ description: Dynamic Web TWAIN SDK Documentation Homepage
   - [PDF Rasterizer]({{site.api}}Addon_PDF.html)
   - [Webcam]({{site.api}}Addon_Webcam.html)
 - [Enumerations]({{site.api}}Dynamsoft_Enum.html)
-- [Interfaces]({{site.api}}interfaces.html)
+- [Interfaces]({{site.api}}Interfaces.html)
 - [Error List]({{site.api}}appendix.html)
 
 ## Useful Resources
 
 ### [Release Notes]({{site.info}}schedule)
 
-- [Stable]({{site.info}}schedule/Stable.html)
+- [Stable]({{site.info}}schedule/stable.html)
 - [Addon]({{site.info}}schedule/Addon.html)
 - [Deprecated]({{site.info}}schedule/deprecated.html)
 

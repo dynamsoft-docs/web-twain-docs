@@ -732,8 +732,8 @@ This API only works if the view mode of the viewer is set to -1 by -1 ([`singleP
 
 The allowed values are
 
-width: Fit the page horizontally.
-height: Fit the page vertically.
+width: Fit the page vertically.
+height: Fit the page horizontally.
 
 If no parameter is provided, it tries to fit the whole page within the viewer.
 

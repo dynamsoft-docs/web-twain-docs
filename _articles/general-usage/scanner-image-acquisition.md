@@ -44,7 +44,6 @@ Here, we present a web application with full image scanning capabilities. The us
                     DWTObject.SelectSourceAsync()
                     .then(function () {
                         return DWTObject.AcquireImageAsync({
-                            IfShowUI: true,
                             IfCloseSourceAfterAcquire: true,
                         });
                     })
@@ -65,7 +64,7 @@ APIs used:
 -   [`GetWebTwain()`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#getwebtwain)
 -   [`SelectSourceAsync()`](/_articles/info/api/WebTwain_Acquire.md#selectsourceasync)
 -   [`AcquireImageAsync()`](/_articles/info/api/WebTwain_Acquire.md#acquireimageasync)
-- [`IfCloseSourceAfterAcquire`](/_articles/info/api/interfaces.md#deviceconfiguration)
+-   [`IfCloseSourceAfterAcquire`](/_articles/info/api/Device.md#deviceobjectacquireimage)
 
 ### Explanation
 
@@ -77,9 +76,9 @@ Upon calling the `AcquireImage()` function through the button click, `SelectSour
 
 #### Acquiring the Image
 
-Next up, calling `AcquireImageAsync()` on the `WebTwain` instance initiates image acquisition from the previously opened data source. This step opens up the data source UI, which is specific to the selected data source. Once the user selects scan options and confirms the scan, the data source UI closes, and DWT sends the scan command. Once the `WebTwain` instance acquires the image, the instance's `Viewer` component displays the image on the web page.
+Next up, calling `SelectSourceAsync()` on the `WebTwain` instance initiates image acquisition from the previously opened data source. This step opens up the data source UI, which is specific to the selected data source. Once the user selects scan options and confirms the scan, the data source UI closes, and DWT sends the scan command. Once the `WebTwain` instance acquires the image, the instance's `Viewer` component displays the image on the web page.
 
-Finally, `AcquireImageAsync()` closes the data source after completing the scan, because we passed it a [`DeviceConfiguration`](/_articles/info/api/interfaces.md#deviceconfiguration) argument, where we set `IfCloseSourceAfterAcquire` to `true`.
+Finally, `AcquireImageAsync()` closes the data source after completing the scan, because we passed it a [`DeviceConfiguration`](/_articles/info/api/interfaces.md#DeviceConfiguration) argument, where we set `IfCloseSourceAfterAcquire` to `true`.
 
 ## Specifying Scanner Protocol
 
@@ -91,7 +90,6 @@ function AcquireImage() {
         DWTObject.SelectSourceAsync(Dynamsoft.DWT.EnumDWT_DeviceType.ESCLSCANNER)
         .then(function () {
             return DWTObject.AcquireImageAsync({
-                IfShowUI: true,
                 IfCloseSourceAfterAcquire: true,
             });
         })
@@ -104,7 +102,7 @@ function AcquireImage() {
 
 ## Specifying Scanning Options
 
-Many use cases require a pre-specified set of scanning options (such as, but not limited to color mode and resolution) to be applied on the scan. We can pass these arguments to the image source using the [`DeviceConfiguration`](/_articles/info/api/interfaces.md#deviceconfiguration) passed to `AcquireImageAsync()`. For example, these object properties specify the following:
+Many use cases require a pre-specified set of scanning options (such as, but not limited to color mode and resolution) to be applied on the scan. We can pass these arguments to the image source using the [`DeviceConfiguration`](/_articles/info/api/interfaces.md#DeviceConfiguration) passed to `AcquireImageAsync()`. For example, these object properties specify the following:
 
 -   `IfShowUI: false` turns off the **image source UI** (the second menu) to prevent the user from overriding the scan configuration.
 -   `PixelType: Dynamsoft.DWT.EnumDWT_PixelType.TWPT_BW` sets the color mode to binary (black and white) using the [`Dynamsoft.DWT.EnumDWT_PixelType`](/_articles/info/api//Dynamsoft_Enum.md#dynamsoftdwtenumdwt_pixeltype) enum.
