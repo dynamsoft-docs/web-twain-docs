@@ -137,7 +137,7 @@ breadcrumbText: API Reference
 | [`Rotate()`](/_articles/info/api/WebTwain_Edit.md#rotate)                           | [`RotateEx()`](/_articles/info/api/WebTwain_Edit.md#rotateex)               | [`RotateLeft()`](/_articles/info/api/WebTwain_Edit.md#rotateleft)                   | [`RotateRight()`](/_articles/info/api/WebTwain_Edit.md#rotateright)                     |
 | [`ChangeBitDepth()`](/_articles/info/api/WebTwain_Edit.md#changebitdepth)           | [`SetDPI()`](/_articles/info/api/WebTwain_Edit.md#setdpi)                   | [`ConvertToBW()`](/_articles/info/api/WebTwain_Edit.md#converttobw)                 | [`ConvertToGrayScale()`](/_articles/info/api/WebTwain_Edit.md#converttograyscale)       |
 | [`ChangeImageSize()`](/_articles/info/api/WebTwain_Edit.md#changeimagesize)         | [`Invert()`](/_articles/info/api/WebTwain_Edit.md#invert)                   | [`SetImageWidth()`](/_articles/info/api/WebTwain_Edit.md#setimagewidth)             | [`ChangeBrightnessAsync()`](/_articles/info/api/WebTwain_Edit.md#changebrightnessasync) |
-| [`ChangeContrastAsync()`](/_articles/info/api/WebTwain_Edit.md#changecontrastasync) |
+| [`ChangeContrastAsync()`](/_articles/info/api/WebTwain_Edit.md#changecontrastasync) | [`EraseOutside()`](/_articles/info/api/WebTwain_Edit.md#eraseoutside) |
 
 <!--
 * [`Crop()`](/_articles/info/api/WebTwain_Edit.md#crop)

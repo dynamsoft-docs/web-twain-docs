@@ -15,8 +15,9 @@ The properties and methods on this page live in the namespace {WebTwainObject}. 
 
 
 | [`Crop()`](#crop)                               | [`CropToClipboard()`](#croptoclipboard) | [`CutFrameToClipboard()`](#cutframetoclipboard) | [`CutToClipboard()`](#cuttoclipboard)               |
-| [`CopyToClipboard()`](#copytoclipboard)         | [`Erase()`](#erase)                     | [`Flip()`](#flip)                               | [`Mirror()`](#mirror)                               |
-| [`Rotate()`](#rotate)                           | [`RotateEx()`](#rotateex)               | [`RotateLeft()`](#rotateleft)                   | [`RotateRight()`](#rotateright)                     |
+| [`CopyToClipboard()`](#copytoclipboard)         | [`Erase()`](#erase)                     | [`EraseOutside()`](#eraseoutside)               | [`Flip()`](#flip)                               |
+| [`Mirror()`](#mirror)                           | [`Rotate()`](#rotate)                   | [`RotateEx()`](#rotateex)                       | [`RotateLeft()`](#rotateleft)                   |
+| [`RotateRight()`](#rotateright)                 |
 | [`ChangeBitDepth()`](#changebitdepth)           | [`SetDPI()`](#setdpi)                   | [`ConvertToBW()`](#converttobw)                 | [`ConvertToGrayScale()`](#converttograyscale)       |
 | [`ChangeImageSize()`](#changeimagesize)         | [`Invert()`](#invert)                   | [`SetImageWidth()`](#setimagewidth)             | [`ChangeBrightnessAsync()`](#changebrightnessasync) |
 | [`ChangeContrastAsync()`](#changecontrastasync) |
@@ -1063,6 +1064,80 @@ Erase(
 
 </table>
 </div>
+
+---
+
+## EraseOutside()
+
+Erase the area outside the specified rectangular area on the specified image.
+
+**Syntax**
+
+```typescript
+EraseOutside(
+    index: number,
+    left: number,
+    top: number,
+    right: number,
+    bottom: number
+): boolean;
+
+// Call this API asynchronously to avoid blocking the browser's main thread
+EraseOutside(
+    index: number,
+    left: number,
+    top: number,
+    right: number,
+    bottom: number,
+    successCallback: () => void,
+    failureCallback: (errorCode: number, errorString: string) => void
+): void;
+```
+
+**Parameters**
+
+`index`: Specify the image. The index is 0-based.
+
+`left`: Specify the leftmost coordinate of the rectangular area to keep.
+
+`top`: Specify the topmost coordinate of the rectangular area to keep.
+
+`right`: Specify the rightmost coordinate of the rectangular area to keep.
+
+`bottom`: Specify the bottommost coordinate of the rectangular area to keep.
+
+`successCallback`: A callback function that is executed if the request succeeds.
+
+`failureCallback`: A callback function that is executed if the request fails.
+
+- `errorCode`: The error code.
+- `errorString`: The error string.
+
+**Availability**
+
+<div class="availability">
+<table>
+
+<tr>
+<td align="center">Windows</td>
+<td align="center">macOS/TWAIN</td>
+<td align="center">macOS/ICA</td>
+<td align="center">Linux</td>
+</tr>
+
+<tr>
+<td align="center">v19.6+ </td>
+<td align="center">v19.6+ </td>
+<td align="center">v19.6+ </td>
+<td align="center">v19.6+ </td>
+</tr>
+
+</table>
+</div>
+
+**Usage notes**
+
+The area outside the specified rectangle is filled with the color set with [`BackgroundFillColor`](#backgroundfillcolor).
 
 ---
 

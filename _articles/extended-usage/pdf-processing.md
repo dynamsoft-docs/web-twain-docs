@@ -136,32 +136,34 @@ Then, it will keep the unmodified pages in the PDF file instead of converting th
 
 PDF/A is a version of PDF specialized for use in the archiving and long-term preservation of electronic documents. For example, it does not allow using external fonts, which will change the appearance if opening it on another device.
 
-Starting from Web TWAIN v19.3, it can save PDF as PDF/A by specifying `pdfaVersion` in [`PDFWSettings`](/_articles/info/api/interfaces.md#pdfwsettings). The supported PDF/A standards are PDF/A-1b, PDF/A-2b and PDF/A-3b.
+Starting from Web TWAIN v19.3, it can save PDF as PDF/A by specifying `pdfaVersion` in [`PDFWSettings`](/_articles/info/api/interfaces.md#pdfwsettings). Starting from v19.6, it supports PDF/A-2u and PDF/A-3u in addition to PDF/A-1b, PDF/A-2b and PDF/A-3b.
 
 Here is the code to do this:
 
 ```js
 DWTObject.Addon.PDF.Write.Setup({
-    pdfaVersion:"pdf/a-1b"
+    pdfaVersion: "pdf/a-1b"
 });
 DWTObject.IfShowFileDialog = true;
 DWTObject.SaveAllAsPDF(' ', function() {}, function() {})
 ```
 
+PDF/A-1b is based on PDF version 1.4, while PDF/A-2b, PDF/A-2u, PDF/A-3b and PDF/A-3u are based on PDF version 1.7.
 
-PDF/A-1b, PDF/A-2b and PDF/A-3b are basic conformance level standards. PDF/A-1b is based on PDF version 1.4, while PDF/A-2b and PDF/A-3b are based on PDF version 1.7.
+The `u` conformance levels require Unicode mapping for the text in the PDF. PDF/A-2u provides the PDF/A-2 features with Unicode mapping, while PDF/A-3u provides the PDF/A-3 features with Unicode mapping.
 
-| Feature | PDF/A-1b | PDF/A-2b | PDF/A-3b |
-|---------|----------|----------|----------|
-| Based on PDF version | 1.4 | 1.7 | 1.7 |
-| JPEG 2000 image compression | - | ✓ | ✓ |
-| Transparency effects and layers | - | ✓ | ✓ |
-| Embedding OpenType fonts | - | ✓ | ✓ |
-| PAdES digital signatures | - | ✓ | ✓ |
-| Embedding PDF/A files | - | ✓ | ✓ |
-| Embedding files of any format (e.g. XML) | - | - | ✓ |
+| Feature | PDF/A-1b | PDF/A-2b | PDF/A-2u | PDF/A-3b | PDF/A-3u |
+|---------|----------|----------|----------|----------|----------|
+| Based on PDF version | 1.4 | 1.7 | 1.7 | 1.7 | 1.7 |
+| Unicode text mapping | - | - | ✓ | - | ✓ |
+| JPEG 2000 image compression | - | ✓ | ✓ | ✓ | ✓ |
+| Transparency effects and layers | - | ✓ | ✓ | ✓ | ✓ |
+| Embedding OpenType fonts | - | ✓ | ✓ | ✓ | ✓ |
+| PAdES digital signatures | - | ✓ | ✓ | ✓ | ✓ |
+| Embedding PDF/A files | - | ✓ | ✓ | ✓ | ✓ |
+| Embedding files of any format (e.g. XML) | - | - | - | ✓ | ✓ |
 
-PDF/A-3b has all the features of PDF/A-2b and additionally allows embedding files of any format (such as XML data) as attachments. It is recommended to use PDF/A-2b because of the support for more features than PDF/A-1b, and use PDF/A-3b only if you need to attach non-PDF files.
+PDF/A-3b and PDF/A-3u allow embedding files of any format (such as XML data) as attachments. PDF/A-2u and PDF/A-3u can ensure that text is mapped to Unicode so that it can be correctly searched and copied. Use PDF/A-2b or PDF/A-2u if attachments are not required, and use PDF/A-3b or PDF/A-3u if you need to attach non-PDF files.
 
 Related FAQ:
 

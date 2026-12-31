@@ -10,6 +10,44 @@ description: Dynamic Web TWAIN SDK Documentation Schedule Stable Release Page
 
 # Stable Releases
 
+## 19.6 (01/26/2027)
+
+### New Features
+
+* Added the [`EraseOutside()`](/_articles/info/api/WebTwain_Edit.md#eraseoutside) method to erase image content outside a specified rectangular area. The built-in Image Editor also includes a new **Erase Unselected Area** button.
+* Added support for saving PDF files in PDF/A-2u and PDF/A-3u formats, in addition to the existing PDF/A-1b, PDF/A-2b, and PDF/A-3b formats.
+* Expanded scanner capability support on Linux (SANE):
+  * [`getCapabilities()`](/_articles/info/api/WebTwain_Acquire.md#getcapabilities) can now retrieve additional scanner capabilities.
+  * [`setCapabilities()`](/_articles/info/api/WebTwain_Acquire.md#setcapabilities) now supports configuring additional scanner capabilities.
+  * Added `stepSize` information for range-type capabilities.
+
+### Security Enhancements
+
+* Improved compatibility with strict Content Security Policies (CSP) by removing inline event handlers and enabling stricter `script-src` policies.
+* Enhanced HTML sanitization in internal HTML rendering to reduce potential cross-site scripting (XSS) risks.
+* Improved file handling security to prevent symlink attacks when the Dynamic Web TWAIN Service saves files on Windows and Linux.
+* Enhanced the security of service log, dump, and temporary file handling on Windows and Linux to mitigate symlink-related vulnerabilities.
+* Fixed a security issue when upgrading Linux packages from version 19.5.0.
+* Replaced the Dynamsoft root and server certificates with new certificates using ECDSA P-384 and X.509 name constraints, restricting certificate usage to `localhost` and `127.0.0.1`.
+* Added CycloneDX JSON Software Bill of Materials (SBOM) files to the installers, listing third-party dependencies.
+* Updated third-party libraries to enhance security.
+
+### Improvements
+
+* Improved scanner process synchronization to reduce message reentrancy during TWAIN data transfers and enhance scanning stability.
+* Improved the Windows service uninstallation process to remove associated Dynamsoft firewall rules.
+* Updated the macOS certificate installation process to install certificates in the current user's login keychain instead of the system keychain.
+* Improved the MSI uninstallation and upgrade experience for non-administrator users.
+* Improved the printing process by using an `iframe` instead of opening a new browser window. The existing new-window approach is retained for Safari versions earlier than 15.6 for compatibility.
+
+### Bug Fixes
+
+* Fixed an issue where [`startScan()`](/_articles/info/api/WebTwain_Acquire.md#startscan) might not settle properly or return the correct error information when a scan failed or was canceled in the middle of a batch.
+* Fixed an issue where Bonjour services for remote scanners might not be discovered when multiple module versions were present.
+* Fixed an issue where the Local Network Access (LNA) permission dialog briefly appeared and then disappeared when initializing Dynamic Web TWAIN on HTTP websites.
+* Fixed an issue where certificate installation could fail on certain Linux systems when using Chrome 146 or later without a previous Chrome installation.
+* Fixed a license-sharing conflict when Dynamic Web TWAIN and Dynamic Barcode Reader were initialized simultaneously in the same application.
+
 ## 19.5.2 (12/15/2026) 
 
 Security update for Dynamic Web TWAIN Service.
