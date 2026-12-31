@@ -10,7 +10,7 @@ description: Dynamic Web TWAIN SDK General Usage Guide - Processing Images
 
 # Processing Images
 
-DWT has a large host of image processing tools when using it as a web-based document viewer. These include powerful image editing APIs, combined with a comprehensive buffer management system. We may use the viewer to visualize changes in the buffer in real time. Read on to learn more about data handing and image editing.
+DWT has a large host of image processing tools when using it as a web-based document viewer. These include powerful image editing APIs, combined with a comprehensive buffer management system. We may use the viewer to visualize changes in the buffer in real time. Read on to learn more about data handling and image editing.
 
 ### Table of Contents
 

@@ -59,7 +59,7 @@ It can control the access via the JavaScript library and the REST APIs.
 
    3. Restart the service to make the changes effective.
 
-2. Generate a token for the client to use. You can define its expiry duration. By default, the token never expires. Restart the service to make the changes effective.
+2. Generate a token for the client to use. You can define its expiry duration in seconds. For example, `864000` means 10 days. By default, the token never expires. Restart the service to make the changes effective.
 
    ```
    "C:\Program Files (x86)\Dynamsoft\Dynamic Web TWAIN Service 19\DynamicWebTWAINService.exe" Config --create-token "{\"duration\":864000}" 
@@ -67,7 +67,7 @@ It can control the access via the JavaScript library and the REST APIs.
 
 3. Use the token.
 
-   * Using the JavaScript library, you need to set `Dynamsoft.DWT.Token` with the token you just generated.
+   * Using the JavaScript library, set [`Dynamsoft.DWT.Token`](/_articles/info/api/Dynamsoft_WebTwainEnv.md#token) with the token just generated.
    * Using the REST API, you need to set the header to use the token.
 
       ```js

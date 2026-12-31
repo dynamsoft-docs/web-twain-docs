@@ -22,7 +22,7 @@ Resources
 │  dynamsoft.webtwain.config.js
 │  dynamsoft.webtwain.initiate.js
 │  dynamsoft.webtwain.install.js
-│  Readme.txt
+│  Readme.html
 │
 ├─addon
 │      dynamsoft.upload.js

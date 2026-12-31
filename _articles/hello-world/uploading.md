@@ -9,9 +9,6 @@ description: Dynamic Web TWAIN SDK Documentation - Uploading Images to the Serve
 
 # Uploading Images to the Server
 
-<!-- <div class='blockquote-note'></div>
-> This article is part of our HelloWorld series. If you have not already reviewed HelloWorld, please start [here]({{site.getstarted}}helloworld.html) -->
-
 In the [previous guide]({{site.getstarted}}scanning.html), we incorporated DWT scanning functionality into the HelloWorld web application. Typically, we would like to upload scanned documents to the server. Here, we demonstrate how to use DWT to upload scanned documents as a PNG file by building on HelloWorld.
 
 > Prerequisites: Hello World - Scanning Images
@@ -25,6 +22,7 @@ Insert this line in the `<body>` element of `HelloWorld.html` to create a button
 ```
 
 ## Define the Upload Function
+
 
 Here we define an upload function, as well as its helpers. Insert the following javascript in the existing `<script>` in `HelloWorld.html`:
 
@@ -56,9 +54,7 @@ function onServerReturnedSomething(errorCode, errorString, sHttpResponse) {
 }
 ```
 
-<!-- To perform the upload, you will use the following APIs and Properties: -->
 APIs used:
-<!-- - [`Dynamsoft.Lib.detect.ssl`]() -->
 
 - [`HowManyImagesInBuffer`](/_articles/info/api/WebTwain_Buffer.md#howmanyimagesinbuffer){:target="_blank" rel="noreferrer noopener"}
 - [`CurrentImageIndexInBuffer`](/_articles/info/api/WebTwain_Buffer.md#currentimageindexinbuffer){:target="_blank" rel="noreferrer noopener"}
@@ -68,6 +64,7 @@ APIs used:
 
 
 ## Review the code
+
 
 Following this guide, your `HelloWorld.html` should look similar to this:
 
@@ -156,9 +153,7 @@ Once an image has been acquired, click the upload button.You should receive the 
 
 ![Screenshot of web app after successful file upload alert](../../assets/imgs/HelloWorldUpload2.png)
 
->Note: For the purposes of this guide, a Dynamsoft hosted end point is used, but for your own application you will need to create your own end point. 
-
-<!-- Please see [this guide <<link does not work yet as article is not yet written>>]() for creating your own endpoint. -->
+> **Note:** Before using real documents, replace the Dynamsoft demo URL with [your own upload endpoint](/_articles/general-usage/server-side-scripting.md).
 
 **Sample Applications**
 - [Try the Scan Documents + Upload demo](https://demo.dynamsoft.com/Samples/dwt/Scan-Documents-and-Upload-Them/DWT_Scan_Upload_Demo.html){:target="_blank" rel="noreferrer noopener"}
@@ -166,21 +161,8 @@ Once an image has been acquired, click the upload button.You should receive the 
 
 # Previous Article
 
-<!-- If you need a refresher on creating the base project, please review [initializing the environment]({{site.getstarted}}initialize.html). -->
-
 You can review scanning an image with DWT [here](/_articles/hello-world/scanning.md).
 
 # Next Article
 
 Now that HelloWorld can both scan and upload images, the next step is [specifying scan parameters](/_articles/hello-world/scan-settings.md) to control image scanning methods directly through the API.
-
-<!--             // var url = Dynamsoft.Lib.detect.ssl ? "https://" : "http://";
-            // url += location.hostname;
-            // var path = location.pathname.substring(0, location.pathname.lastIndexOf("/") + 1);
-            // url += location.port === "" ? path : ":" + location.port + path;
-            // url += "saveUploadedPDF.aspx";
-
-            // var url = (Dynamsoft.Lib.detect.ssl ? "https://" : "http://") + location.hostname + (location.port === "" ? location.pathname.substring(0, location.pathname.lastIndexOf("/") + 1) : ":" + location.port + location.pathname.substring(0, location.pathname.lastIndexOf("/") + 1)) + "saveUploadedPDF.aspx";
-
-            // var url = `${location.protocol}//${location.host}${location.pathname.substring(0, location.pathname.lastIndexOf("/") + 1)}saveUploadedPDF.aspx`;
- -->
