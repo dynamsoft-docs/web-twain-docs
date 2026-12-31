@@ -11,7 +11,7 @@ description: Dynamic Web TWAIN SDK Documentation UI Page
 
 In this section, we'll explore the UI Elements that are built into the `Dynamic Web TWAIN` library for user interactions. 
 
-Generally speaking, installation UI elements are configured in **dynamsoft.webtwain.install.js**. The file is referenced by **dynamsoft.webtwain.initiate.js**. Transfer progress and Cancel-button settings are configured with the `WebTwain` properties described below.
+Generally speaking, most UI elements are configured in the file **dynamsoft.webtwain.install.js**. This file is already referenced inside the **dynamsoft.webtwain.initiate.js**.
 
 ## Installation Dialog
 
@@ -57,9 +57,9 @@ or like this (with a `Cancel` button)
 
 ![UI-4](/assets/imgs/UI-9.png)
 
-The 1st bar shows up when saving, loading or converting and can be hidden by setting [`IfShowProgressBar`](/_articles/info/api/WebTwain_IO.md#ifshowprogressbar) to `false`.
+The 1st bar shows up when saving, loading or converting and can be hidden by setting [ `IfShowProgressBar` ](/_articles/info/api/WebTwain_IO.md#ifshowprogressbar) to `false` .
 
-When uploading or downloading, [`IfShowProgressBar`](/_articles/info/api/WebTwain_IO.md#ifshowprogressbar) controls whether the progress bar is displayed. [`IfShowCancelDialogWhenImageTransfer`](/_articles/info/api/WebTwain_IO.md#ifshowcanceldialogwhenimagetransfer) controls whether the progress display includes a Cancel button, and it only takes effect when `IfShowProgressBar` is `true`.
+Both bars show up when uploading or downloading and can be hidden by setting  [ `IfShowCancelDialogWhenImageTransfer` ](/_articles/info/api/WebTwain_IO.md#ifshowcanceldialogwhenimagetransfer) to `false` .
 
 For uploading or downloading, you can also build your own progress bar with the help of the built-in event [ `OnInternetTransferPercentage` ](/_articles/info/api/WebTwain_IO.md#oninternettransferpercentage). 
 
